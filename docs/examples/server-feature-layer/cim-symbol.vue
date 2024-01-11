@@ -23,7 +23,7 @@ const renderer = new SimpleRenderer({
             size: 10,
             scaleX: 1,
             tintColor: [255, 255, 255, 255],
-            url: '/images/demo/fx.png',
+            url: import.meta.env.VITE_BASE_URL + '/images/demo/fx.png',
             rotation: 50,
             anchorPointUnits: 'Relative',
           },
@@ -149,25 +149,24 @@ const renderer = new SimpleRenderer({
 
 </script>
 <template>
-
-<VaMapView :defaultOptions="{
-  zoom: 8,
-  center: [120.00260299096858, 29.27230368675745]
-}">
-  <VaTdtBasemap 
-    :type="'vec_w'"
-    :anno="false" 
-  
-    :spatial-reference="{
-      wkid: 3857
+  <VaMapView
+    :default-options="{
+      zoom: 8,
+      center: [120.00260299096858, 29.27230368675745]
     }"
-  ></VaTdtBasemap>
+  >
+    <VaTdtBasemap 
+      :type="'vec_w'"
+      :anno="false" 
   
-  <VaServerFeatureLayer
-    url="https://jiegan.zjsophon.com/arcgis/rest/services/fcsj/MapServer/0"
-    :renderer="renderer"
-    
-  ></VaServerFeatureLayer>
-</VaMapView>
-
+      :spatial-reference="{
+        wkid: 3857
+      }"
+    ></VaTdtBasemap>
+  
+    <VaServerFeatureLayer
+      url="https://jiegan.zjsophon.com/arcgis/rest/services/fcsj/MapServer/0"
+      :renderer="renderer"
+    ></VaServerFeatureLayer>
+  </VaMapView>
 </template>

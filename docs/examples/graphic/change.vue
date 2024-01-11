@@ -24,7 +24,7 @@ const geometry = computed(() => {
 
 
 const symbol =  new PictureMarkerSymbol({
-  url: '/images/thanks/zzlogo.png',
+  url: import.meta.env.VITE_BASE_URL + '/images/thanks/zzlogo.png',
 })
 
 const geometryChange = () => {
@@ -35,24 +35,28 @@ const geometryChange = () => {
 }
 </script>
 <template>
-<VaMapView :defaultOptions="{
-  zoom: 2,
-  center: [121.11044546717469, 30.066146833965956]
-}">
-  <template #before>
-    <ElButton @click="geometryChange">change</ElButton>
-  </template>
-  <VaTdtBasemap 
-    :type="'vec_w'"
-    :anno="false" 
-    :spatial-reference="{
-      wkid: 3857
+  <VaMapView
+    :default-options="{
+      zoom: 2,
+      center: [121.11044546717469, 30.066146833965956]
     }"
-  ></VaTdtBasemap>
+  >
+    <template #before>
+      <ElButton @click="geometryChange">
+        change
+      </ElButton>
+    </template>
+    <VaTdtBasemap 
+      :type="'vec_w'"
+      :anno="false" 
+      :spatial-reference="{
+        wkid: 3857
+      }"
+    ></VaTdtBasemap>
 
-  <VaGraphic 
-    :geometry="geometry" 
-    :symbol="symbol"
-  ></VaGraphic>
-</VaMapView>
+    <VaGraphic 
+      :geometry="geometry" 
+      :symbol="symbol"
+    ></VaGraphic>
+  </VaMapView>
 </template>

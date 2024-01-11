@@ -15,7 +15,7 @@ const symbol = new PointSymbol3D({
     {
       type: 'icon',
       resource: {
-        href: '/images/demo/projectPoint.png',
+        href: import.meta.env.VITE_BASE_URL + '/images/demo/projectPoint.png',
       },
       size: 64,
       anchor: 'bottom',
@@ -45,24 +45,25 @@ const symbol = new PointSymbol3D({
 
 </script>
 <template>
-<VaSceneView :defaultOptions="{
-  zoom: 2,
-  center: [121.11044546717469, 30.066146833965956]
-}">
-  <VaTdtBasemap 
-    :type="'vec_w'"
-    :anno="false" 
-    :spatial-reference="{
-      wkid: 3857
+  <VaSceneView
+    :default-options="{
+      zoom: 2,
+      center: [121.11044546717469, 30.066146833965956]
     }"
-  ></VaTdtBasemap>
+  >
+    <VaTdtBasemap 
+      :type="'vec_w'"
+      :anno="false" 
+      :spatial-reference="{
+        wkid: 3857
+      }"
+    ></VaTdtBasemap>
 
-  <VaGraphicsLayer>
-    <VaGraphic 
-      :geometry="geometry" 
-      :symbol="symbol"
-    ></VaGraphic>
-  </VaGraphicsLayer>
-
-</VaSceneView>
+    <VaGraphicsLayer>
+      <VaGraphic 
+        :geometry="geometry" 
+        :symbol="symbol"
+      ></VaGraphic>
+    </VaGraphicsLayer>
+  </VaSceneView>
 </template>

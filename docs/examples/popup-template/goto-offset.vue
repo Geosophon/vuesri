@@ -7,7 +7,7 @@ import { VkfForm, __VkfForm } from '@vunk/form'
 import { ref } from 'vue'
 import { setData } from '@vunk/core'
 
-const url =  '/data/cell.json'
+const url = import.meta.env.VITE_BASE_URL + '/data/cell.json'
 
 const formData = ref({
   offset: 0.5,
@@ -65,38 +65,34 @@ const layerClick:__VaGeojsonLayer.OnClick = ({ result, view }) => {
 
 </script>
 <template>
-<VaMapView>
-  <template #before>
-    <VkfForm
-      :formItems="formItems"
-      :data="formData"
-      @set-data="setData(formData, $event)"
+  <VaMapView>
+    <template #before>
+      <VkfForm
+        :form-items="formItems"
+        :data="formData"
+        @set-data="setData(formData, $event)"
+      >
+      </VkfForm>
+    </template>
+
+    <VaTdtBasemap></VaTdtBasemap>
+
+    <VaGeojsonLayer
+      :cursor="'pointer'"
+      :geometry-type="'polygon'"
+      :url="url"
+      @click="layerClick"
+      @load="layerLoad"
     >
-    </VkfForm>
-
-  </template>
-
-  <VaTdtBasemap></VaTdtBasemap>
-
-  <VaGeojsonLayer
-    :cursor="'pointer'"
-    :geometry-type="'polygon'"
-    :url="url"
-    @click="layerClick"
-    @load="layerLoad"
-  >
-    <VaPopupTemplate>
-      <template #default="{attributes}">
-        
-        <div class="goto-offset-popup">
-          {{ attributes }}
-        </div>
-      </template>
-    </VaPopupTemplate>
-    
-  </VaGeojsonLayer>
-
-</VaMapView>
+      <VaPopupTemplate>
+        <template #default="{attributes}">
+          <div class="goto-offset-popup">
+            {{ attributes }}
+          </div>
+        </template>
+      </VaPopupTemplate>
+    </VaGeojsonLayer>
+  </VaMapView>
 </template>
 <style>
 .goto-offset-popup{

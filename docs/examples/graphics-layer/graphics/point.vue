@@ -13,7 +13,7 @@ const graphics = [
         {
           type: 'icon',
           resource: {
-            href: '/images/demo/projectPoint.png',
+            href: import.meta.env.VITE_BASE_URL + '/images/demo/projectPoint.png',
           },
           size: 64,
           anchor: 'bottom',
@@ -47,6 +47,5 @@ const graphics = [
 </script>
 <template>
   <VaGraphicsLayer :graphics="graphics">
-
   </VaGraphicsLayer>
 </template>

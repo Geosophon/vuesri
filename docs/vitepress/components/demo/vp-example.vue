@@ -30,7 +30,7 @@ defineProps({
 </style>
 <style>
 .example-showcase{
-  height: 450px;
+  min-height: 450px;
 }
 .example-showcase .va-view-x {
   height: 450px;
