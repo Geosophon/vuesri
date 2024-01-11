@@ -1,0 +1,52 @@
+--- 
+title: FeaturePopupLayer
+lang: zh-CN
+---
+
+# FeaturePopupLayer
+
+FeaturePopupLayer
+
+
+## 基础用法
+
+:::demo 
+feature-popup-layer/basic
+:::
+
+## OutSpatialReference
+
+:::demo
+feature-popup-layer/out-spatial-reference
+:::
+
+
+## QueryExtent
+
+:::demo
+feature-popup-layer/query-extent
+:::
+
+## Visible
+
+:::demo 
+feature-popup-layer/visible
+:::
+
+## FeaturePopupLayer Props
+|prop|type|default|descriptions|
+|-|-|-|-|
+|query|__esri.QueryProperties|{}|查询参数|
+|visible|Boolean|undefined|是否可见|
+|maxScale|Number|0|最大比例尺|
+|minScale|Number|0|最小比例尺|
+|queryExtent|Boolean|false|是否查询当前可视范围|
+
+
+
+## FeaturePopupLayer Slots
+|name|arguments|descriptions|
+|-|-|-|
+|default| attributes: Record<string, any><br>geometry: __esri.Geometry<br>graphic:__esri.Graphic  | 内容 |
+
+

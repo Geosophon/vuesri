@@ -6,6 +6,10 @@ import { getTitle } from '../vike-vue/renderer/getTitle'
 import type { OnRenderClientAsync } from 'vike/types'
 import { useCopyCode } from '#/vitepress/composables/copy-code'
 
+import { esriConfig } from '@vuesri-core/arcgis'
+esriConfig.assetsPath = import.meta.env.VITE_BASE_URL + '/Esri'
+esriConfig.apiKey = 'AAPKb14837d0d1fd48c2a9e834966b090d71jkWd8RL_697p0sRB9s87pEWRaefvBwcC_pdbOKwZd3Ka8xiulyqbHPassAKuHBxH'
+
 
 
 let app: ReturnType<typeof createVueApp>

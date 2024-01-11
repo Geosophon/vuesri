@@ -1,0 +1,46 @@
+<script lang="ts" setup>
+import { VaMapView } from '@vuesri-core/components/map-view'
+import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
+import { VaWfsLayer, __VaWfsLayer } from '@vuesri-core/components/wfs-layer'
+import { VaPopupTemplate } from '@vuesri-core/components/popup-template'
+const layerLoad: __VaWfsLayer.OnLoad = async (e) => {
+  const view = e.view as __esri.MapView
+  await e.layer.when()
+  view.goTo(e.layer.fullExtent)
+}
+const layerClick: __VaWfsLayer.OnClick = async (e) => {
+  console.log(e.result)
+}
+</script>
+<template>
+<VaMapView :defaultOptions="{
+  zoom: 2
+}">
+  <VaTdtBasemap 
+    :type="'vec_w'"
+    :anno="false" 
+  
+    :spatial-reference="{
+      wkid: 3857
+    }"
+  ></VaTdtBasemap>
+  
+  <VaWfsLayer
+    :url="'https://geobretagne.fr/geoserver/ows'"
+    :name="'fma:bvme_zhp_vs_culture'"
+    :geometry-type="'polygon'"
+    @load="layerLoad"
+    @click="layerClick"
+    :popup-enabled="true"
+  >
+    <VaPopupTemplate>
+      <template #default="{
+        attributes
+      }">
+        {{  attributes  }}
+      </template>
+    </VaPopupTemplate>
+  </VaWfsLayer>
+
+</VaMapView>
+</template>

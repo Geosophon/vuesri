@@ -1,15 +1,18 @@
+--- 
+title: MapView
+lang: zh-CN
+---
+
 # MapView
+
+MapView
+
 
 ## 基础用法
 
 :::demo 
 map-view/basic
->>>tabs
-[map-view/test]
->>>
 :::
-
-
 
 ## MapView Props
 
@@ -30,4 +33,6 @@ map-view/basic
 |name|arguments|descriptions|
 | - | - | - |
 |[View Mitter](./view.md#view-mitter)| - | - |
+
+
 

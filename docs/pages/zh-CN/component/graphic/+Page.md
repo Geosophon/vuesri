@@ -1,0 +1,49 @@
+--- 
+title: Graphic
+lang: zh-CN
+---
+
+# Graphic
+
+Graphic
+
+
+## 基础用法
+
+:::demo 
+graphic/basic
+:::
+
+## InLayer
+
+:::demo 
+graphic/in-layer
+:::
+
+## Change
+
+:::demo 
+graphic/change
+:::
+
+
+## Graphic Props
+|prop|type|default|descriptions|
+|-|-|-|-|
+|[defaultOptions](https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html)|__esri.GraphicProperties|{}|构造函数参数|
+|:[geometry](https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html#geometry)*|__esri.Geometry|-|图形空间信息|
+|:[symbol](https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html#symbol)*|__esri.Symbol|-|图形样式|
+|:[attributes](https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html#attributes)|Record<string, any>|{}|关联信息|
+|:index|Number|-|图形叠加顺序|
+|:[visible](https://developers.arcgis.com/javascript/latest/api-reference/esri-Graphic.html#visible)|Boolean|true|show|
+|orphan|Boolean|false|若为true, 则实例为待挂载的状态|
+|spatialReference|__esri.SpatialReferenceProperties|-|坐标系|
+
+
+## Graphic Emits
+|name|arguments|descriptions|
+|-|-|-|
+|load|view: \__esri.View<br>graphic: __esri.Graphic |实例加载后|
+|click|view: \__esri.View<br>[hitTestResult](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html#hitTest): __esri.HitTestResult<br>[event](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-View.html#event-click): __esri.ViewClickEvent<br>graphic: __esri.Graphic<br>result?: __esri.GraphicHit // 最上层的要素 |点击事件|
+
+

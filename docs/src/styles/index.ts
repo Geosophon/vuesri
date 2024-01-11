@@ -1,6 +1,7 @@
 import './common'
 import './element-plus'
 // import './esri'
+import '@arcgis/core/assets/esri/themes/light/main.css'
 import '@vunk/core/index.css'
 import '@vunk/form/index.css'
 import '@vunk/gsap/index.css'

@@ -1,10 +1,17 @@
 <script lang="ts" setup>
-import { VaMapView } from '@vuesri/core/components/map-view'
-import { VaTdtBasemap } from '@vuesri/core/components/tdt-basemap'
+import { VaMapView } from '@vuesri-core/components/map-view'
+import { Map } from '@vuesri-core/arcgis'
 
+
+const map:__esri.Map = new Map({
+  basemap: 'arcgis-imagery',
+})
+const defaultOptions: __esri.MapViewProperties = {
+  map,
+  center: [-109.254161, 44.920980],
+  zoom: 18,
+}
 </script>
 <template>
-  <VaMapView>
-    <VaTdtBasemap></VaTdtBasemap>
-  </VaMapView>
+  <VaMapView class="demo-map-view" :defaultOptions="defaultOptions"></VaMapView>
 </template>
