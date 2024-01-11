@@ -17,6 +17,10 @@ const currentPath = shallowRef('')
 onContentUpdated((ctx: PageContext) => {
   currentPath.value = ctx.urlOriginal
 
+  if (ctx.urlParsed.hash) {
+    return
+  }
+
   nextTick(() => {
     scrollbarNode.value?.setScrollTop(
       currentScrollTopCache[currentPath.value] ?? 0,

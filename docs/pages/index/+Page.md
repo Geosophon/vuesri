@@ -24,7 +24,7 @@ import '@vuesri/core/index.css'
 ```vue
 <script lang="ts" setup>
 import { VaMapView } from '@vuesri/core'
-import Map from 'esri/Map'
+import Map from '@arcgis/core/Map'
 
 const map:__esri.Map = new Map({
   basemap: 'arcgis-imagery',
