@@ -42,6 +42,7 @@
 		"@vunk/form": "^1.1.65",
 		"@vunk/skzz": "0.0.0-alpha.109",
 		"element-plus": "npm:element-plus@latest",
+		"mitt": "^3.0.1",
 		"vue": "^3.4.7"
 	},
 	"scripts": {
