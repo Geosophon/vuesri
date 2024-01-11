@@ -5,20 +5,22 @@ import { useLayer, useView } from '@vuesri-core/shared/use'
 import { VaGeoViewUi } from '@vuesri-core/components/geo-view-ui'
 import { sMitter } from '@vuesri-core/shared/symbol'
 import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
-const sKey = Symbol('key')
-import { VaViewUi } from '@vuesri/core'
+import { VaViewUi } from '@vuesri-core/components/view-ui'
 import { throttledWatch } from '@vueuse/core'
 import { useModelComputed } from '@vunk/core/composables'
 import { isWithinScale } from '@vuesri-core/shared'
+
+
+const sKey = Symbol('key')
 export default defineComponent({
   name: 'VaFeaturePopupLayer',
-  inheritAttrs: false,
   components: {
     VaGeoViewUi,
     VaViewUi,
   },
-  emits,
+  inheritAttrs: false,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView() as __esri.MapView | __esri.SceneView
     const layer = useLayer() as __esri.FeatureLayer | __esri.GeoJSONLayer
@@ -175,14 +177,13 @@ export default defineComponent({
   <VaViewUi class="feature-popup-layer">
     <VaGeoViewUi
       v-for="(item) of features"
+      v-bind="$attrs"
+      :key="item[sKey]"
       class="feature-popup-layer__item"
       :visible="visible"
       :geometry="item.geometry"
-      v-bind="$attrs"
-      :key="item[sKey]"
       :orphan="true"
     >
-
       <slot 
         :attributes="item?.attributes ?? {}"
         :geometry="item.geometry"

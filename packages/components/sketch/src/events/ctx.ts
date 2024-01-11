@@ -17,8 +17,14 @@ export const createBindProps = bindPropsFactory(props)
 export const emits = {
   'update:modelValue': (e: __esri.Collection<__esri.Graphic> | __esri.Graphic[]) => e,
   'complete': (e:  __esri.SketchCreateEvent | __esri.SketchUpdateEvent) => e,
-  'update': (e: __esri.SketchUpdateEvent) => true || e,
-  'create': (e: __esri.SketchCreateEvent) => true || e,
+  'update': (e: __esri.SketchUpdateEvent) => {
+    e
+    return true
+  },
+  'create': (e: __esri.SketchCreateEvent) => {
+    e
+    return true
+  },
 }
 
 export const createOnEmits = onEmitsFactory(emits)

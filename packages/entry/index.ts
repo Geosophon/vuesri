@@ -1,7 +1,6 @@
 export * from '@vuesri-core/shared'
 export * from '@vuesri-core/composables'
 
-
 /* [PLACEHOLDER] components export */
 export * from '@vuesri-core/components/map-view'
 export * from '@vuesri-core/components/geojson-layer'

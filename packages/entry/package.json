@@ -1,7 +1,7 @@
 {
   "name": "@vuesri/core",
-  "version": "0.0.0-alpha.1",
-  "description": "",
+  "version": "0.0.51",
+  "description": "Vue3 components for Esri ArcGIS API",
   "main": "index.ts",
   "scripts": {
     "build": "gulp -f gulpfile.ts"

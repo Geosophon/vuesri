@@ -5,8 +5,8 @@ import { useView } from '@vuesri-core/shared/use'
 import { Basemap } from '@vuesri-core/arcgis'
 export default defineComponent({
   name: 'VaBasemap',
-  emits,
   props,
+  emits,
   setup (props, { emit, slots }) {
     const view = useView()
     const map = view.map

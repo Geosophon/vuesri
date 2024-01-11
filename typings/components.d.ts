@@ -3,6 +3,7 @@
 
 import '@vue/runtime-core'
 import 'vite/client'
+import 'arcgis-js-api'
 
 declare module '@vue/runtime-core' {
   // GlobalComponents for Volar

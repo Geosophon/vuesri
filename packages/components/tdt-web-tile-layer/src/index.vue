@@ -19,8 +19,8 @@ export default defineComponent({
   components: {
     VaWebTileLayer,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const subDomains = ['t0', 't1', 't2', 't3', 't4', 't5', 't6', 't7']
     const urlParams = computed(() => {
@@ -89,7 +89,7 @@ export default defineComponent({
 <template>
   <VaWebTileLayer 
     v-if="ready"
-    :defaultOptions="defaultOptions"
+    :default-options="defaultOptions"
     v-bind="coreProps"
     v-on="coreEmits"
   >
