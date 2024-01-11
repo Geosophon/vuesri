@@ -1,0 +1,58 @@
+<script lang="ts">
+import { useSublayer, useView } from '@vuesri-core/composables'
+import { props, emits } from './ctx'
+import { defineComponent, onActivated, onDeactivated, onUnmounted } from 'vue'
+import { extentFormScreenPoint, sMitter } from '@vuesri-core/shared'
+import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
+import { __VaView } from '@vuesri-core/components/view'
+
+export default defineComponent({
+  name: 'VaSublayerOnClick',
+  emits,
+  props,
+  setup (props, { emit }) {
+    const sublayer = useSublayer()
+    const view = useView() as __esri.MapView | __esri.SceneView
+    const mitter = view[sMitter] as __VaView.Mitter
+    const MitterToggleHandler = createMitterToggleHandler(mitter)
+    
+    const clickHandler = new MitterToggleHandler('click', (e) => {
+
+      const query = sublayer.createQuery()
+
+      const extent = extentFormScreenPoint(view, {
+        x: e.event.x,
+        y: e.event.y,
+      })
+
+      query.geometry = extent
+      query.outFields = ['*']
+      sublayer.queryFeatures(query).then((res) => {
+        emit('click', {
+          ...e,
+          featureSet: res,
+          result: res.features[0],
+          layer: sublayer,
+        })
+      })
+    })
+
+
+    clickHandler.add()
+    onUnmounted(() => {
+      clickHandler.remove()
+    })
+    onDeactivated(() => {
+      clickHandler.remove()
+    })
+    onActivated(() => {
+      clickHandler.add()
+    })
+
+    return {}
+  },
+})
+</script>
+<template>
+  <slot></slot>
+</template>

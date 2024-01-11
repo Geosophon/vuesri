@@ -14,33 +14,30 @@ importers:
       '@element-plus/icons-vue':
         specifier: ^2.1.0
         version: 2.3.1(vue@3.4.8)
-      '@skzz-template/api':
-        specifier: workspace:*
-        version: link:packages/api
-      '@skzz-template/components':
-        specifier: workspace:*
-        version: link:packages/components
-      '@skzz-template/composables':
-        specifier: workspace:*
-        version: link:packages/composables
-      '@skzz-template/shared':
-        specifier: workspace:*
-        version: link:packages/shared
-      '@skzz-template/stores':
-        specifier: workspace:*
-        version: link:packages/stores
-      '@skzz-template/theme':
-        specifier: workspace:*
-        version: link:packages/theme
       '@skzz/platform':
         specifier: 0.0.0-alpha.69
         version: 0.0.0-alpha.69
-      '@skzz/template':
+      '@vuesri-core/api':
+        specifier: workspace:*
+        version: link:packages/api
+      '@vuesri-core/components':
+        specifier: workspace:*
+        version: link:packages/components
+      '@vuesri-core/composables':
+        specifier: workspace:*
+        version: link:packages/composables
+      '@vuesri-core/shared':
+        specifier: workspace:*
+        version: link:packages/shared
+      '@vuesri-core/stores':
+        specifier: workspace:*
+        version: link:packages/stores
+      '@vuesri-core/theme':
+        specifier: workspace:*
+        version: link:packages/theme
+      '@vuesri/core':
         specifier: workspace:*
         version: link:packages/entry
-      '@vuesri/core':
-        specifier: ^0.0.51
-        version: 0.0.51
       '@vueuse/core':
         specifier: ^10.7.1
         version: 10.7.1(vue@3.4.8)
@@ -3519,10 +3516,6 @@ packages:
   /@vue/shared@3.4.8:
     resolution: {integrity: sha512-ChLCWzXiJboQ009oVkemhEoUdrxHme7v3ip+Kh+/kDDeF1WtHWGt0knRLGm1Y4YqCRTSs9QxsZIY8paJj5Szrw==}
 
-  /@vuesri/core@0.0.51:
-    resolution: {integrity: sha512-w1TDYpTLhnxDTMfDSnoK1+ZNv8muwC1OYB0ziewYAZOLepk/7KEdSg1ZpMAboeYTKZnNKgT0MWWii+io3colHw==}
-    dev: false
-
   /@vueuse/core@10.7.1(vue@3.4.8):
     resolution: {integrity: sha512-74mWHlaesJSWGp1ihg76vAnfVq9NTv1YT0SYhAQ6zwFNdBkkP+CKKJmVOEHcdSnLXCXYiL5e7MaewblfiYLP7g==}
     dependencies:
@@ -4233,7 +4226,7 @@ packages:
     dev: true
 
   /chalk@1.1.3:
-    resolution: {integrity: sha1-qBFcVeSnAv5NFQq9OHKCKn4J/Jg=}
+    resolution: {integrity: sha512-U3lRVLMSlsCfjqYPbLyVv11M9CPW4I728d6TCKMAOJueEeB9/8o+eSsMnxPJD+Q+K909sdESg7C+tIkoH6on1A==}
     engines: {node: '>=0.10.0'}
     dependencies:
       ansi-styles: 2.2.1
@@ -5683,7 +5676,7 @@ packages:
     dev: false
 
   /for-in@1.0.2:
-    resolution: {integrity: sha1-gQaNKVqBQuwKxybG4iAMMPttXoA=}
+    resolution: {integrity: sha512-7EwmXrOjyL+ChxMhmG5lnW9MPt1aIeZEwKhQzoBUdTV0N3zuwWDZYVJatDvZ2OyzPUvdIAZDsCetk3coyMfcnQ==}
     engines: {node: '>=0.10.0'}
     dev: true
 

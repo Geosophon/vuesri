@@ -14,7 +14,7 @@ const files = sync('*', {
   ignore: ['node_modules'],
 })
 
-export default series(
+export default  series(
   parallel(
 
     taskWithName('bundleComponents', 

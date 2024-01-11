@@ -14,13 +14,12 @@ const getOutputFile = (filePath: string) => path.resolve(
       .replace('.ts', '.js')
   }`,
 )
-const buildFile = '**/index.ts'
 
 export default series(
 
   taskWithName('bundleComposablesJs', async () => {
 
-    const filePaths = await glob(buildFile, {
+    const filePaths = await glob('**/**/index.ts', {
       cwd: path.resolve(__dirname, './'),
       onlyFiles: true,
       absolute: true,
@@ -33,14 +32,15 @@ export default series(
         outputFile: getOutputFile(item),
         format: 'esm',
       })
+
     })
 
   }),
 
-  taskWithName('genComposablesTypes', async () => {
+  taskWithName('genSharedTypes', async () => {
     genTypes({
       filesRoot: path.resolve(__dirname),
-      source: buildFile,
+      source: '**/**/index.ts',
     })
   }),
 
