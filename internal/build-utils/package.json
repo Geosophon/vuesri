@@ -1,0 +1,20 @@
+{
+  "name": "@lib-env/build-utils",
+  "private": true,
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.cjs",
+  "scripts": {
+    "build": "unbuild",
+    "dev": "pnpm run stub",
+    "stub": "unbuild --stub"
+  },
+  "devDependencies": {
+    "@pnpm/types": "^9.4.2",
+    "@vue/compiler-sfc": "^3.4.8",
+    "rollup-plugin-css-only": "^4.5.2",
+    "rollup-plugin-esbuild": "^6.1.0",
+    "rollup-plugin-vue": "^6.0.0",
+    "ts-morph": "^21.0.1"
+  }
+}

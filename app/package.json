@@ -1,0 +1,29 @@
+{
+  "name": "@skzz-template/app",
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:skzz": "vite build --mode skzz",
+    "serve": "vite preview"
+  },
+  "dependencies": {
+    "deepdash-es": "^5.3.9",
+    "js-cookie": "^3.0.5",
+    "path-to-regexp": "^6.2.1",
+    "qs": "^6.11.2",
+    "vue-router": "^4.2.5"
+  },
+  "devDependencies": {
+    "@types/js-cookie": "^3.0.5",
+    "@types/qs": "^6.9.11",
+    "@vitejs/plugin-legacy": "^5.2.0",
+    "@vitejs/plugin-vue": "^5.0.3",
+    "@vitejs/plugin-vue-jsx": "^3.1.0",
+    "@vue/compiler-sfc": "^3.4.8",
+    "unocss-preset-vunk": "^1.0.3",
+    "vite-plugin-externals": "^0.6.2",
+    "vite-plugin-svg-icons": "^2.0.1",
+    "vue-tsc": "^1.8.27"
+  }
+}
