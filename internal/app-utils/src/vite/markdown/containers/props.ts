@@ -5,7 +5,7 @@ import fs from 'fs'
 import path from 'path'
 import { fixPath } from '@lib-env/build-utils'
 import { PropsOptions } from '../types'
-import { createSourceFile, ScriptTarget, SyntaxKind, VariableStatement, Statement, ObjectLiteralExpression, JSDoc, PropertyName, PropertyAssignment, Identifier, AsExpression, Expression, TypeReferenceNode, EntityName, TypeNode, QualifiedName, StringLiteral, NumericLiteral, FunctionExpression, createPrinter, EmitHint  } from 'typescript'
+import { createSourceFile, ScriptTarget, SyntaxKind, VariableStatement, Statement, ObjectLiteralExpression, JSDoc, PropertyName, PropertyAssignment, Identifier, AsExpression, Expression, TypeReferenceNode, EntityName, TypeNode, QualifiedName, StringLiteral, NumericLiteral, FunctionExpression, createPrinter, EmitHint, ArrayTypeNode  } from 'typescript'
 import { NormalObject } from '@vunk/core'
 import md from 'markdown-it'
 import { mdLinkOpenPlugin } from '../linkOpen'
@@ -107,7 +107,7 @@ export const vuePropsContainerPlugin = (
         }
 
         function getFullTypeName (uktype: TypeNode) {
-         
+
           if (uktype.kind === SyntaxKind.TypeReference) {
             const type = uktype as TypeReferenceNode
 
@@ -129,6 +129,12 @@ export const vuePropsContainerPlugin = (
             }
 
           }
+          if (uktype.kind === SyntaxKind.ArrayType) {
+            const type = uktype as ArrayTypeNode
+            const typeName = getFullTypeName(type.elementType)
+
+            return `${typeName}[]`
+          }
 
         }
 
@@ -148,13 +154,15 @@ export const vuePropsContainerPlugin = (
               const typeName = getName(
                 (type as TypeReferenceNode).typeName,
               )
+
               if (typeName === 'PropType') { // vue PropType
                 // 取出泛型
                 const typeArguments = type.typeArguments
                 if (typeArguments) {
                   const typeArgument = typeArguments[0]
-   
-                  return getFullTypeName(typeArgument)
+                  const typeName = getFullTypeName(typeArgument)
+                  console.log(typeName, 'typeName')
+                  return typeName
                 }
               }
               return typeName
@@ -256,6 +264,8 @@ export const vuePropsContainerPlugin = (
             }
             return a
           }, [] as PropRow[])
+
+          console.log(propRows, 'propRows')
 
 
 

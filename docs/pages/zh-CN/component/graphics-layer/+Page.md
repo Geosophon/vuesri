@@ -30,4 +30,8 @@ graphics-layer/change-symbol/index
 :::
 
 
-## GraphicsLayer 其他
+## GraphicsLayer Props
+
+:::props
+graphics-layer/src/ctx
+:::
