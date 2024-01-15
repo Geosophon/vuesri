@@ -26,12 +26,14 @@ defineProps({
 <style lang="scss" scoped>
 .example-showcase {
   background-color: var(--bg-color);
+  padding: var(--gap-page);
 }
 </style>
 <style>
 .example-showcase{
   min-height: 450px;
 }
+
 .example-showcase .va-view-x {
   height: 450px;
 }

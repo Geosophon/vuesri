@@ -8,11 +8,11 @@ lang: zh-CN
 WmtsLayer
 
 
-<!-- ## 基础用法
+## 基础用法
 
 :::demo 
 wmts-layer/basic
-::: -->
+:::
 
 ## ActiveLayer
 
@@ -20,4 +20,11 @@ wmts-layer/basic
 wmts-layer/active-layer/index
 :::
 
-## WmtsLayer 其他
+## WmtsLayer Props
+
+:::props
+wmts-layer/src/ctx
+>>>before
+|[Layer Props](./layer#layer-props)| - | - | - |
+>>>
+:::

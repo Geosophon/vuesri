@@ -14,4 +14,11 @@ ImageryTileLayer
 imagery-tile-layer/basic
 :::
 
-## ImageryTileLayer 其他
+## ImageryTileLayer Props
+
+:::props
+imagery-tile-layer/src/ctx
+>>>before
+|[Layer Props](./layer#layer-props)| - | - | - |
+>>>
+:::

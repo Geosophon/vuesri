@@ -3,6 +3,11 @@ import { PropType } from 'vue'
 import { LoadEvent } from './types'
 
 export const props = {
+  /**
+   * @link
+   * https://developers.arcgis.com/javascript/latest/api-reference/esri-widgets-Print.html#constructors-summary
+   * 
+   */
   defaultOptions: {
     type: Object as PropType<__esri.PrintProperties>,
     default: () => ({}),

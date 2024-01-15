@@ -14,4 +14,10 @@ SceneLayer
 scene-layer/basic
 :::
 
-## SceneLayer 其他
+## SceneLayer Props
+:::props
+scene-layer/src/ctx
+>>>before
+|[Layer Props](./layer#layer-props)| - | - | - |
+>>>
+:::

@@ -21,4 +21,10 @@ tdt-wmts-layer/scene-view
 :::
 
 
-## TdtWmtsLayer 其他
+## TdtWmtsLayer Props
+:::props
+tdt-wmts-layer/src/ctx
+>>>before
+|[WmtsLayer Props](./wmts-layer#WmtsLayer-Props)| - | - | - |
+>>>
+:::

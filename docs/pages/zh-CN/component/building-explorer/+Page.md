@@ -14,4 +14,10 @@ lang: zh-CN
 building-explorer/basic
 :::
 
-## BuildingExplorer 其他
+## BuildingExplorer Props
+
+:::props
+building-explorer/src/ctx
+>>>before
+|[ViewUi](./view-ui#viewui-props)| - | - | - |
+>>>

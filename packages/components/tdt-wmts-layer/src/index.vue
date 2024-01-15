@@ -24,8 +24,8 @@ export default defineComponent({
   components: {
     VaWmtsLayer,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const bindProps = _VaWmtsLayerCtx.createBindProps(props)
     const onEmits = _VaWmtsLayerCtx.createOnEmits(emit)
@@ -56,12 +56,12 @@ export default defineComponent({
   <VaWmtsLayer 
     v-if="ready"
     v-bind="bindProps"
-    v-on="onEmits"
     :url="tdtUrl"
-    :serviceMode="'KVP'"
-    :customParameters="{
+    :service-mode="'KVP'"
+    :custom-parameters="{
       tk: token,
     }"
+    v-on="onEmits"
   >
     <slot></slot>
   </VaWmtsLayer>

@@ -7,24 +7,29 @@ import { VaServerFeatureLayer } from '@vuesri-core/components/server-feature-lay
 
 </script>
 <template>
-<VaMapView>
-  <VaBasemap>
-    <VaTdtWmtsLayer 
-      :token="'ea84c6c360a5c297f06e8c8c568ea337'" 
-      :type="'img_c'" 
-      :orphan="true" 
-    >
-      <VaBasemapBaseLayers />
-    </VaTdtWmtsLayer>
+  <VaMapView>
+    <VaBasemap>
+      <!-- 影像 -->
+      <VaTdtWmtsLayer 
+        :token="'ea84c6c360a5c297f06e8c8c568ea337'" 
+        :type="'img_c'" 
+        :orphan="true" 
+      >
+        <VaBasemapBaseLayers />
+      </VaTdtWmtsLayer>
 
-    <VaTdtWmtsLayer :type="'cia_c'" :orphan="true">
-      <VaBasemapBaseLayers />
-    </VaTdtWmtsLayer>
-    
-  </VaBasemap>
-  <VaServerFeatureLayer 
-    :url="'https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/US_National_Parks_Annual_Visitation/FeatureServer/0'"
-  >
-  </VaServerFeatureLayer>
-</VaMapView>
+      <!-- 注记 -->
+      <VaTdtWmtsLayer
+        :type="'cia_c'"
+        :orphan="true"
+        :token="'ea84c6c360a5c297f06e8c8c568ea337'"
+      >
+        <VaBasemapBaseLayers />
+      </VaTdtWmtsLayer>
+    </VaBasemap>
+    <VaServerFeatureLayer 
+      :url="'https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/US_National_Parks_Annual_Visitation/FeatureServer/0'"
+    >
+    </VaServerFeatureLayer>
+  </VaMapView>
 </template>

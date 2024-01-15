@@ -12,19 +12,22 @@ const layerLoad:__VaBuildingSceneLayer.OnLoad = async ({
 }
 </script>
 <template>
-<VaSceneView :defaultOptions="{
-  zoom: 2
-}">
-  <VaTdtBasemap 
-    :type="'vec_w'"
-    :anno="false" 
-  
-    :spatial-reference="{
-      wkid: 3857
+  <VaSceneView
+    :default-options="{
+      zoom: 2
     }"
-  ></VaTdtBasemap>
-  <VaBuildingSceneLayer :url="url"
-    @load="layerLoad"
-  ></VaBuildingSceneLayer>
-</VaSceneView>
+  >
+    <VaTdtBasemap 
+      :type="'vec_w'"
+      :anno="false" 
+  
+      :spatial-reference="{
+        wkid: 3857
+      }"
+    ></VaTdtBasemap>
+    <VaBuildingSceneLayer
+      :url="url"
+      @load="layerLoad"
+    ></VaBuildingSceneLayer>
+  </VaSceneView>
 </template>

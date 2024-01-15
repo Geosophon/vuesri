@@ -7,8 +7,8 @@ import { _VaViewUiUse } from '@vuesri-core/components/view-ui'
 
 export default defineComponent({
   name: 'VaSlice',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useSceneView()
     const slice = new Slice({

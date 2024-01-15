@@ -26,22 +26,23 @@ const layerLoad:__VaGeojsonLayer.OnLoad = async  (e) => {
 }
 </script>
 <template>
-<VaMapView :defaultOptions="{
-  zoom: 2
-}">
-  <VaTdtBasemap 
-    :type="'vec_w'"
-    :anno="false" 
-  
-    :spatial-reference="{
-      wkid: 3857
+  <VaMapView
+    :default-options="{
+      zoom: 2
     }"
-  ></VaTdtBasemap>
-  <VaGeojsonLayer
-  @load="layerLoad"
-  :geometryType="'polygon'"
-    :url="'http://183.249.87.107:21000/api/kmlrms/http/oneMap/stockpilePlanQuery/1?f=json'"
-    
-  ></VaGeojsonLayer>
-</VaMapView>
+  >
+    <VaTdtBasemap 
+      :type="'vec_w'"
+      :anno="false" 
+  
+      :spatial-reference="{
+        wkid: 3857
+      }"
+    ></VaTdtBasemap>
+    <VaGeojsonLayer
+      :geometry-type="'polygon'"
+      :url="'http://183.249.87.107:21000/api/kmlrms/http/oneMap/stockpilePlanQuery/1?f=json'"
+      @load="layerLoad"
+    ></VaGeojsonLayer>
+  </VaMapView>
 </template>

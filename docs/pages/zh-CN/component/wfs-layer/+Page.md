@@ -15,16 +15,16 @@ wfs-layer/basic
 :::
 
 
-<!-- ## Capabilities
+## Capabilities
 :::demo 
 wfs-layer/capabilities/index
 >>>tabs
 [wfs-layer/capabilities/rest-wfs-layer]
 >>>
-::: -->
+:::
 
 
-# WfsLayer Props
+## WfsLayer Props
 
 |prop|type|default|descriptions|
 |-|-|-|-|

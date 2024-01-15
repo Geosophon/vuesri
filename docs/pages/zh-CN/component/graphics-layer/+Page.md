@@ -34,4 +34,7 @@ graphics-layer/change-symbol/index
 
 :::props
 graphics-layer/src/ctx
+>>>before
+|[Layer Props](./layer#layer-props)| - | - | - |
+>>>
 :::

@@ -20,6 +20,12 @@ Print
 print/basic
 :::
 
+
+## Print Props
+:::props
+print/src/ctx
+:::
+
 ## 其他
 
 
@@ -28,4 +34,6 @@ print/basic
 :::demo 
 print/to-img
 :::
+
+
 

@@ -14,4 +14,11 @@ Zoom
 zoom/basic
 :::
 
-## Zoom 其他
+## Zoom Props
+
+:::props
+zoom/src/ctx
+>>>before
+|[ViewUi](./view-ui#viewui-props)| - | - | - | 
+>>>
+:::

@@ -68,28 +68,31 @@ const formItems: FormItemRendererSource<keyof typeof renderer.value>[] = [
 ]
 </script>
 <template>
-<VaMapView :defaultOptions="{
-  zoom: 2
-}">
-  <VaTdtBasemap 
-    :type="'vec_w'"
-    :anno="false" 
-    :spatial-reference="{
-      wkid: 3857
+  <VaMapView
+    :default-options="{
+      zoom: 2
     }"
-  ></VaTdtBasemap>
-  <VaImageryLayer
-    :renderer="renderer"
-    :url="url5"
-    @load="layerLoad"
   >
+    <VaTdtBasemap 
+      :type="'vec_w'"
+      :anno="false" 
+      :spatial-reference="{
+        wkid: 3857
+      }"
+    ></VaTdtBasemap>
+    <VaImageryLayer
+      :renderer="renderer"
+      :url="url5"
+      @load="layerLoad"
+    >
+    </VaImageryLayer>
 
-  </VaImageryLayer>
-
-  <template #before>
-    <VkfForm :formItems="formItems" :data="formData"
-      @setData="setData(formData, $event)"
-    ></VkfForm>
-  </template>
-</VaMapView>
+    <template #before>
+      <VkfForm
+        :form-items="formItems"
+        :data="formData"
+        @setData="setData(formData, $event)"
+      ></VkfForm>
+    </template>
+  </VaMapView>
 </template>

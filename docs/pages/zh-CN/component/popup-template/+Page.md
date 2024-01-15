@@ -33,4 +33,9 @@ popup-template/goto-offset
 :::
 
 
-## PopupTemplate 其他
+## PopupTemplate Props
+
+:::props
+popup-template/src/ctx
+:::
+

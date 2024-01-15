@@ -10,9 +10,9 @@ const zjzwfwUrl = 'https://ditu.zjzwfw.gov.cn:443/services/wmts/imgmap/default/o
   <VaMapView>
     <VaBasemap>
       <VaWmtsLayer 
-        :url="'https://t0.tianditu.gov.cn/vec_c/esri/wmts'" 
+        :url="'https://t0.tianditu.gov.cn/vec_c/wmts'" 
         :orphan="true"
-        :customParameters="{
+        :custom-parameters="{
           tk: 'f0175927031c1e12cb804b0c3b8cce4d',
         }"
       >
@@ -23,7 +23,7 @@ const zjzwfwUrl = 'https://ditu.zjzwfw.gov.cn:443/services/wmts/imgmap/default/o
     <VaWmtsLayer 
       :url="zjzwfwUrl" 
       :title="'zjzwfwUrl'"
-      :customParameters="{
+      :custom-parameters="{
         token: '5be9aa55-9667-4e48-8261-629248b21cdf',
       }"
     >

@@ -5,12 +5,15 @@ import fs from 'fs'
 import path from 'path'
 import { fixPath } from '@lib-env/build-utils'
 import { PropsOptions } from '../types'
-import { createSourceFile, ScriptTarget, SyntaxKind, VariableStatement, Statement, ObjectLiteralExpression, JSDoc, PropertyName, PropertyAssignment, Identifier, AsExpression, Expression, TypeReferenceNode, EntityName, TypeNode, QualifiedName, StringLiteral, NumericLiteral, FunctionExpression, createPrinter, EmitHint, ArrayTypeNode  } from 'typescript'
+import { createSourceFile, ScriptTarget, SyntaxKind, VariableStatement, Statement, ObjectLiteralExpression, JSDoc, PropertyName, PropertyAssignment, Identifier, AsExpression, Expression, TypeReferenceNode, EntityName, TypeNode, QualifiedName, StringLiteral, NumericLiteral, FunctionExpression, createPrinter, EmitHint, ArrayTypeNode, UnionTypeNode, LiteralTypeNode, IndexedAccessTypeNode } from 'typescript'
 import { NormalObject } from '@vunk/core'
 import md from 'markdown-it'
 import { mdLinkOpenPlugin } from '../linkOpen'
+import { getSubBlockquoteContent } from '../utils'
 
-const localMd = md().use(mdLinkOpenPlugin)
+const localMd = md({
+  html: true,
+}).use(mdLinkOpenPlugin)
 
 // props container
 export const vuePropsContainerPlugin = (
@@ -106,7 +109,7 @@ export const vuePropsContainerPlugin = (
           return ''
         }
 
-        function getFullTypeName (uktype: TypeNode) {
+        function getFullTypeName (uktype: TypeNode): string {
 
           if (uktype.kind === SyntaxKind.TypeReference) {
             const type = uktype as TypeReferenceNode
@@ -136,11 +139,47 @@ export const vuePropsContainerPlugin = (
             return `${typeName}[]`
           }
 
+          if (uktype.kind === SyntaxKind.UnionType) {
+            const type = uktype as UnionTypeNode
+
+            const types = type.types.reduce((a, value) => {
+              a.push(getFullTypeName(value))
+              return a
+            }, [] as string[])
+     
+
+            return types.join(' | ')
+          }
+
+          if (
+            [
+              SyntaxKind.LiteralType, 
+            ].includes(uktype.kind)
+          ) {
+            const uktypeTxt = createPrinter().printNode(
+              EmitHint.Expression,
+              (uktype as LiteralTypeNode).literal,
+              undefined as never,
+            )
+            return uktypeTxt
+          }
+
+          if (uktype.kind === SyntaxKind.IndexedAccessType) {
+            const type = uktype as IndexedAccessTypeNode
+            const typeName = getFullTypeName(type.objectType)
+            const indexName = getFullTypeName(type.indexType)
+            return `${typeName}[${indexName}]`
+          }
+
+          console.warn('uktype', uktype)
+
+          return ''
+
         }
 
         function getTypeFromInitializer (
           initializer: Expression,
-        ) {
+        ): string {
           // if  Identifier
           if (initializer.kind === SyntaxKind.Identifier) {
             return (initializer as Identifier).text
@@ -161,7 +200,6 @@ export const vuePropsContainerPlugin = (
                 if (typeArguments) {
                   const typeArgument = typeArguments[0]
                   const typeName = getFullTypeName(typeArgument)
-                  console.log(typeName, 'typeName')
                   return typeName
                 }
               }
@@ -175,7 +213,7 @@ export const vuePropsContainerPlugin = (
 
         }
 
-        function getDefaultFromInitializer (
+        function getValueFromInitializer (
           initializer: Expression,
         ) {
           if (initializer.kind === SyntaxKind.StringLiteral) {
@@ -209,83 +247,105 @@ export const vuePropsContainerPlugin = (
 
 
         }
+        const properties = statement 
+          ? getProperties(statement)
+          : [] as unknown as ReturnType<typeof getProperties>
 
 
-     
-        if (statement) {
-          const properties = getProperties(statement)
+        const propRows = properties.reduce((a, value) => {
+          if (value.kind === SyntaxKind.PropertyAssignment) {
+            const initializer = value.initializer as ObjectLiteralExpression
 
-          const propRows = properties.reduce((a, value) => {
-            if (value.kind === SyntaxKind.PropertyAssignment) {
-              const initializer = value.initializer as ObjectLiteralExpression
+            let prop = getName(value.name) 
 
-              let prop = getName(value.name) 
+            const jsdocs:JSDoc[] = (value as NormalObject).jsDoc ?? [] 
 
-              const jsdocs:JSDoc[] = (value as NormalObject).jsDoc ?? [] 
+            // 找出 description
+            const descriptions = jsdocs.reduce((a, value) => {
+              const comment = value.tags?.find((item) => item.tagName.escapedText === 'description')?.comment || ''
+              return a + comment
+            }, '')
 
-              // 找出 description
-              const descriptions = jsdocs.reduce((a, value) => {
-                const comment = value.tags?.find((item) => item.tagName.escapedText === 'description')?.comment || ''
-                return a + comment
-              }, '')
+            const link = jsdocs.reduce((a, value) => {
+              const comment = value.tags?.find((item) => item.tagName.escapedText === 'link')?.comment || ''
+              return comment as string
+            }, '')
 
-              const link = jsdocs.reduce((a, value) => {
-                const comment = value.tags?.find((item) => item.tagName.escapedText === 'link')?.comment || ''
-                return comment as string
-              }, '')
-
-              if (link) {
-                prop = `[${prop}](${link})`
-              }
-
-
-              
-              const typeProperty = getProperty(initializer, 'type')
-
-              const type = typeProperty 
-                ? getTypeFromInitializer(typeProperty.initializer) 
-                : ''
-              
-              const defaultProperty = getProperty(initializer, 'default')
-
-              const defaultStr = defaultProperty 
-                ? getDefaultFromInitializer(defaultProperty.initializer)
-                : ''
-
-        
-
-              a.push({
-                prop: prop || '-',
-                type: type || '-',
-                default: defaultStr || '-',
-                descriptions: descriptions || '-',
-              })
-              return a
+            if (link) {
+              prop = `[${prop}](${link})`
             }
+
+
+            
+            const typeProperty = getProperty(initializer, 'type')
+
+            const type = typeProperty 
+              ? getTypeFromInitializer(typeProperty.initializer) 
+              : ''
+            
+            const defaultProperty = getProperty(initializer, 'default')
+
+            const defaultStr = defaultProperty 
+              ? getValueFromInitializer(defaultProperty.initializer)
+              : ''
+            
+            const requiredProperty = getProperty(initializer, 'required')
+
+            const required = requiredProperty 
+              ? getValueFromInitializer(requiredProperty.initializer) != 'false' : false
+
+            if (required) {
+              prop = `${prop}*`
+            }
+         
+      
+
+            a.push({
+              prop: prop || '-',
+              // 联合类型中的 '|' 替换为换行 
+              type: type.replaceAll('|', '<br>') || '-',
+              default: defaultStr || '-',
+              descriptions: descriptions || '-',
+            })
             return a
-          }, [] as PropRow[])
+          }
+          return a
+        }, [] as PropRow[])
 
-          console.log(propRows, 'propRows')
+        /* end of  获取变量定义下的所有属性 in propRows*/
 
 
+        /* before add */
+        const beforeRowsStr = getSubBlockquoteContent(
+          tokens, 
+          idx + 2, 
+          'before',
+        )
+        /* end of before add  */
+     
 
 
-          return localMd.render(
-            `|prop|type|default|descriptions|` + '\n' +
-            `|-|-|-|-|` + '\n' +
+        return `<div class="vp-vue-props">` + localMd.render(
+          `|prop|type|default|descriptions|` + '\n' +
+          `|-|-|-|-|` + '\n' +
+
+            `${
+              beforeRowsStr ? beforeRowsStr + '\n' : ''
+            }` +
+
             `${
               propRows.map((item) => {
                 return `${item.prop}|${item.type}|${item.default}|${item.descriptions}`
               }).join('\n')
             }`,
-          )
+        ) + `<!-- `
 
-        }
+        
 
   
 
       } else {
-        return ''
+        return '--></div>'
       }
     },
   })
@@ -307,3 +367,5 @@ export interface PropRow {
   default: string
   descriptions: string
 }
+
+

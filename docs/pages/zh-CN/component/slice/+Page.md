@@ -20,4 +20,11 @@ slice/basic
 slice/scene-layer/index
 :::
 
-## Slice 其他
+## Slice Props
+
+:::props
+slice/src/ctx
+>>>before
+|[ViewUi](./view-ui#viewui-props)| - | - | - | 
+>>>
+:::

@@ -14,4 +14,11 @@ lang: zh-CN
 building-scene-layer/basic
 :::
 
-## BuildingSceneLayer 其他
+## BuildingSceneLayer Props
+
+:::props
+building-scene-layer/src/ctx
+>>>before
+|[Layer Props](./layer#layer-props)| - | - | - |
+>>>
+:::

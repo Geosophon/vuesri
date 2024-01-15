@@ -1,7 +1,7 @@
 import { PropType } from 'vue'
 import { ClickEvent, LoadEvent, PointerMoveEvent } from './types'
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
-import { _VaLayerHitEventsCtx } from '@vuesri-core/components/layer-hit-events'
+
 export const props = {
   ..._VaLayerCtx.props,
   defaultOptions: {

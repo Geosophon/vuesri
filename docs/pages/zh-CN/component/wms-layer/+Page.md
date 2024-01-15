@@ -17,17 +17,17 @@ wms-layer/basic
 
 
 
-<!-- ## Query
+## Query
 
 :::demo
 wms-layer/skzz/query
-::: -->
+:::
 
-<!-- ## cql_filter
+## cql_filter
 
 :::demo
 wms-layer/cql_filter/index
-::: -->
+:::
 
 
 ## Sublayers
@@ -81,3 +81,10 @@ layers: OSM-WMS
 ```
 
 
+## WmsLayer Props
+:::props
+wms-layer/src/ctx
+>>>before
+|[Layer Props](./layer#layer-props)| - | - | - |
+>>>
+:::

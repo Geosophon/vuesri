@@ -21,4 +21,8 @@ geojson-layer/interceptors
 :::
 
 
-## GeojsonLayer 其他
+## GeojsonLayer Props
+:::props
+geojson-layer/src/ctx
+:::
+

@@ -8,10 +8,10 @@ export const props = {
    * @link
    * https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-GraphicsLayer.html#constructors-summary
    */
-  // defaultOptions: {
-  //   type: Object as PropType<__esri.GraphicsLayerProperties>,
-  //   default: () => ({}),
-  // },
+  defaultOptions: {
+    type: Object as PropType<__esri.GraphicsLayerProperties>,
+    default: () => ({}),
+  },
   
   /**
    * @link
