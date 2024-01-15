@@ -13,5 +13,8 @@ const defaultOptions: __esri.MapViewProperties = {
 }
 </script>
 <template>
-  <VaMapView class="demo-map-view" :defaultOptions="defaultOptions"></VaMapView>
+  <VaMapView
+    class="demo-map-view"
+    :default-options="defaultOptions"
+  ></VaMapView>
 </template>

@@ -9,14 +9,11 @@ map-view/basic
 >>>
 :::
 
-
-
 ## MapView Props
+:::props
+map-view/src/ctx
+:::
 
-|prop|type|default|descriptions|
-|-|-|-|-|
-|[defaultOptions](https://developers.arcgis.com/javascript/latest/api-reference/esri-views-MapView.html#constructors-summary)|__esri.MapViewProperties|{}|constructors|
-|:cursor|string|''| cursor in map |
 
 ## MapView Slots
 |name| arguments | descriptions |
