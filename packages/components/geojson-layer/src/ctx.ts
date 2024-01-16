@@ -4,6 +4,13 @@ import { _VaLayerCtx } from '@vuesri-core/components/layer'
 
 export const props = {
   ..._VaLayerCtx.props,
+  
+  /**
+   * @link
+   * https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-GeoJSONLayer.html#constructors-summary
+   * @description
+   * GeoJSONLayer Constructor
+   */
   defaultOptions: {
     type: Object as PropType<__esri.GeoJSONLayerProperties>,
     default: () => ({}),

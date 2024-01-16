@@ -7,12 +7,12 @@ import mitt from 'mitt'
 import { props, emits } from './ctx'
 export default defineComponent({
   name: 'VaMapView',
-  inheritAttrs: false,
   components: {
     ViewEvents, ViewWatchs,
   },
-  emits,
+  inheritAttrs: false,
   props,
+  emits,
   setup (props, { emit }) {
     const viewNode = ref<HTMLDivElement>()
     // init
