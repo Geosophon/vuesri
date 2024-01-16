@@ -11,20 +11,20 @@ const formData = reactive({
 })
 </script>
 <template>
-<VaSceneView>
-  <template #before>
-    <VkfForm 
-      :formItems="formItems"
-      :data="formData"
-      @setData="setData(formData, $event)"
-    ></VkfForm>
-  </template>
-  <VaTdtBasemap 
-    :type="formData.type" 
-    :anno="formData.anno" 
-    :spatial-reference="{
-      wkid: 3857
-    }"
-  ></VaTdtBasemap>
-</VaSceneView>
+  <VaSceneView>
+    <template #before>
+      <VkfForm 
+        :form-items="formItems"
+        :data="formData"
+        @setData="setData(formData, $event)"
+      ></VkfForm>
+    </template>
+    <VaTdtBasemap 
+      :type="formData.type" 
+      :anno="formData.anno" 
+      :spatial-reference="{
+        wkid: 3857
+      }"
+    ></VaTdtBasemap>
+  </VaSceneView>
 </template>
