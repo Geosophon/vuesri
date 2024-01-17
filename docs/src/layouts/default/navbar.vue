@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import VpThemeToggler from '#/vitepress/components/navbar/vp-theme-toggler.vue'
+const base = import.meta.env.VITE_BASE_URL
 
 </script>
 <template>
@@ -8,7 +9,7 @@ import VpThemeToggler from '#/vitepress/components/navbar/vp-theme-toggler.vue'
     class="h-full layout-default-navbar"
   >
     <div class="font-600 plr-l ptb-s text-primary">
-      <a href="/">@vuesri/core</a> 
+      <a :href="base">@vuesri/core</a> 
     </div>
     <VpThemeToggler></VpThemeToggler>
   </div>
