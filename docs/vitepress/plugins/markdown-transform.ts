@@ -29,7 +29,10 @@ export function MarkdownTransform (): Plugin {
     enforce: 'pre',
 
     async transform (code, id) {
+   
       if (!id.endsWith('.md')) return
+
+      if (code.startsWith('<script setup>')) return
 
       let componentId = path.basename(id, '.md')
       
@@ -74,6 +77,7 @@ export function MarkdownTransform (): Plugin {
           `,
         ],
       }
+
 
 
       return combineMarkdown(

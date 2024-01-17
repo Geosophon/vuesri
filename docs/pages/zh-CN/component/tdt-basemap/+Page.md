@@ -7,9 +7,6 @@ lang: zh-CN
 
 TdtBasemap
 
-:::warning
-`SkyBasemap` 已废弃 请使用 `TdtBasemap`
-:::
 
 ## 基础用法
 

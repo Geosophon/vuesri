@@ -1,18 +1,21 @@
+<script setup>
+import { defineAsyncComponent } from 'vue'
+const BasicMapView = defineAsyncComponent(() => import('./basic-map-view.vue'))
+</script>
+
+
 # 快速开始
 
-本节将介绍如何在项目中使用 @vunk/core。
+本节将介绍如何在项目中使用 @vuesri/core .
 
 ## 安装
 
 ```shell
-# pnpm
+# pnpm or npm or yarn
 $ pnpm install @vunk/core@alpha @vuesri/core @arcgis/core
 ```
 
-## 推荐用法
-
-
-### 单组件引入
+## 开始
 
 ```typescript
 // main.ts
@@ -23,25 +26,29 @@ import '@vuesri/core/index.css'
 
 ```vue
 <script lang="ts" setup>
-import { VaMapView } from '@vuesri/core'
-import Map from '@arcgis/core/Map'
-
-const map:__esri.Map = new Map({
-  basemap: 'arcgis-imagery',
-})
+import { VaMapView, VaTdtBasemap } from '@vuesri/core'
 const defaultOptions: __esri.MapViewProperties = {
-  map,
-  center: [-109.254161, 44.920980],
-  zoom: 18,
+  center: [120, 30],
+  zoom: 9,
 }
 </script>
 <template>
-  <VaMapView class="demo-map-view" :defaultOptions="defaultOptions"></VaMapView>
+  <VaMapView :defaultOptions="defaultOptions">
+    <VaTdtBasemap />
+  </VaMapView>
 </template>
 ```
 
+<ClientOnly>
+  <BasicMapView></BasicMapView>
+</ClientOnly>
 
 
-## 开始使用
 
-您可以从现在起启动您的项目。 对于每个组件的用法，请参考单个组件对应的文档。
+## 使用
+
+您可以从现在起启动您的项目。 对于每个组件的用法，请参考单个组件对应的文档。如
+
+[MapView](/zh-CN/component/map-view)
+
+[TdtBasemap](/zh-CN/component/tdt-basemap)
