@@ -13,16 +13,26 @@
     "component library",
     "map components"
   ],
+  "homepage": "https://eralchen.github.io/vuesri",
+  "bugs": {
+    "url": "https://github.com/EralChen/vuesri/issues"
+  },
   "author": "eral-chen",
   "license": "Apache License Version 2.0",
-  "dependencies": {
-    "@arcgis/core": "^4.28.10",
-    "vue": "^3.4.14"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EralChen/vuesri.git"
   },
-  "devDependencies": {
+  "dependencies": {
+    "@vueuse/core": "^10.7.1",
+    "lodash-es": "^4.17.21"
+  },
+  "devDependencies": {    
+    "@arcgis/core": "^4.28.10",
     "rollup": "^4.9.4",
     "ts-morph": "^21.0.1",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "vue": "^3.4.14"
   },
   "peerDependencies": {
     "vue": ">=3.3.0",
