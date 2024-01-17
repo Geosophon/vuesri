@@ -1,6 +1,6 @@
 <h1 style="display:flex; justify-content: center;">
   <!-- <img width="300px" src=""> -->
-  <span align="center">Vuesri</span>
+  <span>Vuesri</span>
 </h1>
 
 <p align="center">
@@ -77,7 +77,7 @@ const defaultOptions: __esri.MapViewProperties = {
 
 您可以从现在起启动您的项目。 对于每个组件的用法，请参考单个组件对应的文档。
 
-[@vuesri/core](https://eralchen.github.io/vuesri-core-docs/)
+[@vuesri/core](https://eralchen.github.io/vuesri)
 在线文档
 
 [@arcgis/core](https://developers.arcgis.com/javascript/latest/) 在线文档
