@@ -3,6 +3,7 @@ import { run, taskWithName } from '@lib-env/shared'
 import clearDist from './clear-dist'
 import toDistType from './to-dist-type'
 import mergeCssToDist from './merge-css-to-dist'
+import copyFiles from './copy-files'
 export default series(
 
   clearDist,
@@ -12,4 +13,6 @@ export default series(
   
   toDistType,
   mergeCssToDist,
+  copyFiles,
+  
 )

@@ -1,12 +1,30 @@
 {
   "name": "@vuesri/core",
   "version": "0.0.51",
-  "description": "Vue3 components for Esri ArcGIS API",
+  "description": "Vue3.x components for @arcgis/core",
   "main": "index.ts",
   "scripts": {
     "build": "gulp -f gulpfile.ts"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC"
+  "keywords": [
+    "vue",
+    "@arcgis/core",
+    "vuesri",
+    "component library",
+    "map components"
+  ],
+  "author": "eral-chen",
+  "license": "Apache License Version 2.0",
+  "devDependencies": {
+    "@arcgis/core": "^4.28.10",
+    "rollup": "^4.9.4",
+    "ts-morph": "^21.0.1",
+    "typescript": "^5.3.3",
+    "vue": "^3.4.14"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3.0",
+    "@arcgis/core": ">=4.18.0",
+    "@vunk/core": ">=0.0.0-alpha.111"
+  }
 }

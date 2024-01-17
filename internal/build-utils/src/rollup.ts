@@ -4,7 +4,7 @@ import { rollup, InputOptions, OutputOptions } from 'rollup'
 import vue from 'rollup-plugin-vue'
 import css from 'rollup-plugin-css-only'
 import { nodeResolve } from '@rollup/plugin-node-resolve'
-import esbuild from 'rollup-plugin-esbuild'
+import esbuild, { minify as minifyPlugin } from 'rollup-plugin-esbuild'
 import { libExternal } from '@lib-env/build-constants'
 import commonjs from '@rollup/plugin-commonjs'
 import vueJsx from 'unplugin-vue-jsx/rollup'
@@ -43,6 +43,10 @@ export function rollupComponents (opts: {
  
         esbuild(),
         commonjs(),
+        minifyPlugin({
+          sourceMap: false,
+          target: 'esnext',
+        }),
       ],
       external: [
         ...libExternal, 
@@ -88,6 +92,10 @@ export async function rollupFile (opts: {
       vue(),
       esbuild(), 
       commonjs(),
+      minifyPlugin({
+        sourceMap: false,
+        target: 'esnext',
+      }),
     ],
     external: [
       ...libExternal,
