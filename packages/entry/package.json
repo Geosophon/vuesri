@@ -1,6 +1,6 @@
 {
   "name": "@vuesri/core",
-  "version": "0.0.51",
+  "version": "1.0.0",
   "description": "Vue3.x components for @arcgis/core",
   "main": "index.ts",
   "scripts": {
@@ -15,12 +15,14 @@
   ],
   "author": "eral-chen",
   "license": "Apache License Version 2.0",
-  "devDependencies": {
+  "dependencies": {
     "@arcgis/core": "^4.28.10",
+    "vue": "^3.4.14"
+  },
+  "devDependencies": {
     "rollup": "^4.9.4",
     "ts-morph": "^21.0.1",
-    "typescript": "^5.3.3",
-    "vue": "^3.4.14"
+    "typescript": "^5.3.3"
   },
   "peerDependencies": {
     "vue": ">=3.3.0",
