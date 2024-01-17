@@ -1,165 +1,90 @@
-## 多应用改造
+<h1 style="display:flex; justify-content: center;">
+  <!-- <img width="300px" src=""> -->
+  <span>Vuesri</span>
+</h1>
 
-1. 拷贝基础app文件夹
-2. 重命名
-3. 添加文件夹名称到 `pnpm-workspace.yaml`
-4. `pnpm i`
-5. 启动应用 `pnpm run -C [name] dev`
+<p align="center">
+  <a href="https://www.npmjs.org/package/@vuesri/core">
+    <img src="https://img.shields.io/npm/v/@vuesri/core.svg" />
+  </a>
+  <a href="https://github.com/EralChen/vuesri">
+    <img src="https://img.shields.io/badge/node-%20%3E%3D%2016-47c219" />
+  </a>
 
-## 使用 arcgis/core
-1. pnpm i
-2. npm run app:init-arcgis
+  
 
-3. main.ts 配置 esriConfig 
+  <a href="https://npmcharts.com/compare/@vuesri/core?minimal=true">
+    <img src="https://img.shields.io/npm/dm/@vuesri/core.svg" />
+  </a>
 
-## 删除 arcgis/core
+  <a target="_black" href="https://github.com/EralChen/vuesri">
+    <img alt="GitHub stars" src="https://img.shields.io/github/stars/EralChen/vuesri-core-docs?style=flat&logo=github" />
+  </a>
+  
+  <br>
 
-1. 删除依赖 "@arcgis/core", "@types/arcgis-js-api", "@vuesri/core"
+</p>
 
-2. 清理 types 
-```ts
-// app/ tsconfig.json
-  "types": [
-    "node",
-    - "arcgis-js-api",
-  ],
+<p align="center">Vuesri - 基于 Arcgis 的 Vue3 地图组件库</p>
+<p align="center">Vuesri - A Vue.js 3 Map library for Arcgis</p>
+
+
+- 💪 全面拥抱 Vue 3 生态
+- 🔥 完整的 TypeScript 类型定义文件
+- 🌏 组件化方式快速构建地图
+
+
+## 安装
+
+```shell
+# pnpm or npm or yarn
+$ pnpm install @vunk/core@alpha @vuesri/core @arcgis/core
 ```
 
-3. 清除 styles
-```ts 
-// styles index.ts
-- import './esri'
+## 使用
+
+```typescript
+// main.ts
+import '@arcgis/core/assets/esri/themes/light/main.css'
+import '@vunk/core/index.css'
+import '@vuesri/core/index.css'
 ```
 
-4. 重置 Viewer 组件
-```jsx
-// app/components/Viewer/index.vue
+```vue
 <script lang="ts" setup>
+import { VaMapView, VaTdtBasemap } from '@vuesri/core'
+const defaultOptions: __esri.MapViewProperties = {
+  center: [120, 30],
+  zoom: 9,
+}
 </script>
 <template>
-  <div></div>
+  <VaMapView :defaultOptions="defaultOptions">
+    <VaTdtBasemap />
+  </VaMapView>
 </template>
 ```
 
-5. pnpm i
 
-## 改造为新的lib仓库
+## Template
 
-### 修改名称
-
-1. 将包名`@vuesri/core` 和 别名`@vuesri-core` 全局替换
-   > 如现在要发布一个 @vuesium/mars3d 的包, 则将： 
-   > `@vuesri/core` => `@vuesium/mars3d`
-   > `@vuesri-core` => `@vuesium-mars3d`
-   
-2. `pnpm i` 重新装包
+如果在集成中遇到了问题，这里有一个最简单的示例 [simple-vuesri](https://github.com/EralChen/simple-vuesri) 供您参考
 
 
 
-### 设置组件前缀
 
-internal/build-constants/name.ts
+## 在线文档
 
-```ts
-/**
- * 新建的组件将以 LIB_PRE 作为前缀
- */ 
-export const LIB_PRE = 'xxx'
-```
+您可以从现在起启动您的项目。 对于每个组件的用法，请参考单个组件对应的文档。
 
+[@vuesri/core](https://eralchen.github.io/vuesri-core-docs/)
+在线文档
 
-
-### 设置排除的依赖
-
-internal/build-constants/config.ts
-
-```ts
-/**
- * libExternal 将在打包的时候排除
- */
-export const libExternal = [
-  'vue',
-  /^@vunk\/core/,
-  // /^@antv\/g6/,
-  /^cesium/,  // 添加 External
-  new RegExp(`^${LIB_NAME}`),
-  new RegExp(`^${LIB_ALIAS}`),
-]
-```
+[@arcgis/core](https://developers.arcgis.com/javascript/latest/) 在线文档
 
 
 
-### package.json 
+## License
 
-
-
-1. 清理原来安装的依赖(依据实际情况)
-  
-   ```json
-   - "@arcgis/core": "^4.25.5", 
-   ```
-
-2. 如果需要添加新的依赖
-
-   ```shell
-   pnpm i [xxx] -S -w
-   ```
-
-3. `pnpm i`  重新装包
-
-
-
-### 清理原有组件
-
-1. 删除 `packages/components` 所有文件夹，不包括文件
-2. 删除 `packages/composables` ，`use-*.ts` 文件，清空 `index.ts`
-
-
-
-### 清理 docs 
-
-1. 重写 `docs\renderer\crowdin\zh-CN\pages\component.json` 
-
-   ```json
-   {	/* 将会作为一个栏目, 在组件文档左侧栏显示 */
-       "basic": {
-           "text": "Basic 基础组件", //栏目标题
-           "children": [ 
-             {
-               "link": "/xxx", // url路径
-               "text": "xxx" // 展示名称
-             }
-           ]
-        }
-   }
-   ```
-
-2.  删除 `docs\examples` 所有文件及文件夹
-
-3.  删除 `docs\pages\zh-CN\component`  所有文件及文件夹
-
-
-
-### 建立第一个组件
-
-1. 新建组件
-
-  ```shell
-  npm run cc -- --name your-component-name
-  ```
-
-  + 该命令会自动根据模板，在`packages\components`  下生成该名称的组件模板
-
-2. 建立相关docs文件
-
-  ```shell
-  npm run ccd -- --p basic --l map --t "Map 地图"
-  ```
-
-  + 该命令会自动在 `docs\renderer\crowdin\zh-CN\pages\component.json`生成记录
-    + `--p` 指的是 `pages/component.json` 中的栏目
-    + `--l`  、`--t` 分别用于该栏目 `children`  下的 `link` 、`text`
-  + 该命令会自动在 `docs\pages\zh-CN\component` 生成基础的 md 文件
-
-
-
+`@vuesri/core` is licensed as
+[Apache License Version 2.0](https://github.com/EralChen/vuesri/LICENSE)
