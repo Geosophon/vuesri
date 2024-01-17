@@ -1,6 +1,6 @@
 <h1 style="display:flex; justify-content: center;">
   <!-- <img width="300px" src=""> -->
-  <span>Vuesri</span>
+  <span align="center">Vuesri</span>
 </h1>
 
 <p align="center">
