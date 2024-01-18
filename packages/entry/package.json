@@ -1,6 +1,6 @@
 {
   "name": "@vuesri/core",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Vue3.x components for @arcgis/core",
   "main": "index.ts",
   "scripts": {
@@ -27,7 +27,7 @@
     "@vueuse/core": "^10.7.1",
     "lodash-es": "^4.17.21"
   },
-  "devDependencies": {    
+  "devDependencies": {
     "@arcgis/core": "^4.28.10",
     "rollup": "^4.9.4",
     "ts-morph": "^21.0.1",
