@@ -6,14 +6,9 @@ import { VaImageryLayer, __VaImageryLayer } from '@vuesri-core/components/imager
 import { computed, ref } from 'vue'
 import { FormItemRendererSource, VkfForm } from '@vunk/form'
 import { setData } from '@vunk/core'
+import { FlowRenderer, Color } from '@vuesri-core/arcgis'
 
-import { ColorVariable, FlowRenderer, Color } from '@vuesri-core/arcgis'
-
-const url1 = 'https://skzz.cn/server/rest/services/lzz122604/ImageServer'
-const url2 = 'https://skzz.cn/server/rest/services/FCFW/fc_20231226/ImageServer'
-const url3 = 'https://tiledimageservices.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/NLDAS_Hourly_8_30_2021/ImageServer'
-const url4 = 'https://skzz.cn/server/rest/services/LZZ122502/ImageServer'
-const url5 = 'https://skzz.cn/server/rest/services/FCFW/2023-12-27-10/ImageServer'
+const url7 = 'https://jiegan.zjsophon.com/server/rest/services/FCFW/wind_sample_20240117_20240117/ImageServer'
 
 const formData = ref({
   color: 'rgba(255, 0, 0, 0.5)',
@@ -82,7 +77,7 @@ const formItems: FormItemRendererSource<keyof typeof renderer.value>[] = [
     ></VaTdtBasemap>
     <VaImageryLayer
       :renderer="renderer"
-      :url="url5"
+      :url="url7"
       @load="layerLoad"
     >
     </VaImageryLayer>

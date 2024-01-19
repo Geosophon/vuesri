@@ -17,34 +17,36 @@ const layerLoad:__VaMapImageLayer.OnLoad = async (e) => {
 
 </script>
 <template>
-<VaMapView :defaultOptions="{
-  zoom: 2
-}">
-  <VaTdtBasemap 
-    :type="'vec_w'"
-    :anno="false" 
-  
-    :spatial-reference="{
-      wkid: 3857
+  <VaMapView
+    :default-options="{
+      zoom: 2
     }"
-  ></VaTdtBasemap>
-  
-  <VaMapImageLayer
-    :url="url1"
-    @load="layerLoad"
-    :sublayers="[
-      {
-        id: 0,
-        visible: true,
-        opacity: 0.9,
-      },
-      {
-        id: 1,
-        visible: true,
-        opacity: 0.5,
-      }
-    ]"
   >
-  </VaMapImageLayer>
-</VaMapView>
+    <VaTdtBasemap 
+      :type="'vec_w'"
+      :anno="false" 
+  
+      :spatial-reference="{
+        wkid: 3857
+      }"
+    ></VaTdtBasemap>
+  
+    <VaMapImageLayer
+      :url="url1"
+      :sublayers="[
+        {
+          id: 0,
+          visible: true,
+          opacity: 0.9,
+        },
+        {
+          id: 1,
+          visible: true,
+          opacity: 0.5,
+        }
+      ]"
+      @load="layerLoad"
+    >
+    </VaMapImageLayer>
+  </VaMapView>
 </template>
