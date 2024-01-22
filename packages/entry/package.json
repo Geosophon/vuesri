@@ -1,6 +1,6 @@
 {
   "name": "@vuesri/core",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Vue3.x components for @arcgis/core",
   "main": "index.ts",
   "scripts": {
@@ -8,8 +8,10 @@
   },
   "keywords": [
     "vue",
-    "@arcgis/core",
+    "esri",
     "vuesri",
+    "@arcgis/core",
+    "ArcGIS Maps SDK",
     "component library",
     "map components"
   ],
