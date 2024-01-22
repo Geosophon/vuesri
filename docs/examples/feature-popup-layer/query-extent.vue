@@ -5,6 +5,9 @@ import { VaServerFeatureLayer, __VaServerFeatureLayer } from '@vuesri-core/compo
 import { VaFeaturePopupLayer } from '@vuesri-core/components/feature-popup-layer'
 import { levelToScale } from '@vuesri-core/shared/config/tile-info/3857'
 
+const url = 'https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/US_National_Parks_Annual_Visitation/FeatureServer/0'
+
+
 const layerLoad:__VaServerFeatureLayer.OnLoad = async (e) => {
   const view = e.view as __esri.SceneView
   await e.layer.when()
@@ -17,29 +20,33 @@ const layerClick:__VaServerFeatureLayer.OnClick = async (e) => {
   }
 }
 const maxScale = levelToScale[18]
-const minScale = levelToScale[15]
+const minScale = levelToScale[4]
 </script>
 <template>
-<VaSceneView>
-  <VaSkyBasemap :type="'vec_w'" :spatial-reference="{ wkid: 3857 }"></VaSkyBasemap>
-  <VaServerFeatureLayer 
-    :visible="false"
-    :cursor="'pointer'"
-    :url="'http://192.168.110.119:6080/arcgis/rest/services/xzqh/nbs_xzqh4490/MapServer/3/query'"
-    @load="layerLoad"
-    @click="layerClick"
-
-  >
-    <VaFeaturePopupLayer class="fpl-demo" :queryExtent="true"
-    :maxScale="maxScale"
-    :minScale="minScale"
+  <VaSceneView>
+    <VaSkyBasemap
+      :type="'vec_w'"
+      :spatial-reference="{ wkid: 3857 }"
+    ></VaSkyBasemap>
+    <VaServerFeatureLayer 
+      :visible="false"
+      :cursor="'pointer'"
+      :url="url"
+      @load="layerLoad"
+      @click="layerClick"
     >
-      <template #default="{ attributes }">
-        {{ attributes.qx_name }}
-      </template>
-    </VaFeaturePopupLayer>
-  </VaServerFeatureLayer>
-</VaSceneView>
+      <VaFeaturePopupLayer
+        class="fpl-demo"
+        :query-extent="true"
+        :max-scale="maxScale"
+        :min-scale="minScale"
+      >
+        <template #default="{ attributes }">
+          {{ attributes.Park }}
+        </template>
+      </VaFeaturePopupLayer>
+    </VaServerFeatureLayer>
+  </VaSceneView>
 </template>
 <style>
 .fpl-demo{

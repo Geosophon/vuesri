@@ -5,7 +5,13 @@ lang: zh-CN
 
 # FeaturePopupLayer
 
-FeaturePopupLayer
+FeaturePopupLayer 通过 `layer.queryFeatures` 查询要素，然后将查询结果以 [GeoViewUi](../geo-view-ui/+Page.md) 为 DOM 定位到地图上。
+
+[featureLayer.queryFeatures()](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#queryFeatures)
+
+[geoJSONLayer.queryFeatures()](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-GeoJSONLayer.html#queryFeatures)
+
+
 
 
 ## 基础用法
@@ -15,6 +21,14 @@ feature-popup-layer/basic
 :::
 
 ## OutSpatialReference
+
+:::tip
+若底图坐标系和图层坐标系不一致，`FeaturePopupLayer` DOM 无法正常定位到地图上，需要设置 `outSpatialReference` 为底图坐标系。
+:::
+
+:::warning
+`>= v1.0.2` 开始将默认设置 `outSpatialReference`, 无需手动设置。
+:::
 
 :::demo
 feature-popup-layer/out-spatial-reference

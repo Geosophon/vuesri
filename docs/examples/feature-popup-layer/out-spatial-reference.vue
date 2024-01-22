@@ -1,9 +1,11 @@
 <script lang="ts" setup>
 import { VaSceneView } from '@vuesri-core/components/scene-view'
-import { VaSkyBasemap } from '@vuesri-core/components/sky-basemap'
+import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { VaServerFeatureLayer, __VaServerFeatureLayer } from '@vuesri-core/components/server-feature-layer'
 import { VaFeaturePopupLayer } from '@vuesri-core/components/feature-popup-layer'
 import { VaViewWhen } from '@vuesri-core/components/view-when'
+const url = 'https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/US_National_Parks_Annual_Visitation/FeatureServer/0'
+
 const layerLoad:__VaServerFeatureLayer.OnLoad = async (e) => {
   const view = e.view as __esri.SceneView
   await e.layer.when()
@@ -18,27 +20,32 @@ const layerClick:__VaServerFeatureLayer.OnClick = async (e) => {
 
 </script>
 <template>
-<VaSceneView>
-  <VaSkyBasemap :type="'vec_w'" :spatial-reference="{ wkid: 3857 }"></VaSkyBasemap>
+  <VaSceneView>
+    <VaTdtBasemap
+      :type="'vec_c'"
+      :spatial-reference="{ wkid: 4490 }"
+    ></VaTdtBasemap>
 
-  <VaServerFeatureLayer 
-    :cursor="'pointer'"
-    :url="'http://119.3.132.67:6080/arcgis/rest/services/YJKC/yjkc_yjkcfw/MapServer/1'"
-    @load="layerLoad"
-    @click="layerClick"
-  >
-    <VaViewWhen>
-      <template #default="{ view }">
-          <VaFeaturePopupLayer class="fpl-demo" :query="{
-            outSpatialReference: view.spatialReference,
-          }">
+    <VaServerFeatureLayer 
+      :cursor="'pointer'"
+      :url="url"
+      @load="layerLoad"
+      @click="layerClick"
+    >
+      <VaViewWhen>
+        <template #default="{ view }">
+          <VaFeaturePopupLayer
+            class="fpl-demo"
+            :query="{
+              outSpatialReference: view.spatialReference,
+            }"
+          >
             aaaabbb
           </VaFeaturePopupLayer>
-      </template>
-    </VaViewWhen>
-
-  </VaServerFeatureLayer>
-</VaSceneView>
+        </template>
+      </VaViewWhen>
+    </VaServerFeatureLayer>
+  </VaSceneView>
 </template>
 <style>
 .fpl-demo{

@@ -18,21 +18,24 @@ const layerClick:__VaServerFeatureLayer.OnClick = async (e) => {
 
 </script>
 <template>
-<VaSceneView>
-  <VaSkyBasemap :type="'vec_w'" :spatial-reference="{ wkid: 3857 }"></VaSkyBasemap>
-  <VaServerFeatureLayer 
-    :cursor="'pointer'"
-    :url="'https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/US_National_Parks_Annual_Visitation/FeatureServer/0'"
-    @load="layerLoad"
-    @click="layerClick"
-  >
-    <VaFeaturePopupLayer class="fpl-demo" >
-      <template #default="{ attributes }">
-        {{ attributes.Park }}
-      </template>
-    </VaFeaturePopupLayer>
-  </VaServerFeatureLayer>
-</VaSceneView>
+  <VaSceneView>
+    <VaSkyBasemap
+      :type="'vec_w'"
+      :spatial-reference="{ wkid: 3857 }"
+    ></VaSkyBasemap>
+    <VaServerFeatureLayer 
+      :cursor="'pointer'"
+      :url="'https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/US_National_Parks_Annual_Visitation/FeatureServer/0'"
+      @load="layerLoad"
+      @click="layerClick"
+    >
+      <VaFeaturePopupLayer class="fpl-demo">
+        <template #default="{ attributes }">
+          {{ attributes.Park }}
+        </template>
+      </VaFeaturePopupLayer>
+    </VaServerFeatureLayer>
+  </VaSceneView>
 </template>
 <style>
 .fpl-demo{
