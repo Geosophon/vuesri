@@ -39,14 +39,16 @@ export default defineComponent({
 
     const queryGeometry = shallowReactive({} as Record<'view'| 'current'| 'queried', __esri.Extent>)
 
-    const setFeatures = () => {
-      if (!visible.value) return Promise.resolve()
+    const setFeatures = async () => {
+      if (!visible.value) return 
 
+      await view.when()
       return layer.queryFeatures({
         returnGeometry: true,
         outFields: ['*'],
         where: '1=1',
         geometry: queryGeometry.current,
+        outSpatialReference: view.spatialReference,
         ...props.query,
       }).then((featureSet) => {
         features.value = featureSet.features.map((item) => {
