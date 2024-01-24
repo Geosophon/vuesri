@@ -9,7 +9,7 @@ import { appRoot, srcRoot } from './path.config'
 
 import path from 'path'
 
-import Inspect from 'vite-plugin-inspect'
+// import Inspect from 'vite-plugin-inspect'
 import Icons from 'unplugin-icons/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 
@@ -138,7 +138,7 @@ export default defineConfig(async ({ mode }) => {
       }),
 
       Icons(),
-      Inspect(),
+      // Inspect(),
     ],
     // We manually add a list of dependencies to be pre-bundled, in order to avoid a page reload at dev start which breaks vike's CI
     optimizeDeps: { 

@@ -120,6 +120,10 @@
       {
         "link": "/wfs-layer",
         "text": "WfsLayer"
+      },
+      {
+        "link": "/vector-tile-layer",
+        "text": "VectorTileLayer"
       }
     ]
   },

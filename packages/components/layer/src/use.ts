@@ -1,8 +1,7 @@
-import { watchEffect } from 'vue'
+import { watchEffect , onUnmounted, watch } from 'vue'
 import { Map as EsriMap } from '@vuesri-core/arcgis'
 import { sCursor, sIndex, sIndexTopping } from '@vuesri-core/shared/symbol'
 import { useSetVisible } from '@vuesri-core/composables/attrs'
-import { onUnmounted, watch } from 'vue'
 
 export function useAddLayer (map: __esri.Map|__esri.Collection<__esri.Layer>,
    layer: __esri.Layer, props: {

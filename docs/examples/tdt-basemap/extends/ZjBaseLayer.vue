@@ -4,11 +4,11 @@ import { VaWebTileLayer, __VaWebTileLayer } from '@vuesri-core/components/web-ti
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 import { useView } from '@vuesri-core/composables'
 export default defineComponent({
-  inheritAttrs: false,
   components: {
     VaWebTileLayer,
     VaBasemapBaseLayers,
   },
+  inheritAttrs: false,
   setup () {
     const view = useView()
     const baseLayer = view.map.basemap.baseLayers.getItemAt(0) as __esri.TileLayer
@@ -29,10 +29,9 @@ export default defineComponent({
 </script>
 <template>
   <VaWebTileLayer 
-    :defaultOptions="defaultOptions" 
+    :default-options="defaultOptions" 
     :orphan="true" 
     v-bind="$attrs"
-
   >
     <VaBasemapBaseLayers />
   </VaWebTileLayer>
