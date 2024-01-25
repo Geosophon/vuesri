@@ -15,7 +15,7 @@ export const props = {
   /**
    * TILEMATRIX
    */
-  tileMatrixSet: {
+  tileMatrixSetId: {
     type: String,
     default: 'EPSG:4326',
   },

@@ -8,7 +8,7 @@ export const geoserverStaticParams = {
 
 export const createGeoserverParams = (props: {
   layerId: string
-  tileMatrixSet: string
+  tileMatrixSetId: string
 }) => ({
   ...geoserverStaticParams,
 
@@ -16,14 +16,14 @@ export const createGeoserverParams = (props: {
   TILECOL: '{x}',
 
   LAYER: props.layerId,
-  TILEMATRIXSET: props.tileMatrixSet,
+  TILEMATRIXSET: props.tileMatrixSetId,
   TILEMATRIX: `{z}`,
 })
 
 export const createVectorTileJson = (props: {
   url: string
   layerId: string
-  tileMatrixSet: string
+  tileMatrixSetId: string
 }, tileInfo: __esri.TileInfo) => {
   return {
     'currentVersion': 10.81,
@@ -35,7 +35,7 @@ export const createVectorTileJson = (props: {
         .entries(
           createGeoserverParams({
             layerId: props.layerId,
-            tileMatrixSet: props.tileMatrixSet,
+            tileMatrixSetId: props.tileMatrixSetId,
           }),
         )
         .map(([key, value]) => `${key}=${value}`)

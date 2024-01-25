@@ -40,13 +40,13 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
       :type="'vec_c'"
     ></VaTdtBasemap>
 
-    <!-- <VaGeoserverVectorTileLayer
-      v-if="tileMatrixSetReflect[tileMatrixSet]?.tileInfo"
+    <VaGeoserverVectorTileLayer
+      v-if="tileMatrixSetReflect[tileMatrixSetId]?.tileInfo"
       :url="vectorUrl"
       :layer-id="'cite:V20240121-000001-P3'"
-      :tile-matrix-set="tileMatrixSet"
-      :tile-info="tileMatrixSetReflect[tileMatrixSet].tileInfo"
-    ></VaGeoserverVectorTileLayer> -->
+      :tile-matrix-set="tileMatrixSetId"
+      :tile-info="tileMatrixSetReflect[tileMatrixSetId].tileInfo"
+    ></VaGeoserverVectorTileLayer>
 
     <VaWmtsLayer
       :url="baseUrl"
@@ -60,7 +60,7 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
         format: 'image/png',
         layerId: 'cite:V20240121-000001-P3'
       }"
-      :opacity="1"
+      :opacity="0.1"
       
       @load="wmtsLayerLoad"
     >

@@ -50,7 +50,7 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
       </VaSceneView>
     </template>
     <template #two>
-      <VaMapView>
+      <!-- <VaMapView>
         <VaTdtBasemap
           :spatial-reference="{
             wkid: 4326
@@ -72,7 +72,7 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
           @load="wmtsLayerLoad"
         >
         </VaWmtsLayer>
-      </VaMapView>
+      </VaMapView> -->
     </template>
   </VkDuplex>
 </template>

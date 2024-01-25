@@ -32,7 +32,7 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
         :active-layer="{
           id: 'cite:lzz0',
           imageFormat: 'image/png',
-          tileMatrixSetId: 'EPSG:900913'
+          tileMatrixSetId: 'lzz3857'
         }"
         :custom-parameters="{
           layerId: 'cite:lzz0'
