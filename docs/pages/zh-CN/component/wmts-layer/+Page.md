@@ -14,11 +14,25 @@ WmtsLayer
 wmts-layer/basic
 :::
 
+
+<!-- ## Basemap
+
+:::demo 
+wmts-layer/basemap
+:::  -->
+
+
 ## ActiveLayer
 
 :::demo
 wmts-layer/active-layer/index
 :::
+
+<!-- ## TileMatrixSet
+
+:::demo
+wmts-layer/tile-matrix-set
+::: -->
 
 ## WmtsLayer Props
 

@@ -11,8 +11,8 @@ export default defineComponent({
     VaBasemapBaseLayers,
     VaTdtWebTileLayer,
   },
-  emits,
   props,
+  emits,
   setup (props) {
     const annoType = computed(() => {
       const baseTypeInfo = props.type.split('_')
@@ -43,17 +43,17 @@ export default defineComponent({
 <template>
   <VaBasemap 
     :orphan="orphan" 
-    :thumbnailUrl="thumbnailUrl" 
+    :thumbnail-url="thumbnailUrl" 
     @load="$emit('load', $event)"
   >
     <!-- layer -->
     <VaTdtWebTileLayer
-      :defaultOptions="webTileLayerOptions"
+      :default-options="webTileLayerOptions"
       :type="type"
       :orphan="true"
-      :spatialReference="spatialReference"
-      :maxScale="maxScale"
-      :minScale="minScale"
+      :spatial-reference="spatialReference"
+      :max-scale="maxScale"
+      :min-scale="minScale"
       :token="token"
       :title="'tdt_web_tile_layer'"
     >
@@ -65,11 +65,11 @@ export default defineComponent({
       v-if="anno"
       :type="annoType"
       :orphan="true"
-      :spatialReference="spatialReference"
-      :maxScale="maxScale"
-      :minScale="minScale"
+      :spatial-reference="spatialReference"
+      :max-scale="maxScale"
+      :min-scale="minScale"
       :token="token"
-      :defaultOptions="webTileLayerOptions"
+      :default-options="webTileLayerOptions"
       :title="'tdt_web_tile_layer_anno'"
     >
       <VaBasemapBaseLayers />

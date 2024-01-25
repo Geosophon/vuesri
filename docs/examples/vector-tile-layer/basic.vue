@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { VaVectorTileLayer } from '@vuesri-core/components/vector-tile-layer'
-import { VaTdtBasemap } from '@vuesri/core'
-import { Style } from 'mapbox-gl'
+import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
+import type { Style } from 'mapbox-gl'
 
 
 const style = {
@@ -130,9 +130,7 @@ const style = {
       :type="'img_w'"
     ></VaTdtBasemap>
     <VaVectorTileLayer
-      :default-options="{
-        style
-      }"
+      :style="style"
     ></VaVectorTileLayer>
   </VaSceneView>
 </template>

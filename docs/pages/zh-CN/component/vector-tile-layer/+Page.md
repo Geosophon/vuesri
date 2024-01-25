@@ -14,10 +14,4 @@ VectorTileLayer
 vector-tile-layer/basic
 :::
 
-## geoserver
-
-:::demo 
-vector-tile-layer/geoserver
-:::
-
 ## VectorTileLayer 其他

@@ -7,7 +7,7 @@ import * as heatmapRendererCreator from 'esri/smartMapping/renderers/heatmap'
 import esriConfig from 'esri/config'
 
 
-import { FlowRenderer } from 'esri/rasterRenderers'
+
 import ColorVariable from 'esri/renderers/visualVariables/ColorVariable'
 import Color from 'esri/Color'
 import Map from 'esri/Map'
@@ -41,7 +41,7 @@ import { ScaleRangeLayer } from 'esri/layers/mixins/ScaleRangeLayer'
 import Layer from 'esri/layers/Layer'
 
 import Handles from 'esri/core/Handles'
-import * as reactiveUtils from 'esri/core/reactiveUtils'
+
 import * as projection from 'esri/geometry/projection'
 import BaseLayerView2D from 'esri/views/2d/layers/BaseLayerView2D'
 
@@ -92,7 +92,6 @@ export {
   HeatmapRenderer,
   SimpleRenderer,
   heatmapRendererCreator,
-  FlowRenderer,
   ColorVariable,
   Color,
   Map,
@@ -111,7 +110,6 @@ export {
   ScaleRangeLayer,
   Layer,
   Handles,
-  reactiveUtils,
   projection,
   BaseLayerView2D,
   PopupTemplate,

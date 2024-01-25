@@ -124,6 +124,10 @@
       {
         "link": "/vector-tile-layer",
         "text": "VectorTileLayer"
+      },
+      {
+        "link": "/geoserver-vector-tile-layer",
+        "text": "GeoserverVectorTileLayer"
       }
     ]
   },

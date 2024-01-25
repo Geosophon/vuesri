@@ -6,7 +6,8 @@ import { VaImageryLayer, __VaImageryLayer } from '@vuesri-core/components/imager
 import { computed, ref } from 'vue'
 import { FormItemRendererSource, VkfForm } from '@vunk/form'
 import { setData } from '@vunk/core'
-import { FlowRenderer, Color } from '@vuesri-core/arcgis'
+import { Color } from '@vuesri-core/arcgis'
+import { FlowRenderer } from '@vuesri-core/arcgis/4.23'
 
 const url7 = 'https://jiegan.zjsophon.com/server/rest/services/FCFW/wind_sample_20240117_20240117/ImageServer'
 

@@ -2,14 +2,15 @@
 import { props, emits } from './ctx'
 import { defineComponent, inject, markRaw, nextTick, onUnmounted, provide, ref, watchEffect } from 'vue'
 import { GraphicToNode } from './types'
-import { PopupTemplate, reactiveUtils } from '@vuesri-core/arcgis'
+import { PopupTemplate } from '@vuesri-core/arcgis'
 import { useView } from '@vuesri-core/shared/use'
+import { reactiveUtils } from '@vuesri-core/arcgis/4.23'
 type MapValue<T> = T extends Map<any, infer V> ? V : never
 
 export default defineComponent({
   name: 'VaPopupTemplate',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView()
     const instance = inject<{ popupTemplate: __esri.PopupTemplate } | null>('vaSublayer', null) 

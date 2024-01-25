@@ -1,4 +1,6 @@
-import { Handles, reactiveUtils, Polygon, projection, BaseLayerView2D } from '@vuesri-core/arcgis'
+import { Handles, Polygon, projection, BaseLayerView2D } from '@vuesri-core/arcgis'
+import { reactiveUtils } from '@vuesri-core/arcgis/4.23'
+
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 /* @ts-ignore */

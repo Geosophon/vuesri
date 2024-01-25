@@ -7,22 +7,26 @@ import { useView } from '@vuesri-core/composables'
 
 export default defineComponent({
   name: 'VaWmtsLayer',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView()
     const map = view.map
 
     const layer = new WMTSLayer({
       ...props.defaultOptions,
+
     })
 
-    const sublayerReflect = shallowRef<Record<string, __esri.WMTSSublayer>>({})
+    const sublayerReflect = shallowRef<
+      Record<string, __esri.WMTSSublayer>
+    >({})
     layer.when(() => {
       sublayerReflect.value = layer.sublayers.reduce((prev, cur) => {
-        prev[cur.id] = cur
+        prev[cur.id] = cur as __esri.WMTSSublayer
         return prev
       }, {} as Record<string, __esri.WMTSSublayer>)
+      console.log('sublayerReflect: ', sublayerReflect.value)
     })
 
     watchEffect(() => {
@@ -40,14 +44,26 @@ export default defineComponent({
     watchEffect(() => {
       if (!props.sublayers) return  
       layer.sublayers = props.sublayers as unknown as __esri.Collection<__esri.WMTSSublayer>
-
     })
 
 
-    watch(() => props.activeLayer?.id, (v) => {
-      if (!v) return
+    watch(() => [
+      props.activeLayer?.id,
+      props.activeLayer?.imageFormat,
+    ], ([id, imageFormat]) => {
+      
+      if (!id) return
+ 
+
       layer.when().then(() => {
-        layer.activeLayer = sublayerReflect.value[v]
+        const beActiveLayer = sublayerReflect.value[id]
+        
+        if (imageFormat) {
+          beActiveLayer.imageFormat = imageFormat as string
+        }
+
+        layer.activeLayer = beActiveLayer as __esri.WMTSSublayer
+        console.log('layer.activeLayer: ', layer.activeLayer)
         layer.refresh()
       })
     }, { immediate: true })

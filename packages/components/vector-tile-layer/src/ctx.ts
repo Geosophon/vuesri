@@ -6,6 +6,12 @@ export const props = {
     type: Object as PropType<__esri.VectorTileLayerProperties>,
     default: () => ({}),
   },
+
+  style: {
+    type: Object as PropType<any>,
+    default: () => ({}),
+  },
+
 }
 
 export const emits = {

@@ -8,12 +8,12 @@ import mitt from 'mitt'
 import { ViewEvents, ViewWatchs } from '@vuesri-core/components/view'
 export default defineComponent({
   name: 'VaSceneView',
-  inheritAttrs: false,
   components: {
     ViewEvents, ViewWatchs,
   },
-  emits,
+  inheritAttrs: false,
   props,
+  emits,
   setup (props, { emit }) {
     const viewNode = ref<HTMLDivElement>()
     // core

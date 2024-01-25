@@ -7,7 +7,6 @@ import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers
 <template>
   <VaSceneView>
     <VaBasemap>
-
       <!-- 设置图层待挂载 -->
       <VaTileLayer 
         :orphan="true" 
@@ -16,7 +15,6 @@ import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers
         <!-- 使用插件挂载到 basemap.baselayers  -->
         <VaBasemapBaseLayers></VaBasemapBaseLayers>
       </VaTileLayer>
-
     </VaBasemap>
   </VaSceneView>
 </template>
