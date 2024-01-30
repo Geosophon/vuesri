@@ -27,9 +27,7 @@ export const createVectorTileJson = (props: {
 }, tileInfo: __esri.TileInfo) => {
   return {
     'currentVersion': 10.81,
-    // 'name': 'World_Basemap_v2',
     'capabilities': 'TilesOnly',
-    // 'type': 'indexedVector',
     'tiles': [
       props.url + '?' + Object
         .entries(
@@ -41,7 +39,6 @@ export const createVectorTileJson = (props: {
         .map(([key, value]) => `${key}=${value}`)
         .join('&'),
     ],
-    // 'exportTilesAllowed': true,
     'initialExtent': {
       ...fullExtent,
       'spatialReference': {
@@ -55,22 +52,7 @@ export const createVectorTileJson = (props: {
         'wkid': 4326,
       },
     },
-    'minScale': 0,
-    'maxScale': 0,
     'tileInfo': tileInfo,
-    'maxzoom': 22,
-    'minLOD': 0,
-    'maxLOD': 16,
-    // 'resourceInfo': {
-    //   'styleVersion': 8,
-    //   'tileCompression': 'gzip',
-    //   'cacheInfo': {
-    //     'storageInfo': {
-    //       'packetSize': 128,
-    //       'storageFormat': 'compactV2',
-    //     },
-    //   },
-    // },
-    // 'maxExportTilesCount': 10000,
+
   }
 }

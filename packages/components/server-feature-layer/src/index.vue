@@ -14,8 +14,8 @@ export default defineComponent({
   components: {
     VaLayerHitEvents,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView()
     const map = view.map

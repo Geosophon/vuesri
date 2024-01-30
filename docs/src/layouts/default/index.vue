@@ -37,6 +37,8 @@ onContentUpdated(() => {
   hooks: ['beforeUnmount'],
 })
 
+
+
 </script>
 <template>
   <VkDuplex class="layout-default">

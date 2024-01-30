@@ -1,7 +1,7 @@
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import { PropType } from 'vue'
-import { LoadEvent } from './types'
+import { LoadEvent, OverwriteCapabilities } from './types'
 
 export const props = {
   ..._VaLayerCtx.props,
@@ -11,7 +11,7 @@ export const props = {
   },
   url: {
     type: String,
-    required: true,
+    required: true as const,
   },
   serviceMode: {
     type: String as PropType<__esri.WMTSLayer['serviceMode']>,
@@ -29,6 +29,15 @@ export const props = {
 
   activeLayer: {
     type: Object as PropType<__esri.WMTSSublayerProperties>,
+    default: undefined,
+  },
+
+  /**
+   * @description
+   * 重写 Capabilities
+   */
+  overwriteCapabilities: {
+    type: Object as PropType<OverwriteCapabilities>,
     default: undefined,
   },
 }

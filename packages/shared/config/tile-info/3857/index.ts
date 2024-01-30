@@ -1,3 +1,4 @@
+import { TileInfo } from '@vuesri-core/arcgis'
 
 export const lods = [
   { 'level': 0, 'resolution': 156543.033928, 'scale': 591657527.591555 },
@@ -25,6 +26,8 @@ export const lods = [
   { 'level': 22, 'resolution': 0.03732276770595208, 'scale': 141.062147 },
   { 'level': 23, 'resolution': 0.01866138385297604, 'scale': 70.5310735 },
 ]
+
+
 export const origin = {
   x: -20037508.342787,
   y: 20037508.342787,
@@ -49,3 +52,21 @@ export const fullExtent = {
   xmax: 20037508.34278,
   ymax: 20037508.342787,
 }
+
+
+export const tileInfo = new TileInfo( {
+  'dpi': 96,
+  'origin': {
+    'spatialReference': {
+      'wkid': 3857,
+    },
+    'x': -20037508.342787,
+    'y': 20037508.342787,
+  },
+  lods,
+  size: [256, 256],
+  'spatialReference': {
+    'wkid': 3857,
+  },
+})
+

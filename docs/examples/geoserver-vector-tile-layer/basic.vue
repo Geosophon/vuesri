@@ -43,7 +43,7 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
     <VaGeoserverVectorTileLayer
       v-if="tileMatrixSetReflect[tileMatrixSetId]?.tileInfo"
       :url="vectorUrl"
-      :layer-id="'cite:V20240121-000001-P3'"
+      :layer-id="'cite:wyy005'"
       :tile-matrix-set="tileMatrixSetId"
       :tile-info="tileMatrixSetReflect[tileMatrixSetId].tileInfo"
     ></VaGeoserverVectorTileLayer>
@@ -52,15 +52,15 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
       :url="baseUrl"
       :service-mode="'KVP'"
       :active-layer="{
-        id: 'cite:V20240121-000001-P3',
+        id: 'cite:wyy005',
         imageFormat: 'image/png',
         tileMatrixSetId: tileMatrixSetId
       }"
       :custom-parameters="{
         format: 'image/png',
-        layerId: 'cite:V20240121-000001-P3'
+        layerId: 'cite:wyy005'
       }"
-      :opacity="0.1"
+      :opacity="0.5"
       
       @load="wmtsLayerLoad"
     >

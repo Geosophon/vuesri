@@ -27,21 +27,26 @@ esriConfig.request.interceptors?.push({
 
 </script>
 <template>
-<VaMapView :defaultOptions="{
-  zoom: 7,
-  center: [121.34822492731212, 28.95909791842632],
-}" >
-  <VaTdtBasemap :type="'vec_w'" :token="tdtPcTk"
-    :spatialReference="{
-      wkid: 3857
+  <VaMapView
+    :default-options="{
+      zoom: 7,
+      center: [121.34822492731212, 28.95909791842632],
     }"
-  ></VaTdtBasemap>
+  >
+    <VaTdtBasemap
+      :type="'vec_w'"
+      :token="tdtPcTk"
+      :spatial-reference="{
+        wkid: 3857
+      }"
+    ></VaTdtBasemap>
 
-  <VaViewWhen>
-    <VaPrint :defaultOptions="{
-      printServiceUrl: printServiceUrl
-    }"></VaPrint>
-  </VaViewWhen>
-
-</VaMapView>
+    <VaViewWhen>
+      <VaPrint
+        :default-options="{
+          printServiceUrl: printServiceUrl
+        }"
+      ></VaPrint>
+    </VaViewWhen>
+  </VaMapView>
 </template>

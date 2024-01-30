@@ -1,12 +1,10 @@
 <script lang="ts" setup>
-import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaSceneView } from '@vuesri-core/components/scene-view'
-import { VaGeoserverVectorTileLayer } from '@vuesri-core/components/geoserver-vector-tile-layer'
+import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
-import { Style } from 'mapbox-gl'
 import { VaWmtsLayer, __VaWmtsLayer } from '@vuesri-core/components/wmts-layer'
-import { shallowReactive, shallowRef } from 'vue'
 import { VkDuplex } from '@vunk/core'
+
 const baseUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
 
 
@@ -24,7 +22,11 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
     :direction="'row'"
   >
     <template #one>
-      <VaSceneView>
+      <VaSceneView
+        :default-options="{
+          viewingMode: 'global'
+        }"
+      >
         <VaTdtBasemap
           :spatial-reference="{
             wkid: 3857,
@@ -37,12 +39,18 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
           :url="baseUrl"
           :service-mode="'KVP'"
           :active-layer="{
-            id: 'cite:lzz0',
+            id: 'cite:V20240129-000001-P2',
             imageFormat: 'image/png',
-            tileMatrixSetId: 'EPSG:3857'
+            tileMatrixSetId: 'EPSG:900913',
           }"
           :custom-parameters="{
-            layerId: 'cite:lzz0'
+            layerId: 'cite:V20240129-000001-P2',
+            format: 'image/png'
+          }"
+          :overwrite-capabilities="{
+            replaceTileMatrixSets: [
+              { find: 'EPSG:900913', replacement: 'PM' },
+            ],
           }"
           @load="wmtsLayerLoad"
         >
@@ -62,12 +70,12 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
           :url="baseUrl"
           :service-mode="'KVP'"
           :active-layer="{
-            id: 'cite:lzz0',
+            id: 'cite:V20240129-000001-P2',
             imageFormat: 'image/png',
             tileMatrixSetId: 'EPSG:4326'
           }"
           :custom-parameters="{
-            layerId: 'cite:lzz0'
+            layerId: 'cite:V20240129-000001-P2'
           }"
           @load="wmtsLayerLoad"
         >

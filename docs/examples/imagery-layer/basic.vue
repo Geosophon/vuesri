@@ -10,6 +10,7 @@ import { Color } from '@vuesri-core/arcgis'
 import { FlowRenderer } from '@vuesri-core/arcgis/4.23'
 
 const url7 = 'https://jiegan.zjsophon.com/server/rest/services/FCFW/wind_sample_20240117_20240117/ImageServer'
+const url8 = 'http://116.63.63.191/server/rest/services/FCFW/wind_sample_20240125_20240128/ImageServer'
 
 const formData = ref({
   color: 'rgba(255, 0, 0, 0.5)',
@@ -78,7 +79,7 @@ const formItems: FormItemRendererSource<keyof typeof renderer.value>[] = [
     ></VaTdtBasemap>
     <VaImageryLayer
       :renderer="renderer"
-      :url="url7"
+      :url="url8"
       @load="layerLoad"
     >
     </VaImageryLayer>

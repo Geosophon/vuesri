@@ -5,11 +5,11 @@ import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers
 import { useView } from '@vuesri-core/composables'
 import { lods, origin } from '@vuesri-core/shared/config/tile-info/4490'
 export default defineComponent({
-  inheritAttrs: false,
   components: {
     VaWebTileLayer,
     VaBasemapBaseLayers,
   },
+  inheritAttrs: false,
   setup () {
     const view = useView()
     const baseLayer =  {
@@ -40,10 +40,9 @@ export default defineComponent({
 </script>
 <template>
   <VaWebTileLayer 
-    :defaultOptions="defaultOptions" 
+    :default-options="defaultOptions" 
     :orphan="true" 
     v-bind="$attrs"
-
   >
     <VaBasemapBaseLayers />
   </VaWebTileLayer>
