@@ -18,11 +18,15 @@ export default defineComponent({
   setup (props) {
     const view = useView()
     const map = view.map
-    // const baseLayer = view.map.basemap.baseLayers.getItemAt(0) as __esri.TileLayer
+    // const baseLayer = map.basemap.baseLayers.getItemAt(0) as __esri.TileLayer
+    // console.log('baseLayer: ',baseLayer)
 
     const vectorTileJson = createVectorTileJson(
-      props, props.tileInfo,
+      props, 
+      // baseLayer.tileInfo,
+      props.tileInfo,
     )
+
     console.log('vectorTileJson: ',vectorTileJson)
 
     const { interceptorToggle } = useRequestInterceptor({
@@ -69,8 +73,9 @@ export default defineComponent({
         ],
       } satisfies Style,
 
+     
+
     })
-    console.log(layer)
 
     provide('vaLayer', layer)
   

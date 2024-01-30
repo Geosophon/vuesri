@@ -24,6 +24,7 @@ export const props = {
     type: Object as PropType<__esri.TileInfo>,
     default: () => ({}),
   },
+
 }
 
 export const emits = {

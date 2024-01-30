@@ -6,45 +6,77 @@ import { Style } from 'mapbox-gl'
 import { VaWmtsLayer, __VaWmtsLayer } from '@vuesri-core/components/wmts-layer'
 import { shallowReactive, shallowRef } from 'vue'
 const baseUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
+import { VaBasemap } from '@vuesri-core/components/basemap'
+import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
+import { VaTdtWebTileLayer } from '@vuesri-core/components/tdt-web-tile-layer'
+
 
 
 const tileMatrixSetReflect = shallowReactive(
   {} as Record<string, __esri.TileMatrixSet>,
 )
+const fullExtent = shallowRef<__esri.Extent>()
 
 const tileMatrixSetId = 'EPSG:4326'
 
+
 const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
-  console.log('e: ',e)
-  await e.layer.when()
   const view = e.view as __esri.MapView
+  await view.when()
+  await e.layer.when()
   view.goTo(e.layer.activeLayer.fullExtent)
-
-
+  fullExtent.value = e.layer.activeLayer.fullExtent
+  console.log('fullExtent', fullExtent.value)
   e.layer.activeLayer.tileMatrixSets.forEach(item => {
     tileMatrixSetReflect[item.id] = item
   })
   console.log('tileMatrixSetReflect: ',tileMatrixSetReflect)
 }
 
-
 const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
 
 </script>
 <template>
   <VaMapView>
-    <VaTdtBasemap
+    <!-- <VaTdtBasemap
       :spatial-reference="{
         wkid: 4326
       }"
       :type="'vec_c'"
-    ></VaTdtBasemap>
+    ></VaTdtBasemap> -->
+
+    <VaBasemap>
+      <!-- 设置图层待挂载 -->
+      <VaWmtsLayer
+        :orphan="true"
+        :url="baseUrl"
+        :service-mode="'KVP'"
+        :active-layer="{
+          id: 'cite:cx4326',
+          imageFormat: 'image/png',
+          tileMatrixSetId: tileMatrixSetId
+        }"
+        :custom-parameters="{
+          format: 'image/png',
+          layerId: 'cite:cx4326'
+        }"
+        :opacity="1"
+      
+        @load="wmtsLayerLoad"
+      >
+        <VaBasemapBaseLayers></VaBasemapBaseLayers>
+      </VaWmtsLayer>
+
+      <VaTdtWebTileLayer>
+        <VaBasemapBaseLayers></VaBasemapBaseLayers>
+      </VaTdtWebTileLayer>
+    </VaBasemap>
 
     <VaGeoserverVectorTileLayer
       v-if="tileMatrixSetReflect[tileMatrixSetId]?.tileInfo"
       :url="vectorUrl"
-      :layer-id="'cite:wyy005'"
-      :tile-matrix-set="tileMatrixSetId"
+      :layer-id="'cite:cx4326'"
+      :tile-matrix-set-id="tileMatrixSetId"
       :tile-info="tileMatrixSetReflect[tileMatrixSetId].tileInfo"
     ></VaGeoserverVectorTileLayer>
 
@@ -52,16 +84,15 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
       :url="baseUrl"
       :service-mode="'KVP'"
       :active-layer="{
-        id: 'cite:wyy005',
+        id: 'cite:cx4326',
         imageFormat: 'image/png',
         tileMatrixSetId: tileMatrixSetId
       }"
       :custom-parameters="{
         format: 'image/png',
-        layerId: 'cite:wyy005'
+        layerId: 'cite:cx4326'
       }"
-      :opacity="0.5"
-      
+      :opacity="1"
       @load="wmtsLayerLoad"
     >
     </VaWmtsLayer>

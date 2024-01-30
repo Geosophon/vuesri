@@ -3,7 +3,19 @@ import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { VaVectorTileLayer } from '@vuesri-core/components/vector-tile-layer'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import type { Style } from 'mapbox-gl'
+import { useRequestInterceptor } from '@vuesri-core/composables'
 
+const url = 'https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer'
+const { interceptorToggle } = useRequestInterceptor({
+  urls: [ url ],
+  after (e) {
+    if (e.url === url) {
+      e.data.capabilities = 'TilesOnly'
+      console.log('e.data: ',e.data)
+    } 
+  },
+})
+interceptorToggle.add()
 
 const style = {
   layers: [
@@ -105,20 +117,19 @@ const style = {
       id: 'Admin0 point/large',
     },
   ],
-  glyphs:
-              'https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer/resources/fonts/{fontstack}/{range}.pbf',
+  glyphs: 'https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer/resources/fonts/{fontstack}/{range}.pbf',
   version: 8,
-  sprite:
-              'https://www.arcgis.com/sharing/rest/content/items/7675d44bb1e4428aa2c30a9b68f97822/resources/sprites/sprite',
+  sprite: 'https://www.arcgis.com/sharing/rest/content/items/7675d44bb1e4428aa2c30a9b68f97822/resources/sprites/sprite',
   sources: {
     esri: {
-      url:
-                  'https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer',
+      url: url,
       type: 'vector',
-            
     },
   },
 } satisfies Style
+
+
+
 
 </script>
 <template>
