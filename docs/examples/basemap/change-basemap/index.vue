@@ -14,29 +14,30 @@ const basemapType = ref<'tdt'|'xTile'>('tdt')
 <template>
   <VaSceneView>
     <template #before>
-      <VkfRadio v-model="basemapType" :options="[
-        { label: '天地图', value: 'tdt' },
-        { label: '自定义', value: 'xTile' }
-      ]"></VkfRadio>
+      <VkfRadio
+        v-model="basemapType"
+        :options="[
+          { label: '天地图', value: 'tdt' },
+          { label: '自定义', value: 'xTile' }
+        ]"
+      ></VkfRadio>
     </template>
 
     <VaTdtBasemap
       v-if="basemapType === 'tdt'"
       :type="'img_w'"
-      :spatialReference="{
+      :spatial-reference="{
         wkid: 3857
       }"
     ></VaTdtBasemap>
 
     <VaBasemap v-if="basemapType === 'xTile'">
       <VaTileLayer 
-        
         :orphan="true" 
-        :url="'http://116.63.63.191:6080/arcgis/rest/services/SBWB/NB_DT3857/MapServer'"
+        :url="'https://services.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer'"
       >
         <VaBasemapBaseLayers></VaBasemapBaseLayers>
       </VaTileLayer>
-
     </VaBasemap>
 
     <!-- test layer -->

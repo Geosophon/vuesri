@@ -10,7 +10,7 @@ import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers
       <!-- 设置图层待挂载 -->
       <VaTileLayer 
         :orphan="true" 
-        :url="'http://116.63.63.191:6080/arcgis/rest/services/SBWB/NB_DT3857/MapServer'"
+        :url="'https://services.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer'"
       >
         <!-- 使用插件挂载到 basemap.baselayers  -->
         <VaBasemapBaseLayers></VaBasemapBaseLayers>
