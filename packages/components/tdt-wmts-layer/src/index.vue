@@ -2,7 +2,6 @@
 import { props, emits } from './ctx'
 import { computed, defineComponent, nextTick, ref, watch } from 'vue'
 import { VaWmtsLayer, _VaWmtsLayerCtx } from '@vuesri-core/components/wmts-layer'
-import { useRequestInterceptor } from '@vuesri-core/composables/config'
 const tdtBase = 'https://{subDomain}.tianditu.gov.cn'
 const subDomains = ['t0', 't1', 't2', 't3',  't4', 't5', 't6', 't7']
 
@@ -18,20 +17,6 @@ export default defineComponent({
 
     const bindProps = _VaWmtsLayerCtx.createBindProps(props)
     const onEmits = _VaWmtsLayerCtx.createOnEmits(emit)
-    const { interceptorToggle } = useRequestInterceptor({
-      urls: [
-        tdtBase,
-      ],
-      before (request) {
-
-        // 替换 subDomain
-        request.url = request.url.replace(
-          '{subDomain}', 
-          subDomains[Math.floor(Math.random() * subDomains.length)],
-        )
-      },
-    })
-    interceptorToggle.add()
 
     const tdtUrl = computed(() => {
       return `${tdtBase}/${props.type}/wmts`
@@ -51,6 +36,7 @@ export default defineComponent({
       bindProps,
       onEmits,
       tdtUrl,
+      subDomains,
     }
   },
 })
@@ -63,6 +49,15 @@ export default defineComponent({
     :service-mode="'KVP'"
     :custom-parameters="{
       tk: token,
+    }"
+    :sub-domains="subDomains"
+    :overwrite-capabilities="{
+      replaceTileMatrixSets: [
+        {
+          find: 'w',
+          replacement: 'PM',
+        },
+      ],
     }"
     v-on="onEmits"
   >

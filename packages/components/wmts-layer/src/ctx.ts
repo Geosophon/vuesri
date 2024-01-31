@@ -40,6 +40,11 @@ export const props = {
     type: Object as PropType<OverwriteCapabilities>,
     default: undefined,
   },
+
+  subDomains: {
+    type: Array as PropType<string[]>,
+    default: undefined,
+  },
 }
 
 export const createBindProps = bindPropsFactory(props)
