@@ -8,7 +8,7 @@ import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers
 // 注释
 const wmtsUrl = 'https://t0.tianditu.gov.cn/cva_c/wmts'
 
-
+// V20240130-000001-P0
 </script>
 <template>
   <VaMapView>

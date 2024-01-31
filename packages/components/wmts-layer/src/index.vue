@@ -133,6 +133,7 @@ export default defineComponent({
         prev[cur.id] = cur as __esri.WMTSSublayer
         return prev
       }, {} as Record<string, __esri.WMTSSublayer>)
+      console.log('sublayerReflect: ', sublayerReflect.value)
     })
 
     watchEffect(() => {

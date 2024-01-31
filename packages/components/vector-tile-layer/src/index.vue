@@ -14,12 +14,14 @@ export default defineComponent({
     const map = view.map
     // const baseLayer = view.map.basemap.baseLayers.getItemAt(0) as __esri.TileLayer
 
+
     const layer = new VectorTileLayer({
       style: props.style,
       ...props.defaultOptions,
     })
 
     provide('vaLayer', layer)
+    console.log('layer: ', layer)
   
 
 

@@ -9,7 +9,7 @@ export const props = {
 
   style: {
     type: Object as PropType<any>,
-    default: () => ({}),
+    default: undefined,
   },
 
 }

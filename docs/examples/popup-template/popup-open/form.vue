@@ -6,6 +6,7 @@ const emit = defineEmits(['go'])
 const data = ref({
   ObjectId: 57,
 })
+
 const formItems:FormItemRendererSource[] = [
   {
     templateType: 'VkfInput',
@@ -25,7 +26,7 @@ const formItems:FormItemRendererSource[] = [
 <template>
   <VkfForm 
     :inline="true" 
-    :formItems="formItems"
+    :form-items="formItems"
     :data="data"
     @setData="setData(data, $event)"
   ></VkfForm>

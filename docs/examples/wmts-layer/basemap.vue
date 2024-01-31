@@ -17,19 +17,45 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
 
 </script>
 <template>
-  <VaSceneView>
+  <VaSceneView
+    :default-options="{
+      viewingMode: 'global',
+      spatialReference: {
+        wkid: 3857,
+      },
+    }"
+  >
     <VaBasemap>
+      <VaTdtWebTileLayer
+        :orphan="false"
+        :type="'img_w'"
+        :spatial-reference="{
+          wkid: 3857,
+        }"
+      >
+        <VaBasemapBaseLayers></VaBasemapBaseLayers>
+      </VaTdtWebTileLayer>
+
       <VaWmtsLayer
         :url="baseUrl"
         :service-mode="'KVP'"
+      
         :active-layer="{
-          id: 'V20240124-000002-P205',
+          id: 'cite:V20240130-000001-P0',
           imageFormat: 'image/png',
-          tileMatrixSetId: 'EPSG:900913',
+          tileMatrixSetId: 'EPSG:3857'
         }"
         :custom-parameters="{
-          layerId: 'V20240124-000002-P205',
-          format: 'image/png'
+          layerId: 'cite:V20240130-000001-P0',
+
+        }"
+        :overwrite-capabilities="{
+          replaceTileMatrixSets: [
+            {
+              find: 'EPSG:3857',
+              replacement: 'PM'
+            }
+          ]
         }"
 
         
