@@ -171,6 +171,10 @@ export const vuePropsContainerPlugin = (
             return `${typeName}[${indexName}]`
           }
 
+          if (uktype.kind === SyntaxKind.StringKeyword) {
+            return 'string'
+          }
+
           console.warn('uktype', uktype)
 
           return ''
