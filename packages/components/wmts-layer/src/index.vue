@@ -100,7 +100,6 @@ export default defineComponent({
 
             e.data = xmlDoc.documentElement.outerHTML
 
-        
 
             setTimeout(() => {
               console.log('Capabilities For Dev: ', e.data)
@@ -116,7 +115,10 @@ export default defineComponent({
 
 
     const layer = new WMTSLayer({
-      activeLayer: props.activeLayer,
+      ...(props.activeLayer 
+        ? { activeLayer: props.activeLayer } 
+        : {}
+      ),
       ...props.defaultOptions,
     })
 
