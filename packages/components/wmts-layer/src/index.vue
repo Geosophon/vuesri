@@ -113,15 +113,11 @@ export default defineComponent({
     /* end of 重写  Capabilities */
  
 
-    const initOptions = {
-      ...props.defaultOptions,
-    }
-    if (props.activeLayer) {
-      initOptions.activeLayer = props.activeLayer
-    }
+
 
     const layer = new WMTSLayer({
-      ...initOptions,
+      activeLayer: props.activeLayer,
+      ...props.defaultOptions,
     })
 
   
