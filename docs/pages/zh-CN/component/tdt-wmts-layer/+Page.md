@@ -8,11 +8,11 @@ lang: zh-CN
 TdtWmtsLayer
 
 
-<!-- ## 基础用法
+## 基础用法
 
 :::demo 
 tdt-wmts-layer/basic
-::: -->
+:::
 
 ## SceneView
 
