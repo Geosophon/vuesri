@@ -18,30 +18,24 @@ export default defineComponent({
   setup (props) {
     const view = useView()
     const map = view.map
-    // const baseLayer = map.basemap.baseLayers.getItemAt(0) as __esri.TileLayer
-    // console.log('baseLayer: ',baseLayer)
+
 
     const vectorTileJson = createVectorTileJson(
       props, 
-      // baseLayer.tileInfo,
       props.tileInfo,
     )
-
-    console.log('vectorTileJson: ',vectorTileJson)
-
     const { interceptorToggle } = useRequestInterceptor({
-      urls: [ props.url ],
+      urls: [ 
+        new RegExp(`${props.url}.*FORMAT=application%2Fvnd.mapbox-vector-tile`),
+      ],
       before: (e) => {
-        // /geoserver/gwc/service/wmts?REQUEST=GetTile&SERVICE=WMTS&VERSION=1.0.0&FORMAT=application%2Fvnd.mapbox-vector-tile&TILEROW=0&TILECOL=2&LAYER=cite%3AV20240121-000001-P3&TILEMATRIXSET=EPSG%3A4326&TILEMATRIX=2
         const params = qs.parse(e.url)
         const requestOptions  = e.requestOptions as __esri.RequestOptions
         if (!requestOptions.query) {
           requestOptions.query = {}
         }
         const query = requestOptions.query as QueryParams
-        if (params?.FORMAT === 'application/vnd.mapbox-vector-tile') {
-          query.TILEMATRIX = `${params.TILEMATRIXSET}:${params.TILEMATRIX}`
-        }
+        query.TILEMATRIX = `${params.TILEMATRIXSET}:${params.TILEMATRIX}`
       },
     })
     interceptorToggle.add()

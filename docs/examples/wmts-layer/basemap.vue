@@ -41,25 +41,19 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
         :service-mode="'KVP'"
       
         :active-layer="{
-          id: 'cite:V20240130-000001-P0',
+          id: 'cite:3857',
           imageFormat: 'image/png',
-          tileMatrixSetId: 'EPSG:3857'
+          tileMatrixSetId: 'My_lzz3857023'
         }"
         :custom-parameters="{
-          layerId: 'cite:V20240130-000001-P0',
-
+          layerId: 'cite:3857',
         }"
+        :orphan="true"
         :overwrite-capabilities="{
           replaceTileMatrixSets: [
-            {
-              find: 'EPSG:3857',
-              replacement: 'PM'
-            }
+            { find: 'My_lzz3857023', replacement: 'PM' },
           ]
         }"
-
-        
-        :orphan="true"
         @load="wmtsLayerLoad"
       >
         <VaBasemapBaseLayers></VaBasemapBaseLayers>

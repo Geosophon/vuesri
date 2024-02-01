@@ -10,14 +10,18 @@ class InterceptorToggleHandler extends ToggleHandler {
     this.interceptor = interceptor
   }
   add () {
-
-    esriConfig.request.interceptors?.push(this.interceptor)
-    this.removeHandler = () => {
-      const index = esriConfig.request.interceptors?.indexOf(this.interceptor)
-      if (index !== undefined && index !== -1) {
-        esriConfig.request.interceptors?.splice(index, 1)
-      }
+    if (!esriConfig.request.interceptors) {
+      esriConfig.request.interceptors = []
     }
+    esriConfig.request.interceptors?.unshift(this.interceptor)
+
+    // this.removeHandler = () => {
+    //   const index = esriConfig.request.interceptors?.indexOf(this.interceptor)
+    //   if (index !== undefined && index !== -1) {
+    //     esriConfig.request.interceptors?.splice(index, 1)
+    //   }
+
+    // }
   }
 }
 

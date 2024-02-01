@@ -13,7 +13,7 @@ const tileMatrixSetReflect = shallowReactive(
   {} as Record<string, __esri.TileMatrixSet>,
 )
 
-const tileMatrixSetId = 'EPSG:3857'
+
 const fullExtent = shallowRef<__esri.Extent>()
 
 const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
@@ -32,8 +32,9 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
   console.log('tileMatrixSetReflect: ',tileMatrixSetReflect)
 }
 
-
+const tileMatrixSetId = 'My_lzz3857023'
 const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
+const layerId = 'cite:lzz3857'
 
 </script>
 <template>
@@ -53,9 +54,9 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
 
 
     <VaGeoserverVectorTileLayer
-      v-if="tileMatrixSetReflect[tileMatrixSetId]?.tileInfo"
+      v-if="tileMatrixSetReflect[tileMatrixSetId]?.tileInfo && fullExtent"
       :url="vectorUrl"
-      :layer-id="'cite:V20240130-000001-P0'"
+      :layer-id="layerId"
       :tile-matrix-set-id="tileMatrixSetId"
       :full-extent="fullExtent"
       :tile-info="tileMatrixSetReflect[tileMatrixSetId].tileInfo"
@@ -66,15 +67,15 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
       :url="vectorUrl"
       :service-mode="'KVP'"
       :active-layer="{
-        id: 'cite:V20240130-000001-P0',
+        id: layerId,
         imageFormat: 'image/png',
         tileMatrixSetId: tileMatrixSetId
       }"
       :custom-parameters="{
         format: 'image/png',
-        layerId: 'cite:V20240130-000001-P0'
+        layerId: layerId
       }"
-      :opacity="1"
+      :opacity="0.1"
       :overwrite-capabilities="{
         replaceTileMatrixSets: [
           {

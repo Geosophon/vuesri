@@ -60,8 +60,6 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
           format: 'image/png',
           layerId: 'cite:cx4326'
         }"
-        :opacity="1"
-      
         @load="wmtsLayerLoad"
       >
         <VaBasemapBaseLayers></VaBasemapBaseLayers>
@@ -73,14 +71,15 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
     </VaBasemap>
 
     <VaGeoserverVectorTileLayer
-      v-if="tileMatrixSetReflect[tileMatrixSetId]?.tileInfo"
+      v-if="tileMatrixSetReflect[tileMatrixSetId]?.tileInfo && fullExtent"
       :url="vectorUrl"
       :layer-id="'cite:cx4326'"
+      :full-extent="fullExtent"
       :tile-matrix-set-id="tileMatrixSetId"
       :tile-info="tileMatrixSetReflect[tileMatrixSetId].tileInfo"
     ></VaGeoserverVectorTileLayer>
 
-    <VaWmtsLayer
+    <!-- <VaWmtsLayer
       :url="baseUrl"
       :service-mode="'KVP'"
       :active-layer="{
@@ -95,6 +94,6 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
       :opacity="1"
       @load="wmtsLayerLoad"
     >
-    </VaWmtsLayer>
+    </VaWmtsLayer> -->
   </VaMapView>
 </template>

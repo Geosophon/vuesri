@@ -23,6 +23,7 @@ export const createVectorTileJson = (props: {
   url: string
   layerId: string
   tileMatrixSetId: string
+  fullExtent: __esri.Extent
 }, tileInfo: __esri.TileInfo) => {
   return {
     'currentVersion': 10.81,
@@ -39,6 +40,7 @@ export const createVectorTileJson = (props: {
         .join('&'),
     ],
     'tileInfo': tileInfo,
+    fullExtent: props.fullExtent,
 
   }
 }
