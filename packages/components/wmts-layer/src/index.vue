@@ -25,7 +25,9 @@ export default defineComponent({
       }, {} as Record<string, ReplaceTileMatrixTag>) ?? {}
     })
     const { interceptorToggle } = useRequestInterceptor({
-      urls: [ props.url ],
+      urls: [ 
+        new RegExp(`${props.url}.*VUESRI=VaWmtsLayer`),
+      ],
       before (request) {
         const subDomains = props.subDomains
         if (subDomains)  {
@@ -154,7 +156,11 @@ export default defineComponent({
     })
 
     watchEffect(() => {
-      layer.customParameters = props.customParameters 
+      layer.customParameters = {
+        ...props.customParameters,
+        // for RequestInterceptor
+        'VUESRI': 'VaWmtsLayer',
+      } 
     })
 
     watchEffect(() => {
