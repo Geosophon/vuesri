@@ -1,3 +1,4 @@
+
 export const geoserverStaticParams = {
   REQUEST: 'GetTile',
   SERVICE: 'WMTS',
@@ -29,18 +30,21 @@ export const createVectorTileJson = (props: {
     'currentVersion': 10.81,
     'capabilities': 'TilesOnly',
     'tiles': [
-      props.url + '?' + Object
-        .entries(
-          createGeoserverParams({
-            layerId: props.layerId,
-            tileMatrixSetId: props.tileMatrixSetId,
-          }),
-        )
-        .map(([key, value]) => `${key}=${value}`)
-        .join('&'),
+      // props.url + '?' + Object
+      //   .entries(
+      //     createGeoserverParams({
+      //       layerId: props.layerId,
+      //       tileMatrixSetId: props.tileMatrixSetId,
+      //     }),
+      //   )
+      //   .map(([key, value]) => `${key}=${value}`)
+      //   .join('&'),
+      // https://demotiles.maplibre.org/tiles/6/53/23.pbf
+      'https://api.maptiler.com/tiles/v3/{z}/{x}/{y}.pbf?key=pSHUA9sSkNny3iqoWG4P',
     ],
     'tileInfo': tileInfo,
     fullExtent: props.fullExtent,
 
   }
 }
+

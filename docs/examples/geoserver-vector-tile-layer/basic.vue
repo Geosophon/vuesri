@@ -46,6 +46,10 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
     ></VaTdtBasemap> -->
 
     <VaBasemap>
+      <VaTdtWebTileLayer>
+        <VaBasemapBaseLayers></VaBasemapBaseLayers>
+      </VaTdtWebTileLayer>
+      
       <!-- 设置图层待挂载 -->
       <VaWmtsLayer
         :orphan="true"
@@ -64,10 +68,6 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
       >
         <VaBasemapBaseLayers></VaBasemapBaseLayers>
       </VaWmtsLayer>
-
-      <VaTdtWebTileLayer>
-        <VaBasemapBaseLayers></VaBasemapBaseLayers>
-      </VaTdtWebTileLayer>
     </VaBasemap>
 
     <VaGeoserverVectorTileLayer

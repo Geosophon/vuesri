@@ -9,6 +9,7 @@ import { createVectorTileJson } from './const'
 import { useRequestInterceptor } from '@vuesri-core/composables/config'
 import { QueryParams } from './types'
 import qs from 'qs'
+import { layers } from './layers'
 
 
 export default defineComponent({
@@ -48,23 +49,18 @@ export default defineComponent({
       style: {
         version: 8,
         sources: {
-          esri: {
+          // esri: {
+          //   type: 'vector',
+          //   url: blobUrl,
+          //   format: 'pbf',
+          // },
+          maplibre: {
             type: 'vector',
             url: blobUrl,
+            format: 'pbf',
           },
         },
-        layers: [
-          {
-            id: 'polygon',
-            type: 'fill',
-            source: 'esri',
-            'source-layer': props.layerId.split(':')[1],
-            paint: {
-              'fill-color': 'red',
-            },
-            
-          },
-        ],
+        layers: layers as any,
       } satisfies Style,
 
      

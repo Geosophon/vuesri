@@ -114,10 +114,6 @@ export default defineComponent({
 
           e.data = xmlDoc.documentElement.outerHTML
 
-
-          setTimeout(() => {
-            console.log('Capabilities For Dev: ', e.data)
-          }, 1000)
         }
       },
     })

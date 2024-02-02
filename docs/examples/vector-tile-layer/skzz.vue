@@ -10,7 +10,12 @@ import { VaTdtWebTileLayer } from '@vuesri-core/components/tdt-web-tile-layer'
 import { fullExtent, lods, origin } from '@vuesri-core/shared/config/tile-info/4490'
 import { TileInfo } from '@vuesri-core/arcgis'
 
-const url = 'https://skzz.cn/server/rest/services/Hosted/lzz4326/VectorTileServer'
+
+const url = 'https://skzz.cn/server/rest/services/Hosted/lzz3857ssss/VectorTileServer'
+const url2 = 'https://skzz.cn/server/rest/services/Hosted/nbstest/VectorTileServer'
+
+const url3 = 'https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer'
+
 const { interceptorToggle } = useRequestInterceptor({
   urls: [ url ],
   after (e) {
@@ -48,37 +53,23 @@ interceptorToggle.add()
 
 </script>
 <template>
-  <VaSceneView
-    :default-options="{
-      viewingMode: 'local',
-      spatialReference: {
-        wkid: 4326
-      }
-    }"
-  >
+  <VaSceneView>
     <VaTdtBasemap
       :spatial-reference="{
-        wkid: 4326
+        wkid: 3857
       }"
-      :type="'img_c'"
+      :type="'img_w'"
     ></VaTdtBasemap>
 
-    <!-- <VaBasemap>
-      <VaVectorTileLayer
-        :orphan="true"
-        :default-options="{
-          url: url,
-        }"
-      >
-        <VaBasemapBaseLayers></VaBasemapBaseLayers>
-      </VaVectorTileLayer>
-    </VaBasemap> -->
+    <!-- <VaBasemap> -->
     <VaVectorTileLayer
-
+     
       :default-options="{
-        url: url,
+        url: url3,
       }"
     >
+      <!-- <VaBasemapBaseLayers></VaBasemapBaseLayers> -->
     </VaVectorTileLayer>
+    <!-- </VaBasemap> -->
   </VaSceneView>
 </template>

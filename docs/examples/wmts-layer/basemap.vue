@@ -18,12 +18,7 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
 </script>
 <template>
   <VaSceneView
-    :default-options="{
-      viewingMode: 'global',
-      spatialReference: {
-        wkid: 3857,
-      },
-    }"
+    :default-options="{}"
   >
     <VaBasemap>
       <VaTdtWebTileLayer
@@ -41,19 +36,15 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
         :service-mode="'KVP'"
       
         :active-layer="{
-          id: 'cite:3857',
+          id: 'cite:lzz3857',
           imageFormat: 'image/png',
-          tileMatrixSetId: 'My_lzz3857023'
+          tileMatrixSetId: 'lzz385702'
         }"
         :custom-parameters="{
-          layerId: 'cite:3857',
+          layerId: 'cite:lzz3857',
         }"
         :orphan="true"
-        :overwrite-capabilities="{
-          replaceTileMatrixSets: [
-            { find: 'My_lzz3857023', replacement: 'PM' },
-          ]
-        }"
+     
         @load="wmtsLayerLoad"
       >
         <VaBasemapBaseLayers></VaBasemapBaseLayers>

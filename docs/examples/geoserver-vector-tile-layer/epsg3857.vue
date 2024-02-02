@@ -6,6 +6,8 @@ import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { Style } from 'mapbox-gl'
 import { VaWmtsLayer, __VaWmtsLayer } from '@vuesri-core/components/wmts-layer'
 import { shallowReactive, shallowRef } from 'vue'
+import { VaBasemap } from '@vuesri-core/components/basemap'
+import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 const baseUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
 
 
@@ -32,26 +34,35 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
   console.log('tileMatrixSetReflect: ',tileMatrixSetReflect)
 }
 
-const tileMatrixSetId = 'My_lzz3857023'
+const tileMatrixSetId = 'lzz385702'
 const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
 const layerId = 'cite:lzz3857'
+// http://192.168.110.252:9000/geoserver/gwc/service/wmts?REQUEST=GetTile&SERVICE=WMTS&VERSION=1.0.0&LAYER=cite:lzz3857&STYLE=&TILEMATRIX=lzz385702:4&TILEMATRIXSET=lzz385702&FORMAT=application/vnd.mapbox-vector-tile&TILECOL=9&TILEROW=8
 
 </script>
 <template>
-  <VaSceneView
-    :default-options="{
-      spatialReference: {
-        wkid: 3857
-      }
-    }"
-  >
-    <VaTdtBasemap
-      :spatial-reference="{
-        wkid: 3857
-      }"
-      :type="'img_w'"
-    ></VaTdtBasemap>
-
+  <VaSceneView>
+    <VaBasemap>
+      <VaWmtsLayer
+        :orphan="true"
+        :url="vectorUrl"
+        :service-mode="'KVP'"
+        :active-layer="{
+          id: layerId,
+          imageFormat: 'image/png',
+          tileMatrixSetId: tileMatrixSetId
+        }"
+        :custom-parameters="{
+          format: 'image/png',
+          layerId: layerId
+        }"
+        :opacity="0.6"
+      
+        @load="wmtsLayerLoad"
+      >
+        <VaBasemapBaseLayers></VaBasemapBaseLayers>
+      </VaWmtsLayer>
+    </VaBasemap>
 
     <VaGeoserverVectorTileLayer
       v-if="tileMatrixSetReflect[tileMatrixSetId]?.tileInfo && fullExtent"
@@ -61,31 +72,21 @@ const layerId = 'cite:lzz3857'
       :full-extent="fullExtent"
       :tile-info="tileMatrixSetReflect[tileMatrixSetId].tileInfo"
     ></VaGeoserverVectorTileLayer>
+  </VaSceneView>
 
-
-    <VaWmtsLayer
-      :url="vectorUrl"
-      :service-mode="'KVP'"
-      :active-layer="{
-        id: layerId,
-        imageFormat: 'image/png',
-        tileMatrixSetId: tileMatrixSetId
-      }"
-      :custom-parameters="{
-        format: 'image/png',
-        layerId: layerId
-      }"
-      :opacity="0.1"
-      :overwrite-capabilities="{
-        replaceTileMatrixSets: [
-          {
-            find:tileMatrixSetId,
-            replacement: 'PM'
-          }
-        ]
-      }"
-      @load="wmtsLayerLoad"
-    >
-    </VaWmtsLayer>
+  <VaSceneView>
+    <VaBasemap>
+      <VaGeoserverVectorTileLayer
+        v-if="tileMatrixSetReflect[tileMatrixSetId]?.tileInfo && fullExtent"
+        :url="vectorUrl"
+        :layer-id="layerId"
+        :tile-matrix-set-id="tileMatrixSetId"
+        :full-extent="fullExtent"
+        :tile-info="tileMatrixSetReflect[tileMatrixSetId].tileInfo"
+        :orphan="true"
+      >
+        <VaBasemapBaseLayers />
+      </VaGeoserverVectorTileLayer>
+    </VaBasemap>
   </VaSceneView>
 </template>
