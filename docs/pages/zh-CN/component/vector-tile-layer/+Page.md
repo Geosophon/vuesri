@@ -19,10 +19,10 @@ vector-tile-layer/basic
 vector-tile-layer/skzz
 ::: -->
 
-<!-- ## Mars3d
+## Mars3d
 :::demo
 vector-tile-layer/mars3d
-::: -->
+:::
 
 ## Geoserver
 :::demo

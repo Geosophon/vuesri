@@ -4,12 +4,11 @@ import { defineComponent, provide } from 'vue'
 import { VectorTileLayer } from '@vuesri-core/arcgis'
 import { _VaLayerUse } from '@vuesri-core/components/layer'
 import { useView } from '@vuesri-core/composables'
-import type { Style } from 'mapbox-gl'
 import { createVectorTileJson } from './const'
 import { useRequestInterceptor } from '@vuesri-core/composables/config'
 import { QueryParams } from './types'
 import qs from 'qs'
-import { layers } from './layers'
+import { Style } from 'mapbox-gl'
 
 
 export default defineComponent({
@@ -41,29 +40,31 @@ export default defineComponent({
     })
     interceptorToggle.add()
 
-    const blobUrl = URL.createObjectURL(
-      new Blob([JSON.stringify(vectorTileJson)]),
-    )
   
     const layer = new VectorTileLayer({
       style: {
         version: 8,
         sources: {
-          // esri: {
-          //   type: 'vector',
-          //   url: blobUrl,
-          //   format: 'pbf',
-          // },
-          maplibre: {
+          'esri': {
+            tiles: [
+              vectorTileJson.tiles[0],
+            ],
             type: 'vector',
-            url: blobUrl,
-            format: 'pbf',
           },
         },
-        layers: layers as any,
-      } satisfies Style,
-
-     
+        layers: [
+          {
+            id: 'main',
+            type: 'fill',
+            'source-layer': props.layerId.split(':')[1],
+            source: 'esri',
+            paint: {
+              'fill-color': '#088',
+              'fill-outline-color': 'rgba(0, 0, 0, 0)',
+            },
+          },
+        ],
+      } as Style,
 
     })
 

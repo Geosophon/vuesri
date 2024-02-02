@@ -8,6 +8,8 @@ import { VaWmtsLayer, __VaWmtsLayer } from '@vuesri-core/components/wmts-layer'
 import { shallowReactive, shallowRef } from 'vue'
 import { VaBasemap } from '@vuesri-core/components/basemap'
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
+import { VaTdtWmtsLayer } from '@vuesri-core/components/tdt-wmts-layer'
+
 const baseUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
 
 
@@ -37,12 +39,18 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
 const tileMatrixSetId = 'lzz385702'
 const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
 const layerId = 'cite:lzz3857'
-// http://192.168.110.252:9000/geoserver/gwc/service/wmts?REQUEST=GetTile&SERVICE=WMTS&VERSION=1.0.0&LAYER=cite:lzz3857&STYLE=&TILEMATRIX=lzz385702:4&TILEMATRIXSET=lzz385702&FORMAT=application/vnd.mapbox-vector-tile&TILECOL=9&TILEROW=8
 
 </script>
 <template>
-  <VaSceneView>
+  <VaSceneView> 
     <VaBasemap>
+      <VaTdtWmtsLayer
+        :orphan="true"
+        :type="'img_w'"
+      >
+        <VaBasemapBaseLayers></VaBasemapBaseLayers>
+      </VaTdtWmtsLayer>
+      
       <VaWmtsLayer
         :orphan="true"
         :url="vectorUrl"
@@ -65,28 +73,9 @@ const layerId = 'cite:lzz3857'
     </VaBasemap>
 
     <VaGeoserverVectorTileLayer
-      v-if="tileMatrixSetReflect[tileMatrixSetId]?.tileInfo && fullExtent"
       :url="vectorUrl"
       :layer-id="layerId"
       :tile-matrix-set-id="tileMatrixSetId"
-      :full-extent="fullExtent"
-      :tile-info="tileMatrixSetReflect[tileMatrixSetId].tileInfo"
     ></VaGeoserverVectorTileLayer>
-  </VaSceneView>
-
-  <VaSceneView>
-    <VaBasemap>
-      <VaGeoserverVectorTileLayer
-        v-if="tileMatrixSetReflect[tileMatrixSetId]?.tileInfo && fullExtent"
-        :url="vectorUrl"
-        :layer-id="layerId"
-        :tile-matrix-set-id="tileMatrixSetId"
-        :full-extent="fullExtent"
-        :tile-info="tileMatrixSetReflect[tileMatrixSetId].tileInfo"
-        :orphan="true"
-      >
-        <VaBasemapBaseLayers />
-      </VaGeoserverVectorTileLayer>
-    </VaBasemap>
   </VaSceneView>
 </template>

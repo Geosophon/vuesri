@@ -27,7 +27,7 @@ export const props = {
 
   fullExtent: {
     type: Object as PropType<__esri.Extent>,
-    required: true as const,
+    default: undefined,
   },
 
 }

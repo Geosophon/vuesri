@@ -24,23 +24,21 @@ export const createVectorTileJson = (props: {
   url: string
   layerId: string
   tileMatrixSetId: string
-  fullExtent: __esri.Extent
-}, tileInfo: __esri.TileInfo) => {
+  fullExtent?: __esri.Extent
+}, tileInfo?: __esri.TileInfo) => {
   return {
     'currentVersion': 10.81,
     'capabilities': 'TilesOnly',
     'tiles': [
-      // props.url + '?' + Object
-      //   .entries(
-      //     createGeoserverParams({
-      //       layerId: props.layerId,
-      //       tileMatrixSetId: props.tileMatrixSetId,
-      //     }),
-      //   )
-      //   .map(([key, value]) => `${key}=${value}`)
-      //   .join('&'),
-      // https://demotiles.maplibre.org/tiles/6/53/23.pbf
-      'https://api.maptiler.com/tiles/v3/{z}/{x}/{y}.pbf?key=pSHUA9sSkNny3iqoWG4P',
+      props.url + '?' + Object
+        .entries(
+          createGeoserverParams({
+            layerId: props.layerId,
+            tileMatrixSetId: props.tileMatrixSetId,
+          }),
+        )
+        .map(([key, value]) => `${key}=${value}`)
+        .join('&'),
     ],
     'tileInfo': tileInfo,
     fullExtent: props.fullExtent,

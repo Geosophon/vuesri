@@ -38,13 +38,6 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
 </script>
 <template>
   <VaMapView>
-    <!-- <VaTdtBasemap
-      :spatial-reference="{
-        wkid: 4326
-      }"
-      :type="'vec_c'"
-    ></VaTdtBasemap> -->
-
     <VaBasemap>
       <VaTdtWebTileLayer>
         <VaBasemapBaseLayers></VaBasemapBaseLayers>

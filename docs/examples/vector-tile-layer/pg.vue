@@ -13,9 +13,6 @@ import { TileInfo } from '@vuesri-core/arcgis'
 
 const style = {
   version: 8,
-  sprite: 'mapbox://sprites/mapbox/light-v10',
-  glyphs: 'mapbox://fonts/mapbox/{fontstack}/{range}.pbf',
-  
   sources: {
     'esri': {
       type: 'vector',
@@ -23,8 +20,6 @@ const style = {
         'http://192.168.110.241:8050/zgis/vector/tile/{z}/{x}/{y}',
       ],
       format: 'pbf',
-
-      
     },
   },
   layers: [

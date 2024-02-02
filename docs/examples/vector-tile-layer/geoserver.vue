@@ -15,35 +15,24 @@ const url = 'https://api.maptiler.com/maps/basic/style.json?key=pSHUA9sSkNny3iqo
 
 const style = {
   'version': 8,
-  'name': 'lzz3857tuchenzhu',
-  'metadata': {'maputnik:renderer': 'mbgljs'},
-  'center': [120.679882, 24.143171],
-  'zoom': 4,
   'sources': {
-    'lzz3857tuchenzhu': {
+    'lzz38570222': {
       'type': 'vector',
-      'scheme': 'tms',
       'tiles': [
-        'http://192.168.110.252:9000/geoserver/gwc/service/tms/1.0.0/cite%3Alzz3857@lzz385702@pbf/{z}/{x}/{y}.pbf',
+        'http://192.168.110.252:9000/geoserver/gwc/service/tms/1.0.0/cite%3Alzz3857@lzz385702@pbf/{z}/{x}/-{y}.pbf',
       ],
-      'minZoom': 0,
-      'maxzoom': 24,
     },
   },
-  'sprite': 'https://maputnik.github.io/osm-liberty/sprites/osm-liberty',
-  'glyphs': 'https://api.maptiler.com/fonts/{fontstack}/{range}.pbf?key={key}',
   'layers': [
     {
       'id': 'lzz3857',
       'type': 'fill',
-      'source': 'taiwan',
+      'source': 'lzz38570222',
       'source-layer': 'lzz3857',
-      'layout': {'visibility': 'visible'},
       'paint': {'fill-color': '#AAD3DF'},
     },
   ],
 }
-
 
 </script>
 <template>
