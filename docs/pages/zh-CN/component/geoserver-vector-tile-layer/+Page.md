@@ -8,11 +8,11 @@ lang: zh-CN
 GeoserverVectorTileLayer
 
 
-<!-- ## 基础用法
+## 基础用法
 
 :::demo 
 geoserver-vector-tile-layer/basic
-::: -->
+:::
 
 ## EPSG:3857
 

@@ -1,3 +1,5 @@
+import { TileInfo } from '@vuesri-core/arcgis'
+
 export const lods = [{
   'level': 0,
   'levelValue': '0',
@@ -136,3 +138,10 @@ export const fullExtent = {
   xmax: 180,
   ymax: 90,
 }
+
+
+export const tileInfo = new TileInfo({
+  size: [256, 256],
+  origin,
+  lods,
+})

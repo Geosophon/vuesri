@@ -8,7 +8,6 @@ import { createVectorTileJson } from './const'
 import { useRequestInterceptor } from '@vuesri-core/composables/config'
 import { QueryParams } from './types'
 import qs from 'qs'
-import { Style } from 'mapbox-gl'
 
 
 export default defineComponent({
@@ -40,9 +39,18 @@ export default defineComponent({
     })
     interceptorToggle.add()
 
-  
-    const layer = new VectorTileLayer({
-      style: {
+    const blobUrl = URL.createObjectURL(
+      new Blob([JSON.stringify(vectorTileJson)], {
+        type: 'application/json',
+      }),
+    )
+
+    const layer = new VectorTileLayer()
+    
+    if (props.tileInfo) {
+      layer.url = blobUrl
+    } else {
+      layer.style = {
         version: 8,
         sources: {
           'esri': {
@@ -51,6 +59,7 @@ export default defineComponent({
             ],
             type: 'vector',
           },
+        
         },
         layers: [
           {
@@ -62,14 +71,16 @@ export default defineComponent({
               'fill-color': '#088',
               'fill-outline-color': 'rgba(0, 0, 0, 0)',
             },
+            ...props.defaultLayerOptions,
           },
         ],
-      } as Style,
-
-    })
+      }
+    }
+  
 
     provide('vaLayer', layer)
   
+
 
 
     _VaLayerUse.useAddLayer(map, layer, props)

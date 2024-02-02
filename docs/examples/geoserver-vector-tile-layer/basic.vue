@@ -9,6 +9,18 @@ const baseUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
 import { VaBasemap } from '@vuesri-core/components/basemap'
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 import { VaTdtWebTileLayer } from '@vuesri-core/components/tdt-web-tile-layer'
+import { tileInfo } from '@vuesri-core/shared/config/tile-info/4490'
+import { TileInfo } from '@vuesri-core/arcgis'
+
+const vectorTileInfo = new TileInfo({
+  origin: tileInfo.origin,
+  size: [512, 512],
+  lods: tileInfo.lods,
+  spatialReference: {
+    wkid: 4326,
+  },
+  format: 'pbf',
+})
 
 
 
@@ -64,29 +76,10 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
     </VaBasemap>
 
     <VaGeoserverVectorTileLayer
-      v-if="tileMatrixSetReflect[tileMatrixSetId]?.tileInfo && fullExtent"
       :url="vectorUrl"
       :layer-id="'cite:cx4326'"
-      :full-extent="fullExtent"
       :tile-matrix-set-id="tileMatrixSetId"
-      :tile-info="tileMatrixSetReflect[tileMatrixSetId].tileInfo"
+      :tile-info="vectorTileInfo"
     ></VaGeoserverVectorTileLayer>
-
-    <!-- <VaWmtsLayer
-      :url="baseUrl"
-      :service-mode="'KVP'"
-      :active-layer="{
-        id: 'cite:cx4326',
-        imageFormat: 'image/png',
-        tileMatrixSetId: tileMatrixSetId
-      }"
-      :custom-parameters="{
-        format: 'image/png',
-        layerId: 'cite:cx4326'
-      }"
-      :opacity="1"
-      @load="wmtsLayerLoad"
-    >
-    </VaWmtsLayer> -->
   </VaMapView>
 </template>

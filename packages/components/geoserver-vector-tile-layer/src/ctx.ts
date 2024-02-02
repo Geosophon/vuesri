@@ -1,4 +1,5 @@
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
+import type { AnyLayer } from 'mapbox-gl'
 import { PropType } from 'vue'
 
 export const props = {
@@ -17,19 +18,18 @@ export const props = {
    */
   tileMatrixSetId: {
     type: String,
-    default: 'EPSG:4326',
+    default: 'EPSG:3857',
   },
 
   tileInfo: {
     type: Object as PropType<__esri.TileInfo>,
-    default: () => ({}),
-  },
-
-  fullExtent: {
-    type: Object as PropType<__esri.Extent>,
     default: undefined,
   },
 
+  defaultLayerOptions: {
+    type: Object as PropType<Partial<AnyLayer>>,
+    default: () => ({}),
+  },
 }
 
 export const emits = {
