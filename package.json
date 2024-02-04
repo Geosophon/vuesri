@@ -45,6 +45,7 @@
 		"@vunk/skzz": "0.0.0-alpha.110",
 		"element-plus": "npm:element-plus@latest",
 		"mitt": "^3.0.1",
+		"ol": "^8.2.0",
 		"vue": "^3.4.14"
 	},
 	"scripts": {

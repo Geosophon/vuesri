@@ -1,32 +1,13 @@
 <script lang="ts" setup>
 import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaGeoserverVectorTileLayer } from '@vuesri-core/components/geoserver-vector-tile-layer'
-import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
-import { Style } from 'mapbox-gl'
 import { VaWmtsLayer, __VaWmtsLayer } from '@vuesri-core/components/wmts-layer'
-import { shallowReactive, shallowRef } from 'vue'
-const baseUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
+import { shallowRef } from 'vue'
 import { VaBasemap } from '@vuesri-core/components/basemap'
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 import { VaTdtWebTileLayer } from '@vuesri-core/components/tdt-web-tile-layer'
-import { tileInfo } from '@vuesri-core/shared/config/tile-info/4490'
-import { TileInfo } from '@vuesri-core/arcgis'
 
-const vectorTileInfo = new TileInfo({
-  origin: tileInfo.origin,
-  size: [256, 256],
-  lods: tileInfo.lods,
-  spatialReference: {
-    wkid: 4326,
-  },
-  format: 'pbf',
-})
-
-
-
-const tileMatrixSetReflect = shallowReactive(
-  {} as Record<string, __esri.TileMatrixSet>,
-)
+const baseUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
 const fullExtent = shallowRef<__esri.Extent>()
 
 const tileMatrixSetId = 'EPSG:4326'
@@ -38,11 +19,6 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
   await e.layer.when()
   view.goTo(e.layer.activeLayer.fullExtent)
   fullExtent.value = e.layer.activeLayer.fullExtent
-  console.log('fullExtent', fullExtent.value)
-  e.layer.activeLayer.tileMatrixSets.forEach(item => {
-    tileMatrixSetReflect[item.id] = item
-  })
-  console.log('tileMatrixSetReflect: ',tileMatrixSetReflect)
 }
 
 const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
@@ -76,11 +52,10 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
     </VaBasemap>
 
     <VaGeoserverVectorTileLayer
-      v-if="tileMatrixSetReflect[tileMatrixSetId]"
       :url="vectorUrl"
       :layer-id="'cite:cx4326'"
       :tile-matrix-set-id="tileMatrixSetId"
-      :tile-info="tileMatrixSetReflect[tileMatrixSetId].tileInfo"
+      :options-from-capabilities="true"
       :default-layer-options="{
         paint: {
           'fill-color': 'red'

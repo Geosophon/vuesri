@@ -19,20 +19,26 @@ export const props = {
     default: 'EPSG:3857',
   },
 
+  defaultLayerOptions: {
+    type: Object as PropType<Partial<AnyLayer>>,
+    default: () => ({}),
+  },
+
   tileInfo: {
     type: Object as PropType<__esri.TileInfo>,
     default: undefined,
   },
 
-  defaultLayerOptions: {
-    type: Object as PropType<Partial<AnyLayer>>,
-    default: () => ({}),
+  optionsFromCapabilities: {
+    type: Boolean,
+    default: false,
   },
 
   fullExtent: {
     type: Object as PropType<__esri.Extent>,
     default: undefined,
   },
+
 }
 
 export const emits = {

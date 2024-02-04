@@ -2,8 +2,7 @@
 import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { VaMapImageLayer, __VaMapImageLayer } from '@vuesri-core/components/map-image-layer'
-import { computed, ref } from 'vue'
-import { Color, FlowRenderer } from '@vuesri-core/arcgis'
+
 const url2 = 'https://sampleserver6.arcgisonline.com/arcgis/rest/services/USA/MapServer'
 const url1 = 'https://skzz.cn/server/rest/services/lzztest/lz3334433/MapServer'
 

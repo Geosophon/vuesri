@@ -73,6 +73,7 @@ import MapView from 'esri/views/MapView'
 import VectorTileLayer from 'esri/layers/VectorTileLayer'
 
 
+
 export {
   TileLayer,
   Basemap,
@@ -130,5 +131,4 @@ export {
   esriConfig,
   MapView,
   VectorTileLayer,
-  
 }

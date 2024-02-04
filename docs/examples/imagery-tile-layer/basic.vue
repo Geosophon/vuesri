@@ -7,7 +7,8 @@ import { computed, ref } from 'vue'
 import { FormItemRendererSource, VkfForm } from '@vunk/form'
 import { setData } from '@vunk/core'
 
-import { ColorVariable, FlowRenderer } from '@vuesri-core/arcgis'
+import { ColorVariable } from '@vuesri-core/arcgis'
+import { FlowRenderer } from '@vuesri-core/arcgis/4.23'
 
 const url = 'https://192.168.110.119/server/rest/services/nb2000/MapServer'
 
@@ -85,27 +86,31 @@ const formItems: FormItemRendererSource<keyof typeof renderer.value>[] = [
 
 </script>
 <template>
-<VaMapView :defaultOptions="{
-  zoom: 2,
-  center: [-103.81709716068798, 40.54343533248475 ]
-}">
- <template #before>
-    <VkfForm :formItems="formItems" :data="formData"
-      @setData="setData(formData, $event)"
-    ></VkfForm>
-  </template>
-  <VaTdtBasemap 
-    :type="'vec_w'"
-    :anno="false" 
-  
-    :spatial-reference="{
-      wkid: 3857
+  <VaMapView
+    :default-options="{
+      zoom: 2,
+      center: [-103.81709716068798, 40.54343533248475 ]
     }"
-  ></VaTdtBasemap>
-  <VaImageryTileLayer
-    :effect="[]"
-    :url="url"
-    :renderer="renderer"
-  ></VaImageryTileLayer>
-</VaMapView>
+  >
+    <template #before>
+      <VkfForm
+        :form-items="formItems"
+        :data="formData"
+        @setData="setData(formData, $event)"
+      ></VkfForm>
+    </template>
+    <VaTdtBasemap 
+      :type="'vec_w'"
+      :anno="false" 
+  
+      :spatial-reference="{
+        wkid: 3857
+      }"
+    ></VaTdtBasemap>
+    <VaImageryTileLayer
+      :effect="[]"
+      :url="url"
+      :renderer="renderer"
+    ></VaImageryTileLayer>
+  </VaMapView>
 </template>

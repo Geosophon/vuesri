@@ -14,11 +14,11 @@ GeoserverVectorTileLayer
 geoserver-vector-tile-layer/basic
 :::
 
-## EPSG:3857
+<!-- ## EPSG:3857
 
 :::demo 
 geoserver-vector-tile-layer/epsg3857
-:::
+::: -->
 
 ## GeoserverVectorTileLayer Props
 

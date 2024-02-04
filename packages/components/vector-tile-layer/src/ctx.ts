@@ -1,5 +1,6 @@
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
 import { PropType } from 'vue'
+import { LoadEvent } from './types'
 export const props = {
   ..._VaLayerCtx.props,
   /**
@@ -22,4 +23,5 @@ export const props = {
 }
 
 export const emits = {
+  load: (e: LoadEvent) => e,
 }

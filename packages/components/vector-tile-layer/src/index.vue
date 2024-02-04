@@ -12,8 +12,6 @@ export default defineComponent({
   setup (props, { emit }) {
     const view = useView()
     const map = view.map
-    // const baseLayer = view.map.basemap.baseLayers.getItemAt(0) as __esri.TileLayer
-
 
     const layer = new VectorTileLayer({
       style: props.style,
@@ -21,8 +19,13 @@ export default defineComponent({
     })
 
     provide('vaLayer', layer)
-    console.log('layer: ', layer)
-  
+    provide('vaVectorTileLayer', layer)
+
+    emit('load', {
+      layer,
+      view,
+    })
+
 
 
     _VaLayerUse.useAddLayer(map, layer, props)

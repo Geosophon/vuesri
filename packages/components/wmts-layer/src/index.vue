@@ -140,7 +140,6 @@ export default defineComponent({
         prev[cur.id] = cur as __esri.WMTSSublayer
         return prev
       }, {} as Record<string, __esri.WMTSSublayer>)
-      console.log('sublayerReflect: ', sublayerReflect.value)
     })
 
     watchEffect(() => {
@@ -180,7 +179,6 @@ export default defineComponent({
           beActiveLayer.imageFormat = imageFormat as string
         }
         layer.activeLayer = beActiveLayer as __esri.WMTSSublayer
-        console.log('layer.activeLayer: ', layer.activeLayer)
         layer.refresh()
       })
     }, { immediate: true })
