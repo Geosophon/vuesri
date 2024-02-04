@@ -24,16 +24,30 @@ export const props = {
     default: () => ({}),
   },
 
-  tileInfo: {
-    type: Object as PropType<__esri.TileInfo>,
-    default: undefined,
-  },
-
+  /**
+   * @description
+   * If `true`, the layer will be created from the capabilities of the service.
+   */
   optionsFromCapabilities: {
     type: Boolean,
     default: false,
   },
 
+
+  /**
+   * @description
+   * 边界情况下，可以自定义 tileInfo
+   */
+  tileInfo: {
+    type: Object as PropType<__esri.TileInfo>,
+    default: undefined,
+  },
+
+
+  /**
+   * @description
+   * 边界情况下，可以自定义 fullExtent
+   */
   fullExtent: {
     type: Object as PropType<__esri.Extent>,
     default: undefined,
