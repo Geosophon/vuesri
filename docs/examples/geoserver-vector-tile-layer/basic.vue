@@ -14,7 +14,7 @@ import { TileInfo } from '@vuesri-core/arcgis'
 
 const vectorTileInfo = new TileInfo({
   origin: tileInfo.origin,
-  size: [512, 512],
+  size: [256, 256],
   lods: tileInfo.lods,
   spatialReference: {
     wkid: 4326,
@@ -76,10 +76,16 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
     </VaBasemap>
 
     <VaGeoserverVectorTileLayer
+      v-if="tileMatrixSetReflect[tileMatrixSetId]"
       :url="vectorUrl"
       :layer-id="'cite:cx4326'"
       :tile-matrix-set-id="tileMatrixSetId"
-      :tile-info="vectorTileInfo"
+      :tile-info="tileMatrixSetReflect[tileMatrixSetId].tileInfo"
+      :default-layer-options="{
+        paint: {
+          'fill-color': 'red'
+        }
+      }"
     ></VaGeoserverVectorTileLayer>
   </VaMapView>
 </template>

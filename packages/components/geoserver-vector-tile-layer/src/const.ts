@@ -1,4 +1,4 @@
-
+import { fullExtent } from '@vuesri-core/shared/config/tile-info/4490'
 export const geoserverStaticParams = {
   REQUEST: 'GetTile',
   SERVICE: 'WMTS',
@@ -40,9 +40,13 @@ export const createVectorTileJson = (props: {
         .map(([key, value]) => `${key}=${value}`)
         .join('&'),
     ],
+    fullExtent: {
+      ...(props.fullExtent ?? fullExtent),
+      'spatialReference': {
+        'wkid': 4326,
+      },
+    },
     'tileInfo': tileInfo,
-    fullExtent: props.fullExtent,
-
   }
 }
 

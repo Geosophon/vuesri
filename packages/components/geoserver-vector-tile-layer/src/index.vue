@@ -8,6 +8,7 @@ import { createVectorTileJson } from './const'
 import { useRequestInterceptor } from '@vuesri-core/composables/config'
 import { QueryParams } from './types'
 import qs from 'qs'
+import { VectorSource } from 'mapbox-gl'
 
 
 export default defineComponent({
@@ -17,7 +18,6 @@ export default defineComponent({
   setup (props) {
     const view = useView()
     const map = view.map
-
 
     const vectorTileJson = createVectorTileJson(
       props, 
@@ -39,43 +39,52 @@ export default defineComponent({
     })
     interceptorToggle.add()
 
-    const blobUrl = URL.createObjectURL(
-      new Blob([JSON.stringify(vectorTileJson)], {
-        type: 'application/json',
-      }),
-    )
-
-    const layer = new VectorTileLayer()
-    
+    const esriSource = {
+      type: 'vector',
+    } as VectorSource
     if (props.tileInfo) {
-      layer.url = blobUrl
+      const blobUrl = URL.createObjectURL(
+        new Blob([JSON.stringify(vectorTileJson)], {
+          type: 'application/json',
+        }),
+      )
+      esriSource.url = blobUrl
     } else {
-      layer.style = {
-        version: 8,
-        sources: {
-          'esri': {
-            tiles: [
-              vectorTileJson.tiles[0],
-            ],
-            type: 'vector',
-          },
-        
-        },
-        layers: [
-          {
-            id: 'main',
-            type: 'fill',
-            'source-layer': props.layerId.split(':')[1],
-            source: 'esri',
-            paint: {
-              'fill-color': '#088',
-              'fill-outline-color': 'rgba(0, 0, 0, 0)',
-            },
-            ...props.defaultLayerOptions,
-          },
-        ],
-      }
+      esriSource.tiles = [
+        vectorTileJson.tiles[0],
+      ]
     }
+
+    const layerStyle = {
+      version: 8,
+      sources: {
+        esri: esriSource,
+      },
+      layers: [
+        {
+          id: 'main',
+          type: 'fill',
+          'source-layer': props.layerId.split(':')[1],
+          source: 'esri',
+          paint: {
+            'fill-color': '#088',
+            'fill-outline-color': 'green',
+          },
+          ...props.defaultLayerOptions,
+        },
+      ],
+    }
+
+    console.log('layerStyle: ',layerStyle)
+
+
+
+    const layer = new VectorTileLayer({
+      style: layerStyle,
+    })
+
+
+
   
 
     provide('vaLayer', layer)

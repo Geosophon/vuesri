@@ -27,7 +27,6 @@ export const vuePropsContainerPlugin = (
       return !!params.trim().match(/^props\s*(.*)$/)
     }, 
     render (tokens: Token[], idx: number) {
-          
       // const m = tokens[idx].info.trim().match(/^props\s*(.*)$/)
       if (tokens[idx].nesting === 1 /* means the tag is opening */) {
         // const description = m && m.length > 1 ? m[1] : ''
@@ -307,7 +306,13 @@ export const vuePropsContainerPlugin = (
             a.push({
               prop: prop || '-',
               // 联合类型中的 '|' 替换为换行 
-              type: type.replaceAll('|', '<br>') || '-',
+              type: type 
+                ? type
+                  .replaceAll('<', '&lt;')
+                  .replaceAll('>', '&gt;')
+                  .replaceAll('|', '<br>')
+                : '-',
+  
               default: defaultStr || '-',
               descriptions: descriptions || '-',
             })
@@ -326,23 +331,21 @@ export const vuePropsContainerPlugin = (
           'before',
         )
         /* end of before add  */
-     
-
-
-        return `<div class="vp-vue-props">` + localMd.render(
+        const data = `<div class="vp-vue-props">` + localMd.render(
           `|prop|type|default|descriptions|` + '\n' +
-          `|-|-|-|-|` + '\n' +
-
-            `${
-              beforeRowsStr ? beforeRowsStr + '\n' : ''
-            }` +
-
-            `${
-              propRows.map((item) => {
-                return `${item.prop}|${item.type}|${item.default}|${item.descriptions}`
-              }).join('\n')
-            }`,
+            `|-|-|-|-|` + '\n' +
+  
+              `${
+                beforeRowsStr ? beforeRowsStr + '\n' : ''
+              }` +
+  
+              `${
+                propRows.map((item) => {
+                  return `${item.prop}|${item.type}|${item.default}|${item.descriptions}`
+                }).join('\n')
+              }`,
         ) + `<!-- `
+        return data
 
         
 

@@ -1,2 +1,5 @@
+import type { Style } from 'mapbox-gl'
 
-export {}
+export {
+  Style,
+}

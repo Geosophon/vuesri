@@ -20,4 +20,14 @@ geoserver-vector-tile-layer/basic
 geoserver-vector-tile-layer/epsg3857
 :::
 
-## GeoserverVectorTileLayer 其他
+## GeoserverVectorTileLayer Props
+
+:::props
+geoserver-vector-tile-layer/src/ctx
+>>>before
+|[Layer Props](./layer#layer-props)| - | - | - |
+>>>
+:::
+
+## GeoserverVectorTileLayer Events
+

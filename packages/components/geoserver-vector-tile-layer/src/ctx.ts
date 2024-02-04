@@ -13,9 +13,7 @@ export const props = {
     type: String,
     required: true as const,
   },
-  /**
-   * TILEMATRIX
-   */
+
   tileMatrixSetId: {
     type: String,
     default: 'EPSG:3857',
@@ -29,6 +27,11 @@ export const props = {
   defaultLayerOptions: {
     type: Object as PropType<Partial<AnyLayer>>,
     default: () => ({}),
+  },
+
+  fullExtent: {
+    type: Object as PropType<__esri.Extent>,
+    default: undefined,
   },
 }
 

@@ -8,30 +8,37 @@ lang: zh-CN
 VectorTileLayer
 
 
-<!-- ## 基础用法
+## 基础用法
 
 :::demo 
 vector-tile-layer/basic
-::: -->
+:::
 
 <!-- ## SKZZ
 :::demo
 vector-tile-layer/skzz
 ::: -->
 
-## Mars3d
+## JSON
 :::demo
 vector-tile-layer/mars3d
 :::
 
-## Geoserver
+<!-- ## Geoserver
 :::demo
 vector-tile-layer/geoserver
-:::
+::: -->
 
-## PG
+<!-- ## PG
 :::demo
 vector-tile-layer/pg
-:::
+::: -->
 
-## VectorTileLayer 其他
+## VectorTileLayer Props
+
+:::props
+vector-tile-layer/src/ctx
+>>>before
+|[Layer Props](./layer#layer-props)| - | - | - |
+>>>
+:::
