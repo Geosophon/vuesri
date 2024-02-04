@@ -10,6 +10,7 @@ import commonjs from '@rollup/plugin-commonjs'
 import vueJsx from 'unplugin-vue-jsx/rollup'
 import alias from '@rollup/plugin-alias'
 import multiInput from 'rollup-plugin-multi-input'
+import replace from '@rollup/plugin-replace'
 
 
 export function rollupComponents (opts: {
@@ -31,6 +32,13 @@ export function rollupComponents (opts: {
         nodeResolve({
           extensions: ['.json', '.js',  '.ts'],
           browser: true,
+          preferBuiltins: false,
+        }),
+
+        replace({
+          'process.env.NODE_DEBUG': 'false',
+          'process.env.NODE_ENV': JSON.stringify('production'),
+          preventAssignment: true,
         }),
         css({
           output: 'index.css',
@@ -43,10 +51,10 @@ export function rollupComponents (opts: {
  
         esbuild(),
         commonjs(),
-        minifyPlugin({
-          sourceMap: false,
-          target: 'esnext',
-        }),
+        // minifyPlugin({
+        //   sourceMap: false,
+        //   target: 'esnext',
+        // }),
       ],
       external: [
         ...libExternal, 
