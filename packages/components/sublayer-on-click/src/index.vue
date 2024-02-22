@@ -2,14 +2,14 @@
 import { useSublayer, useView } from '@vuesri-core/composables'
 import { props, emits } from './ctx'
 import { defineComponent, onActivated, onDeactivated, onUnmounted } from 'vue'
-import { extentFormScreenPoint, sMitter } from '@vuesri-core/shared'
+import { extentFromScreenPoint, sMitter } from '@vuesri-core/shared'
 import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
 import { __VaView } from '@vuesri-core/components/view'
 
 export default defineComponent({
   name: 'VaSublayerOnClick',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const sublayer = useSublayer()
     const view = useView() as __esri.MapView | __esri.SceneView
@@ -20,7 +20,7 @@ export default defineComponent({
 
       const query = sublayer.createQuery()
 
-      const extent = extentFormScreenPoint(view, {
+      const extent = extentFromScreenPoint(view, {
         x: e.event.x,
         y: e.event.y,
       })

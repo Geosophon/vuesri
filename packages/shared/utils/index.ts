@@ -18,7 +18,7 @@ export const isWithinScale = (
 }
 
 
-export function extentFormScreenPoint (
+export function extentFromScreenPoint (
   view: __esri.MapView | __esri.SceneView,
   screenPoint: __esri.ScreenPoint,
   tolerance = 10,
