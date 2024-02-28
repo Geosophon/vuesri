@@ -174,8 +174,8 @@ export default defineComponent({
 
       layer.when().then(() => {
         const beActiveLayer = sublayerReflect.value[id]
-        
-        if (imageFormat) {
+        console.warn('sublayers can not find the id: ', id)
+        if (beActiveLayer && imageFormat) {
           beActiveLayer.imageFormat = imageFormat as string
         }
         layer.activeLayer = beActiveLayer as __esri.WMTSSublayer

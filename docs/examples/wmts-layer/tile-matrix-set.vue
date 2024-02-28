@@ -22,7 +22,7 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
     :direction="'row'"
   >
     <template #one>
-      <VaSceneView
+      <!-- <VaSceneView
         :default-options="{
           viewingMode: 'global'
         }"
@@ -55,10 +55,10 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
           @load="wmtsLayerLoad"
         >
         </VaWmtsLayer>
-      </VaSceneView>
+      </VaSceneView> -->
     </template>
     <template #two>
-      <!-- <VaMapView>
+      <VaMapView>
         <VaTdtBasemap
           :spatial-reference="{
             wkid: 4326
@@ -70,17 +70,17 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
           :url="baseUrl"
           :service-mode="'KVP'"
           :active-layer="{
-            id: 'cite:V20240129-000001-P2',
+            id: 'cite:V20240207-000005-P0',
             imageFormat: 'image/png',
             tileMatrixSetId: 'EPSG:4326'
           }"
           :custom-parameters="{
-            layerId: 'cite:V20240129-000001-P2'
+            layerId: 'cite:V20240207-000005-P0'
           }"
           @load="wmtsLayerLoad"
         >
         </VaWmtsLayer>
-      </VaMapView> -->
+      </VaMapView>
     </template>
   </VkDuplex>
 </template>

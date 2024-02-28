@@ -28,11 +28,11 @@ wmts-layer/basemap
 wmts-layer/active-layer/index
 ::: -->
 
-<!-- ## TileMatrixSet
+## TileMatrixSet
 
 :::demo
 wmts-layer/tile-matrix-set
-::: -->
+:::
 
 
 <!-- ## TestTDT
