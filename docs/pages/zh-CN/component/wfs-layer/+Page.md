@@ -14,6 +14,13 @@ WfsLayer
 wfs-layer/basic
 :::
 
+<!-- ## Geoserver
+
+:::demo
+wfs-layer/geoserver
+::: -->
+
+
 
 ## Capabilities
 :::demo 
