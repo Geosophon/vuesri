@@ -51,10 +51,10 @@ export function rollupComponents (opts: {
  
         esbuild(),
         commonjs(),
-        // minifyPlugin({
-        //   sourceMap: false,
-        //   target: 'esnext',
-        // }),
+        minifyPlugin({
+          sourceMap: false,
+          target: 'esnext',
+        }),
       ],
       external: [
         ...libExternal, 
