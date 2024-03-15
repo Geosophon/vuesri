@@ -24,6 +24,11 @@ vector-tile-layer/skzz
 vector-tile-layer/mars3d
 :::
 
+## 4326
+:::demo
+vector-tile-layer/4326
+:::
+
 <!-- ## Geoserver
 :::demo
 vector-tile-layer/geoserver
