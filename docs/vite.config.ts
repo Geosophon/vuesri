@@ -63,6 +63,14 @@ export default defineConfig(async ({ mode }) => {
     
     server: {
       port: 9995,
+      proxy: {
+        // ref: https://cn.vitejs.dev/config/server-options#server-proxy
+        '^/sandcastle/.*': {
+          target: 'https://sandcastle.cesium.com',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/sandcastle/, ''),
+        },
+      },
     },
     ssr: {
       noExternal: [

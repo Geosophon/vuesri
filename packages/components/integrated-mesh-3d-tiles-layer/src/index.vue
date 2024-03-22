@@ -1,15 +1,68 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { defineComponent } from 'vue'
+import { defineComponent, watchEffect } from 'vue'
+import { IntegratedMesh3DTilesLayer } from '@vuesri-core/arcgis/4.29'
+import { useSceneView } from '@vuesri-core/composables'
+import { _VaLayerUse } from '@vuesri-core/components/layer'
+import { useRequestInterceptor } from '@vuesri-core/composables/config'
+import { NormalObject } from '@vunk/core'
+
 export default defineComponent({
   name: 'VaIntegratedMesh3dTilesLayer',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
+
+    const view = useSceneView()
+    const map = view.map
+    const layer = new IntegratedMesh3DTilesLayer({
+      ...props.defaultOptions,
+    })
+
+    const { interceptorToggle } = useRequestInterceptor({
+      urls: [ 
+        new RegExp(`${props.url.split('/tileset.json')[0]}`),
+      ],
+      before: (e) => {
+
+        if (props.token) {
+          const headers = e.requestOptions.headers as NormalObject
+          e.requestOptions.headers = {
+            ...headers,
+            Authorization: `Bearer ${props.token}`,
+          }
+        }
+        // headers
+  
+     
+      },
+    })
+    interceptorToggle.add()
+    
+    watchEffect(() => {
+      layer.url = props.url
+    })
+
+
+    _VaLayerUse.useSetLayerBasicOptions(layer, props)
+    _VaLayerUse.useScaleVisibleHandler(view, props, (v) => {
+      layer.visible = v
+    })
+    _VaLayerUse.useAddLayer(map, layer, props)
+
+
+
+    emit('load', {
+      view, layer,
+    })
+
+    
+
+
     return {}
   },
 })
 </script>
 <template>
-  <div>IntegratedMesh3dTilesLayer</div>
+  <slot></slot>
 </template>

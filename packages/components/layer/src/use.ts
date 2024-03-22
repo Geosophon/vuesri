@@ -1,7 +1,9 @@
 import { watchEffect , onUnmounted, watch } from 'vue'
 import { Map as EsriMap } from '@vuesri-core/arcgis'
-import { sCursor, sIndex, sIndexTopping } from '@vuesri-core/shared/symbol'
+import { sCursor, sIndex, sIndexTopping, sMitter } from '@vuesri-core/shared/symbol'
 import { useSetVisible } from '@vuesri-core/composables/attrs'
+import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
+import { isWithinScale } from '@vuesri-core/shared'
 
 export function useAddLayer (map: __esri.Map|__esri.Collection<__esri.Layer>,
    layer: __esri.Layer, props: {
@@ -56,6 +58,27 @@ export function useAddLayer (map, layer, props) {
   
 }
 
+
+export function useSetLayerBasicOptions (
+  layer: __esri.Layer | __esri.Sublayer,
+  props: {
+    visible: boolean
+    title: string
+    cursor: string
+    opacity: number
+  },
+) {
+  useSetVisible(layer, props)
+  watchEffect(() => {
+    layer.title = props.title
+  })
+  watchEffect(() => {
+    layer[sCursor] = props.cursor
+  })
+  watchEffect(() => {
+    layer.opacity = props.opacity
+  })
+}
 export function useSetLayerOptions (
   layer:
     __esri.WebTileLayer
@@ -83,7 +106,7 @@ export function useSetLayerOptions (
   cursor: string
   opacity: number
 }) {
-  useSetVisible(layer, props)
+  useSetLayerBasicOptions(layer, props)
   watchEffect(() => {
     layer[sCursor] = props.cursor
   })
@@ -103,9 +126,39 @@ export function useSetLayerOptions (
 }
 
 
+/**
+ * 监听比例尺控制可见性
+ * @param view 
+ * @param props 
+ * @param cb 
+ */
+export function useScaleVisibleHandler (
+  view: __esri.MapView | __esri.SceneView,
+  props: {
+    maxScale: number
+    minScale: number
+  },
+  cb: (visible: boolean) => void,
+) {
+
+  const mitter = view[sMitter]
+  if (!mitter) throw new Error('mitter is not defined')
+  const MitterToggleHandler = createMitterToggleHandler(mitter)
+  const watchScale = new MitterToggleHandler('watch:scale', ([v]) => {
+    const visible = isWithinScale(v, {
+      maxScale: props.maxScale,
+      minScale: props.minScale,
+    })
+    cb(visible)
+  })
+  watchScale.add()
+  onUnmounted(() => {
+    watchScale.remove()
+  })
+}
+
 
 // reoderLayers
-
 function genOderLayers (layers: __esri.Layer[]) {
   const oderedLayers = new OderRecord()
 
