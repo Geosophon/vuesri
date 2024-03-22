@@ -19,12 +19,22 @@ jobs:
 
     - name: Build
       run: npm run docs:build
+      env:
+        DOC_ENV: production
+        NODE_OPTIONS: --max-old-space-size=4096
+
 
     - name: Deploy
       # 将 docs dist 下文件 强制推送到  git@github.com:EralChen/vuesri.git 的 gh-pages 分支
-      run: |
-        npm install -g gh-pages
-        gh-pages -d docs/dist -b gh-pages -r git@github.com:EralChen/vuesri.git -t ${{ secrets.GITHUB_TOKEN }}
+      uses: JamesIves/github-pages-deploy-action@v4.3.4
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }}
+        branch: gh-pages
+        folder: docs/dist
+        commit-message: website deploy
+        repository-name: EralChen/vuesri
+        force: true
+      
 
     - name: Cleanup
       run: rm -rf docs/dist
