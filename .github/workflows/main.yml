@@ -24,7 +24,7 @@ jobs:
       # 将 docs dist 下文件 强制推送到  git@github.com:EralChen/vuesri.git 的 gh-pages 分支
       run: |
         npm install -g gh-pages
-        gh-pages -d docs/dist -b gh-pages -r git@github.com:EralChen/vuesri.git
+        gh-pages -d docs/dist -b gh-pages -r git@github.com:EralChen/vuesri.git -t ${{ secrets.GITHUB_TOKEN }}
 
     - name: Cleanup
       run: rm -rf docs/dist
