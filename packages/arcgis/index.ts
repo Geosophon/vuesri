@@ -71,6 +71,9 @@ import Basemap from 'esri/Basemap'
 
 import MapView from 'esri/views/MapView'
 import VectorTileLayer from 'esri/layers/VectorTileLayer'
+import AreaMeasurement3D from 'esri/widgets/AreaMeasurement3D'
+
+
 
 
 
@@ -131,4 +134,5 @@ export {
   esriConfig,
   MapView,
   VectorTileLayer,
+  AreaMeasurement3D,
 }

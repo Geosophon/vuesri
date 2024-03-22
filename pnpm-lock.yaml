@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@arcgis/core':
-        specifier: ^4.28.10
-        version: 4.28.10
+        specifier: ^4.29.10
+        version: 4.29.10
       '@element-plus/icons-vue':
         specifier: ^2.3.1
         version: 2.3.1(vue@3.4.15)
@@ -91,8 +91,8 @@ importers:
         specifier: ^3.4.14
         version: 3.4.15
       arcgis-js-api:
-        specifier: ^4.28.10
-        version: 4.28.10
+        specifier: ^4.29.10
+        version: 4.29.10
       consola:
         specifier: ^3.2.3
         version: 3.2.3
@@ -509,6 +509,20 @@ packages:
       focus-trap: 7.5.4
       luxon: 3.4.4
       sortablejs: 1.15.2
+    dev: true
+
+  /@arcgis/core@4.29.10:
+    resolution: {integrity: sha512-EMJOJkeXG7sYeKLrjEWvF3cKWCFB4CFEjcsfRi0j9UlULv9NV9IarVryG1oLCg17CtEzcKjl7EZXiPnZsX5M2Q==}
+    dependencies:
+      '@esri/arcgis-html-sanitizer': 3.0.1
+      '@esri/calcite-colors': 6.1.0
+      '@esri/calcite-components': 2.6.0
+      '@popperjs/core': 2.11.8
+      '@vaadin/grid': 24.3.9
+      '@zip.js/zip.js': 2.7.40
+      luxon: 3.4.4
+      sortablejs: 1.15.2
+    dev: false
 
   /@babel/code-frame@7.23.5:
     resolution: {integrity: sha512-CgH3s1a96LipHCmSUmYFPwY7MNx8C3avkq7i4Wl3cfa662ldtUe4VM1TPXX70pfmrlWTb6jLqTYrZyT2ZTJBgA==}
@@ -1347,6 +1361,22 @@ packages:
       lodash-es: 4.17.21
       sortablejs: 1.15.0
       timezone-groups: 0.8.0
+    dev: true
+
+  /@esri/calcite-components@2.6.0:
+    resolution: {integrity: sha512-GbpascF/mI3TvC5EQejzMi8zDG/wv0pzGU5HzUsrzHqIkIwRruuIe7qdg/srjaEQkXwwpJKxfd8r5QaBXjlQWw==}
+    dependencies:
+      '@floating-ui/dom': 1.6.3
+      '@stencil/core': 4.9.0
+      '@types/color': 3.0.6
+      color: 4.2.3
+      composed-offset-position: 0.0.4
+      dayjs: 1.11.10
+      focus-trap: 7.5.4
+      lodash-es: 4.17.21
+      sortablejs: 1.15.1
+      timezone-groups: 0.8.0
+    dev: false
 
   /@floating-ui/core@1.5.3:
     resolution: {integrity: sha512-O0WKDOo0yhJuugCx6trZQj5jVJ9yR0ystG2JaNAemYUWce+pmM6WUEFIibnWyEJKdrDxhm75NoSRME35FNaM/Q==}
@@ -1358,6 +1388,7 @@ packages:
     dependencies:
       '@floating-ui/core': 1.5.3
       '@floating-ui/utils': 0.1.6
+    dev: true
 
   /@floating-ui/dom@1.5.4:
     resolution: {integrity: sha512-jByEsHIY+eEdCjnTVu+E3ephzTOzkQ8hgUfGwos+bg7NlH33Zc5uO+QHz1mrQUOgIKKDD1RtS201P9NvAfq3XQ==}
@@ -1366,8 +1397,16 @@ packages:
       '@floating-ui/utils': 0.2.1
     dev: false
 
+  /@floating-ui/dom@1.6.3:
+    resolution: {integrity: sha512-RnDthu3mzPlQ31Ss/BTwQ1zjzIhr3lk1gZB1OC56h/1vEtaXkESrOqL5fQVMfXpwGtRwX+YsZBdyHtJMQnkArw==}
+    dependencies:
+      '@floating-ui/core': 1.5.3
+      '@floating-ui/utils': 0.2.1
+    dev: false
+
   /@floating-ui/utils@0.1.6:
     resolution: {integrity: sha512-OfX7E2oUDYxtBvsuS4e/jSn4Q9Qb6DzgeYtsAdkPZ47znpoNsMgZw0+tVijiv3uGNR6dgNlty6r9rzIzHjtd/A==}
+    dev: true
 
   /@floating-ui/utils@0.2.1:
     resolution: {integrity: sha512-9TANp6GPoMtYzQdt54kfAyMmz1+osLlXdg2ENroU7zzrtflTLrrC/lgrIfaSe+Wu0b89GKccT7vxXA0MoAIO+Q==}
@@ -1460,6 +1499,16 @@ packages:
       '@jridgewell/sourcemap-codec': 1.4.15
     dev: true
 
+  /@lit-labs/ssr-dom-shim@1.2.0:
+    resolution: {integrity: sha512-yWJKmpGE6lUURKAaIltoPIE/wrbY3TEkqQt+X0m+7fQNnAv0keydnYvbiJFP1PnMhizmIWRWOG5KLhYyc/xl+g==}
+    dev: false
+
+  /@lit/reactive-element@2.0.4:
+    resolution: {integrity: sha512-GFn91inaUa2oHLak8awSIigYz0cU0Payr1rcFsrkf5OJ5eSPxElyZfKh0f2p9FsTiZWXQdWGJeXZICEfXXYSXQ==}
+    dependencies:
+      '@lit-labs/ssr-dom-shim': 1.2.0
+    dev: false
+
   /@mdit-vue/plugin-component@1.0.0:
     resolution: {integrity: sha512-ZXsJwxkG5yyTHARIYbR74cT4AZ0SfMokFFjiHYCbypHIeYWgJhso4+CZ8+3V9EWFG3EHlGoKNGqKp9chHnqntQ==}
     dependencies:
@@ -1510,6 +1559,10 @@ packages:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.16.0
 
+  /@open-wc/dedupe-mixin@1.4.0:
+    resolution: {integrity: sha512-Sj7gKl1TLcDbF7B6KUhtvr+1UCxdhMbNY5KxdU5IfMFWqL8oy1ZeAcCANjoB1TL0AJTcPmcCFsCbHf8X2jGDUA==}
+    dev: false
+
   /@petamoriken/float16@3.8.4:
     resolution: {integrity: sha512-kB+NJ5Br56ZhElKsf0pM7/PQfrDdDVMRz8f0JM6eVOGE+L89z9hwcst9QvWBBnazzuqGTGtPsJNZoQ1JdNiGSQ==}
     dev: false
@@ -1528,6 +1581,12 @@ packages:
 
   /@polka/url@1.0.0-next.24:
     resolution: {integrity: sha512-2LuNTFBIO0m7kKIQvvPHN6UE63VjpmL9rnEEaOOaiSPbZK+zUOYIzBAWcED+3XYzhYsd/0mD57VdxAEqqV52CQ==}
+
+  /@polymer/polymer@3.5.1:
+    resolution: {integrity: sha512-JlAHuy+1qIC6hL1ojEUfIVD58fzTpJAoCxFwV5yr0mYTXV1H8bz5zy0+rC963Cgr9iNXQ4T9ncSjC2fkF9BQfw==}
+    dependencies:
+      '@webcomponents/shadycss': 1.11.2
+    dev: false
 
   /@popperjs/core@2.11.8:
     resolution: {integrity: sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==}
@@ -1799,6 +1858,13 @@ packages:
     resolution: {integrity: sha512-kmVA0M/HojwsfkeHsifvHVIYe4l5tin7J5+DLgtl8h6WWfiMClND5K3ifCXXI2ETDNKiEk21p6jql3Fx9o2rng==}
     engines: {node: '>=12.10.0', npm: '>=6.0.0'}
     hasBin: true
+    dev: true
+
+  /@stencil/core@4.9.0:
+    resolution: {integrity: sha512-aWSkhBmk3yPwRAkUwBbzRwmdhb8hKiQ/JMr9m5jthpBZLjtppYbzz6PN2MhSMDfRp6K93eQw5WogSEH4HHuB6w==}
+    engines: {node: '>=16.0.0', npm: '>=7.10.0'}
+    hasBin: true
+    dev: false
 
   /@sxzz/popperjs-es@2.11.7:
     resolution: {integrity: sha512-Ccy0NlLkzr0Ex2FKvh2X+OyERHXJ88XJ1MXtsI9y9fGexlaXaVTPzBCRBwIxFkORuOb+uBqeu+RqnpgYTEZRUQ==}
@@ -1830,6 +1896,13 @@ packages:
     resolution: {integrity: sha512-T9yHCNtd8ap9L/r8KEESu5RDMLkoWXHo7dTureNoI1dbp25NsCN054vOu09iniIjR21MXUL+LU9bkIWrbyg8gg==}
     dependencies:
       '@types/color-convert': 2.0.3
+    dev: true
+
+  /@types/color@3.0.6:
+    resolution: {integrity: sha512-NMiNcZFRUAiUUCCf7zkAelY8eV3aKqfbzyFQlXpPIEeoNDbsEHGpb854V3gzTsGKYj830I5zPuOwU/TP5/cW6A==}
+    dependencies:
+      '@types/color-convert': 2.0.3
+    dev: false
 
   /@types/estree@1.0.5:
     resolution: {integrity: sha512-/kYRxGDLWzHOB7q+wtSUQlFrtcdUccpfy+X+9iMBpHK8QLLhx2wIPYuS5DYtR9Wa/YlZAbIovy7qVdB1Aq6Lyw==}
@@ -1930,6 +2003,10 @@ packages:
     dependencies:
       '@types/node': 18.19.8
     dev: true
+
+  /@types/trusted-types@2.0.7:
+    resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
+    dev: false
 
   /@types/undertaker-registry@1.0.4:
     resolution: {integrity: sha512-tW77pHh2TU4uebWXWeEM5laiw8BuJ7pyJYDh6xenOs75nhny2kVgwYbegJ4BoLMYsIrXaBpKYaPdYO3/udG+hg==}
@@ -2314,6 +2391,143 @@ packages:
       - rollup
     dev: true
 
+  /@vaadin/a11y-base@24.3.9:
+    resolution: {integrity: sha512-4oD42LX8WuhGmJoFENb6viaHGelcXhZxzxcq5HjRi/w5MvIk6PgFcRYlzrW7i+vzh5YeHeSl1RxAMQX88xIe6Q==}
+    dependencies:
+      '@open-wc/dedupe-mixin': 1.4.0
+      '@polymer/polymer': 3.5.1
+      '@vaadin/component-base': 24.3.9
+      lit: 3.1.2
+    dev: false
+
+  /@vaadin/checkbox@24.3.9:
+    resolution: {integrity: sha512-bdw9UU1OZjkhF5XwYMVxIsP1ILv1y3+jyyiJgWsBCUuLY4LCtNvd+xRuecePv+UWzhjfW2Ci3ieTGRW1AANyIw==}
+    dependencies:
+      '@open-wc/dedupe-mixin': 1.4.0
+      '@polymer/polymer': 3.5.1
+      '@vaadin/a11y-base': 24.3.9
+      '@vaadin/component-base': 24.3.9
+      '@vaadin/field-base': 24.3.9
+      '@vaadin/vaadin-lumo-styles': 24.3.9
+      '@vaadin/vaadin-material-styles': 24.3.9
+      '@vaadin/vaadin-themable-mixin': 24.3.9
+      lit: 3.1.2
+    dev: false
+
+  /@vaadin/component-base@24.3.9:
+    resolution: {integrity: sha512-SZ4tV9CeI6EZjpxEmoezwzdTd8td0BrQ7fU3H0JKZNSrfPEm85MdtFd4+ob0MSZRIV0oiukQhXxpU3WtCvU4OQ==}
+    dependencies:
+      '@open-wc/dedupe-mixin': 1.4.0
+      '@polymer/polymer': 3.5.1
+      '@vaadin/vaadin-development-mode-detector': 2.0.6
+      '@vaadin/vaadin-usage-statistics': 2.1.2
+      lit: 3.1.2
+    dev: false
+
+  /@vaadin/field-base@24.3.9:
+    resolution: {integrity: sha512-2au/ad6s5PgQdCE8osWHsdUTsjykUBBcP2+wO0bi4rgV3KWgU3HVmftfDZC96cGXGlwB5DmnOBgumiWwwl9Mqw==}
+    dependencies:
+      '@open-wc/dedupe-mixin': 1.4.0
+      '@polymer/polymer': 3.5.1
+      '@vaadin/a11y-base': 24.3.9
+      '@vaadin/component-base': 24.3.9
+      lit: 3.1.2
+    dev: false
+
+  /@vaadin/grid@24.3.9:
+    resolution: {integrity: sha512-0gOUE4NfxcifadOxTBkAh5S5tSYNIT4Jmm9K19FHAnN935z3xJMlASzllywn0eKkISvk6ms2GXJ62gTgjjZHMA==}
+    dependencies:
+      '@open-wc/dedupe-mixin': 1.4.0
+      '@polymer/polymer': 3.5.1
+      '@vaadin/a11y-base': 24.3.9
+      '@vaadin/checkbox': 24.3.9
+      '@vaadin/component-base': 24.3.9
+      '@vaadin/lit-renderer': 24.3.9
+      '@vaadin/text-field': 24.3.9
+      '@vaadin/vaadin-lumo-styles': 24.3.9
+      '@vaadin/vaadin-material-styles': 24.3.9
+      '@vaadin/vaadin-themable-mixin': 24.3.9
+    dev: false
+
+  /@vaadin/icon@24.3.9:
+    resolution: {integrity: sha512-gisYrtL2auElq2EnDcFLaIeUBiHzrwSzbrUvoupSWbotDnKIYRZVMGyPLRkWCQBqdncH+R0Doj9AuM6No7Pdag==}
+    dependencies:
+      '@open-wc/dedupe-mixin': 1.4.0
+      '@polymer/polymer': 3.5.1
+      '@vaadin/component-base': 24.3.9
+      '@vaadin/vaadin-lumo-styles': 24.3.9
+      '@vaadin/vaadin-themable-mixin': 24.3.9
+      lit: 3.1.2
+    dev: false
+
+  /@vaadin/input-container@24.3.9:
+    resolution: {integrity: sha512-d6dcN+TIhE4wq8a1/ONv6zSNV6L0pfaCbbc9XMkOtWsY4IrPsrbLKTfaAD0CG/V7I4xQIR64I/5fKUGPqn+jsg==}
+    dependencies:
+      '@polymer/polymer': 3.5.1
+      '@vaadin/component-base': 24.3.9
+      '@vaadin/vaadin-lumo-styles': 24.3.9
+      '@vaadin/vaadin-material-styles': 24.3.9
+      '@vaadin/vaadin-themable-mixin': 24.3.9
+      lit: 3.1.2
+    dev: false
+
+  /@vaadin/lit-renderer@24.3.9:
+    resolution: {integrity: sha512-KaOwU8Up4UGUE51H3wgsGyDGplkvL1pP7cyduO7b+wVu8enqboarkKIAHb5jSS5/ImZzfs9lZZLh5zQVlejgpw==}
+    dependencies:
+      lit: 3.1.2
+    dev: false
+
+  /@vaadin/text-field@24.3.9:
+    resolution: {integrity: sha512-q3lvEfhBTD/iaqDysH0nNyfkbyoTWIuk3/wRaWxwahzQ8zH9VajHUm6gifLVM6DBDgQJHTu3kSA15l2ka3b/pw==}
+    dependencies:
+      '@open-wc/dedupe-mixin': 1.4.0
+      '@polymer/polymer': 3.5.1
+      '@vaadin/a11y-base': 24.3.9
+      '@vaadin/component-base': 24.3.9
+      '@vaadin/field-base': 24.3.9
+      '@vaadin/input-container': 24.3.9
+      '@vaadin/vaadin-lumo-styles': 24.3.9
+      '@vaadin/vaadin-material-styles': 24.3.9
+      '@vaadin/vaadin-themable-mixin': 24.3.9
+      lit: 3.1.2
+    dev: false
+
+  /@vaadin/vaadin-development-mode-detector@2.0.6:
+    resolution: {integrity: sha512-N6a5nLT/ytEUlpPo+nvdCKIGoyNjPsj3rzPGvGYK8x9Ceg76OTe1xI/GtN71mRW9e2HUScR0kCNOkl1Z63YDjw==}
+    dev: false
+
+  /@vaadin/vaadin-lumo-styles@24.3.9:
+    resolution: {integrity: sha512-ZLgLpM97JH5eyAvVdbIaLNm+AHnyVhVlTfPEieYPNcJAv1bBCRDf3DFVuX2+A61u2imik+JfMtlqgEzJd7U9zg==}
+    dependencies:
+      '@polymer/polymer': 3.5.1
+      '@vaadin/component-base': 24.3.9
+      '@vaadin/icon': 24.3.9
+      '@vaadin/vaadin-themable-mixin': 24.3.9
+    dev: false
+
+  /@vaadin/vaadin-material-styles@24.3.9:
+    resolution: {integrity: sha512-pXLWn6IEX1sBnlXmUzhBs77D+fyu0VlbvFonjV9ImbcA3DzFqpf8vtT82pL0SGBeJRfdimGQmjDS+R0FMjPlyw==}
+    dependencies:
+      '@polymer/polymer': 3.5.1
+      '@vaadin/component-base': 24.3.9
+      '@vaadin/vaadin-themable-mixin': 24.3.9
+    dev: false
+
+  /@vaadin/vaadin-themable-mixin@24.3.9:
+    resolution: {integrity: sha512-PB/zz+E8Y6ly7FASMTyOI7ibKwWg4O+ud+OjD1OK9KqKasPLdj33rU11y/T6DrRD7k46Wk5FFy26olbUfg3/QQ==}
+    dependencies:
+      '@open-wc/dedupe-mixin': 1.4.0
+      lit: 3.1.2
+    dev: false
+
+  /@vaadin/vaadin-usage-statistics@2.1.2:
+    resolution: {integrity: sha512-xKs1PvRfTXsG0eWWcImLXWjv7D+f1vfoIvovppv6pZ5QX8xgcxWUdNgERlOOdGt3CTuxQXukTBW3+Qfva+OXSg==}
+    engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
+    requiresBuild: true
+    dependencies:
+      '@vaadin/vaadin-development-mode-detector': 2.0.6
+    dev: false
+
   /@vitejs/plugin-vue-jsx@1.3.10:
     resolution: {integrity: sha512-Cf5zznh4yNMiEMBfTOztaDVDmK1XXfgxClzOSUVUc8WAmHzogrCUeM8B05ABzuGtg0D1amfng+mUmSIOFGP3Pw==}
     engines: {node: '>=12.0.0'}
@@ -2688,14 +2902,14 @@ packages:
     resolution: {integrity: sha512-37Obs/5ZAUZ7d15ZeY2zOTonhkKlyZFFYGnWSOrQJGjSNPIrDhyFYM4URY9p/4T5WMIUkgpFgnrgsmkWFkARbA==}
     dev: false
 
-  /@vunk/core@0.0.0-alpha.113:
-    resolution: {integrity: sha512-jj8jWWx7AC9qWD7/kQrsoi+a5qPrc4tJrYt7VvGEbbtQE9BGauLt+sVMIuFxnzhc7qK083ici/IUyrYH4GypGw==}
+  /@vunk/core@0.0.0-alpha.114:
+    resolution: {integrity: sha512-vbMxyJfqSR1Ek1hMiOaPmSgZlMVmOYYsY3V7AIKORWQk+HiVw2n1fy1Dl+M+gTdgrhv4zOMErsmZ4vT3bPfI8Q==}
     dev: false
 
   /@vunk/form@1.1.65:
     resolution: {integrity: sha512-5JGXIXzExgJ9xhTYwoMqee+rtFDSl21/ZEFL0wu2PoOJeQeAoLdmi/ZGPSOxlI/fW5N03/OPLau1EvEXoQzz7w==}
     dependencies:
-      '@vunk/core': 0.0.0-alpha.113
+      '@vunk/core': 0.0.0-alpha.114
     dev: false
 
   /@vunk/gsap@0.0.0-alpha.3:
@@ -2706,9 +2920,19 @@ packages:
     resolution: {integrity: sha512-8O89yNY4TGu1GpW5Dc4LZ4NzCNB9tVPXuXctqJzvvrADP0dc4dqmLQggg5JExQ7taEXwCVOqnAmgXkWHMcyMmQ==}
     dev: false
 
+  /@webcomponents/shadycss@1.11.2:
+    resolution: {integrity: sha512-vRq+GniJAYSBmTRnhCYPAPq6THYqovJ/gzGThWbgEZUQaBccndGTi1hdiUP15HzEco0I6t4RCtXyX0rsSmwgPw==}
+    dev: false
+
   /@zip.js/zip.js@2.7.32:
     resolution: {integrity: sha512-9Ox1meDIvIKE23LLA7Fxd/ewJpKjj2KryH92doHRqx2406LmIzorsiMawL0qIK7dvwN9K+mfk47lauoIE0o1zQ==}
     engines: {bun: '>=0.7.0', deno: '>=1.0.0', node: '>=16.5.0'}
+    dev: true
+
+  /@zip.js/zip.js@2.7.40:
+    resolution: {integrity: sha512-kSYwO0Wth6G66QM4CejZqG0nRhBsVVTaR18M/Ta8EcqcvaV0dYrnDDyKAstfy0V5+ejK4b9w5xc1W0ECATJTvA==}
+    engines: {bun: '>=0.7.0', deno: '>=1.0.0', node: '>=16.5.0'}
+    dev: false
 
   /acorn-jsx@5.3.2(acorn@8.11.3):
     resolution: {integrity: sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==}
@@ -2837,8 +3061,8 @@ packages:
       buffer-equal: 1.0.1
     dev: true
 
-  /arcgis-js-api@4.28.10:
-    resolution: {integrity: sha512-WGfTt8BZMATcbxBfU7KldeKzmEN15YZgi+7+sZ/3bSTczrVZBjlb0Jh/1fMwDvDnDQ06c1EW6dxtv0qPaS9rmA==}
+  /arcgis-js-api@4.29.10:
+    resolution: {integrity: sha512-utN/69Dp5GLz2spbFRnVxlD090vVIi8pU+OdKK5jwrjxIJVpL/dTvGCj2cjmsRoZIAD8NAQTvtUmsl+D8MIPWQ==}
     dev: true
 
   /archy@1.0.0:
@@ -4618,7 +4842,7 @@ packages:
     resolution: {integrity: sha512-oWb1Z6mkHIskLzEJ/XWX0srkpkTQ7vaopMQkyaEIoq0fmtFVxOthb8cCxeT+p3ynTdkk/RZwbgG4brR5BeWECw==}
     engines: {node: '>= 4.0'}
     os: [darwin]
-    deprecated: The v1 package contains DANGEROUS / INSECURE binaries. Upgrade to safe fsevents v2
+    deprecated: fsevents 1 will break on node v14+ and could be using insecure binaries. Upgrade to fsevents 2.
     requiresBuild: true
     dependencies:
       bindings: 1.5.0
@@ -5648,6 +5872,28 @@ packages:
     dependencies:
       uc.micro: 2.0.0
     dev: true
+
+  /lit-element@4.0.4:
+    resolution: {integrity: sha512-98CvgulX6eCPs6TyAIQoJZBCQPo80rgXR+dVBs61cstJXqtI+USQZAbA4gFHh6L/mxBx9MrgPLHLsUgDUHAcCQ==}
+    dependencies:
+      '@lit-labs/ssr-dom-shim': 1.2.0
+      '@lit/reactive-element': 2.0.4
+      lit-html: 3.1.2
+    dev: false
+
+  /lit-html@3.1.2:
+    resolution: {integrity: sha512-3OBZSUrPnAHoKJ9AMjRL/m01YJxQMf+TMHanNtTHG68ubjnZxK0RFl102DPzsw4mWnHibfZIBJm3LWCZ/LmMvg==}
+    dependencies:
+      '@types/trusted-types': 2.0.7
+    dev: false
+
+  /lit@3.1.2:
+    resolution: {integrity: sha512-VZx5iAyMtX7CV4K8iTLdCkMaYZ7ipjJZ0JcSdJ0zIdGxxyurjIn7yuuSxNBD7QmjvcNJwr0JS4cAdAtsy7gZ6w==}
+    dependencies:
+      '@lit/reactive-element': 2.0.4
+      lit-element: 4.0.4
+      lit-html: 3.1.2
+    dev: false
 
   /load-json-file@1.1.0:
     resolution: {integrity: sha512-cy7ZdNRXdablkXYNI049pthVeXFurRyb9+hA/dZzerZ0pGTx42z+y+ssxBaVV2l70t1muq5IdKhn4UtcoGUY9A==}
@@ -7421,6 +7667,11 @@ packages:
 
   /sortablejs@1.15.0:
     resolution: {integrity: sha512-bv9qgVMjUMf89wAvM6AxVvS/4MX3sPeN0+agqShejLU5z5GX4C75ow1O2e5k4L6XItUyAK3gH6AxSbXrOM5e8w==}
+    dev: true
+
+  /sortablejs@1.15.1:
+    resolution: {integrity: sha512-P5Cjvb0UG1ZVNiDPj/n4V+DinttXG6K8n7vM/HQf0C25K3YKQTQY6fsr/sEGsJGpQ9exmPxluHxKBc0mLKU1lQ==}
+    dev: false
 
   /sortablejs@1.15.2:
     resolution: {integrity: sha512-FJF5jgdfvoKn1MAKSdGs33bIqLi3LmsgVTliuX6iITj834F+JRQZN90Z93yql8h0K2t0RwDPBmxwlbZfDcxNZA==}

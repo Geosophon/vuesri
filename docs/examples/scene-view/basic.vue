@@ -12,6 +12,6 @@ const defaultOptions: __esri.SceneViewProperties = {
 </script>
 <template>
   <VaSceneView 
-    :defaultOptions="defaultOptions"
+    :default-options="defaultOptions"
   ></VaSceneView>
 </template>

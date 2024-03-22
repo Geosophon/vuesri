@@ -14,6 +14,12 @@ SceneLayer
 scene-layer/basic
 :::
 
+## Click
+
+:::demo 
+scene-layer/click
+:::
+
 ## SceneLayer Props
 :::props
 scene-layer/src/ctx

@@ -128,6 +128,10 @@
       {
         "link": "/geoserver-vector-tile-layer",
         "text": "GeoserverVectorTileLayer"
+      },
+      {
+        "link": "/integrated-mesh-3d-tiles-layer",
+        "text": "IntegratedMesh3dTilesLayer"
       }
     ]
   },
@@ -195,6 +199,10 @@
       {
         "link": "/building-explorer",
         "text": "BuildingExplorer"
+      },
+      {
+        "link": "/area-measurement-3d",
+        "text": "AreaMeasurement3d"
       }
     ]
   },

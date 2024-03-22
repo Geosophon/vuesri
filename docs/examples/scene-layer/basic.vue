@@ -32,30 +32,27 @@ const layerClick = (e: __VaSceneLayer.ClickEvent) => {
 
 </script>
 <template>
-<VaSceneView @load="viewLoad">
-  <VaTdtBasemap 
-    :type="'vec_w'"
-    :anno="false" 
+  <VaSceneView @load="viewLoad">
+    <VaTdtBasemap 
+      :type="'vec_w'"
+      :anno="false" 
   
-    :spatial-reference="{
-      wkid: 3857
-    }"
-  ></VaTdtBasemap>
+      :spatial-reference="{
+        wkid: 3857
+      }"
+    ></VaTdtBasemap>
 
 
 
-  <VaSceneLayer 
-    :url="'https://services2.arcgis.com/cFEFS0EWrhfDeVw9/arcgis/rest/services/NYC_Utilities_Water_Main/SceneServer'"
-    @load="layerLoad"
-    @click="layerClick"
-    :default-options="{
-      popupEnabled: false
-    }"
-    :cursor="'pointer'"
-    
-  >
-
-  </VaSceneLayer>
-
-</VaSceneView>
+    <VaSceneLayer 
+      :url="'https://services2.arcgis.com/cFEFS0EWrhfDeVw9/arcgis/rest/services/NYC_Utilities_Water_Main/SceneServer'"
+      :default-options="{
+        popupEnabled: false
+      }"
+      :cursor="'pointer'"
+      @load="layerLoad"
+      @click="layerClick"
+    >
+    </VaSceneLayer>
+  </VaSceneView>
 </template>

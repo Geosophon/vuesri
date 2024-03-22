@@ -7,12 +7,13 @@ import { _VaViewUiUse } from '@vuesri-core/components/view-ui'
 import { useSetVisible } from '@vuesri-core/composables/attrs'
 export default defineComponent({
   name: 'VaZoom',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView() as __esri.MapView | __esri.SceneView
     const zoomUi = new Zoom({
       view,
+      ...props.defaultOptions,
     })
     _VaViewUiUse.useAddUi(view.ui, zoomUi, props)
     
