@@ -32,9 +32,9 @@ jobs:
         branch: gh-pages
         folder: docs/dist
         commit-message: website deploy
-        repository-name: EralChen/vuesri
+        repository-name: EralChen/vuesri ${{ secrets.GITHUB_TOKEN }}
         force: true
-        ssh-key: ${{ secrets.DEPLOY_KEY  }}
+        clean: true
       
 
     - name: Cleanup
