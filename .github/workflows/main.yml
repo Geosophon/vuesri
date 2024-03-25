@@ -30,7 +30,7 @@ jobs:
       with:
         token: ${{ secrets.PAT_TOKEN }}
         branch: gh-page
-        folder: docs/dist
+        folder: docs/dist/client
         commit-message: website deploy
         repository-name: EralChen/vuesri
         force: true
