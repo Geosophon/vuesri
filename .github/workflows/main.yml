@@ -33,7 +33,7 @@ jobs:
         commit-message: website deploy
         repository-name: EralChen/vuesri
         force: true
-        ssh-key: true
+        ssh-key: ${{ secrets.DEPLOY_KEY }}
         
 
     - name: Cleanup
