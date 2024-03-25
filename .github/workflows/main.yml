@@ -28,12 +28,12 @@ jobs:
       # 将 docs dist 下文件 强制推送到  git@github.com:EralChen/vuesri.git 的 gh-pages 分支
       uses: JamesIves/github-pages-deploy-action@v4.3.4
       with:
+        token: ${{ secrets.GITHUB_TOKEN }}
         branch: gh-page
         folder: docs/dist
         commit-message: website deploy
         repository-name: EralChen/vuesri
         force: true
-        ssh-key: ${{ secrets.DEPLOY_KEY }}
 
     - name: Cleanup
       run: rm -rf docs/dist
