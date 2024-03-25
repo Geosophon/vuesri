@@ -29,8 +29,16 @@ export const createVectorTileJson = (
   tileInfo?: __esri.TileInfo,  
   fullExtent?: __esri.Extent,
 ) => {
+  const fullExtentDTO = fullExtent ? {
+    xmin: fullExtent.xmin,
+    ymin: fullExtent.ymin,
+    xmax: fullExtent.xmax,
+    ymax: fullExtent.ymax,
+    spatialReference: fullExtent.spatialReference,
+  } : fullExtent4490
+  
   return {
-    'currentVersion': 10.81,
+    // 'currentVersion': 10.81,
     'capabilities': 'TilesOnly',
     'tiles': [
       props.url + '?' + Object
@@ -44,10 +52,16 @@ export const createVectorTileJson = (
         .join('&'),
     ],
     fullExtent: {
-      ...(fullExtent ?? fullExtent4490),
       'spatialReference': {
         'wkid': 4326,
       },
+      ...fullExtentDTO,
+    },
+    initialExtent: {
+      'spatialReference': {
+        'wkid': 4326,
+      },
+      ...fullExtentDTO,
     },
     'tileInfo': tileInfo,
   }

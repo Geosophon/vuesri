@@ -40,6 +40,7 @@ export default defineComponent({
       )
     }
 
+  
     const { interceptorToggle } = useRequestInterceptor({
       urls: [ 
         new RegExp(`${props.url}.*FORMAT=application%2Fvnd.mapbox-vector-tile`),
@@ -118,6 +119,9 @@ export default defineComponent({
       ready.value = true
     })
 
+    console.log('layerStyle: ',layerStyle)
+
+
 
     async function rCapabilities () {
       return request(props.url, {
@@ -167,6 +171,10 @@ export default defineComponent({
             wkid: wkid,
           },
         })
+
+        console.log('result: ',result)
+
+      
 
         originOptions.tileInfo = tileInfo
      

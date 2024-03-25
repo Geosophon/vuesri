@@ -17,7 +17,7 @@ export default defineComponent({
       style: props.style,
       ...props.defaultOptions,
     })
-
+    console.log('layer', layer)
     provide('vaLayer', layer)
     provide('vaVectorTileLayer', layer)
 

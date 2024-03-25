@@ -15,6 +15,7 @@ const fullExtent = shallowRef<__esri.Extent>()
 
 const tileMatrixSetId = 'EPSG:4326'
 const layerId = 'dev:D20240201-000012'
+const layerId2 = 'cite:cx4326'
 
 const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
   const view = e.view as __esri.MapView
@@ -40,13 +41,13 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
         :url="baseUrl"
         :service-mode="'KVP'"
         :active-layer="{
-          id: 'cite:cx4326',
+          id: layerId2,
           imageFormat: 'image/png',
           tileMatrixSetId: tileMatrixSetId
         }"
         :custom-parameters="{
           format: 'image/png',
-          layerId: 'cite:cx4326'
+          layerId: layerId2
         }"
         @load="wmtsLayerLoad"
       >
@@ -55,9 +56,10 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
     </VaBasemap>
 
     <VaGeoserverVectorTileLayer
-      :url="baseUrl2"
+      :url="baseUrl"
       :layer-id="layerId"
       :tile-matrix-set-id="tileMatrixSetId"
+      
       :options-from-capabilities="true"
       :default-layer-options="{
         paint: {

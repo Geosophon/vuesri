@@ -9,7 +9,8 @@ import { shallowReactive, shallowRef } from 'vue'
 import { VaBasemap } from '@vuesri-core/components/basemap'
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 import { VaTdtWmtsLayer } from '@vuesri-core/components/tdt-wmts-layer'
-
+import { TileInfo } from '@vuesri-core/arcgis'
+import { tileInfo as tileInfo3857, fullExtent as fullExtent3857 } from '@vuesri-core/shared/config/tile-info/3857'
 const baseUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
 
 
@@ -20,6 +21,8 @@ const tileMatrixSetReflect = shallowReactive(
 
 const fullExtent = shallowRef<__esri.Extent>()
 
+const tileInfoN = shallowRef<__esri.TileInfo>()
+
 const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
   console.log('e: ',e)
   await e.layer.when()
@@ -29,7 +32,7 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
   view.goTo(e.layer.activeLayer.fullExtent)
   fullExtent.value = e.layer.activeLayer.fullExtent
 
-  console.log('fullExtent', e.layer.activeLayer.fullExtent)
+
   e.layer.activeLayer.tileMatrixSets.forEach(item => {
     tileMatrixSetReflect[item.id] = item
   })
@@ -50,7 +53,9 @@ const layerId = 'cite:lzz3857'
       >
         <VaBasemapBaseLayers></VaBasemapBaseLayers>
       </VaTdtWmtsLayer>
-      
+
+
+      <!-- Wmts => cap => layerId\tileMatrixSetId =>  lods  17 √-->
       <VaWmtsLayer
         :orphan="true"
         :url="vectorUrl"
@@ -72,9 +77,14 @@ const layerId = 'cite:lzz3857'
       </VaWmtsLayer>
     </VaBasemap>
 
+    <!-- lods => x -->
+    <!--  -->
     <VaGeoserverVectorTileLayer
       :url="vectorUrl"
       :layer-id="layerId"
+      :tile-info="tileInfo3857"
+      :options-from-capabilities="true"
+      :full-extent="fullExtent3857"
       :tile-matrix-set-id="tileMatrixSetId"
     ></VaGeoserverVectorTileLayer>
   </VaSceneView>
