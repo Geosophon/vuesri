@@ -17,18 +17,14 @@ jobs:
         npm install -g pnpm
         pnpm install
 
-    - name: Build
-      run: npm run docs:build
-      env:
-        DOC_ENV: production
-        NODE_OPTIONS: --max-old-space-size=4096
+
 
 
     - name: Deploy
       # 将 docs dist 下文件 强制推送到  git@github.com:EralChen/vuesri.git 的 gh-pages 分支
       uses: JamesIves/github-pages-deploy-action@v4.3.4
       with:
-        branch: gh-pages
+        branch: gh-page
         folder: docs/dist
         commit-message: website deploy
         repository-name: EralChen/vuesri
