@@ -8,11 +8,11 @@ lang: zh-CN
 [IntegratedMesh3DTilesLayer](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-IntegratedMesh3DTilesLayer.html#constructors-summary)
 
 
-<!-- ## Basic
+## Basic
 
 :::demo 
 integrated-mesh-3d-tiles-layer/basic
-::: -->
+:::
 
 ## Basic2
 

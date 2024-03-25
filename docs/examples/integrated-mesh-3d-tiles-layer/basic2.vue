@@ -29,7 +29,7 @@ const layerLoad: __VaIntegratedMesh3dTilesLayer.OnLoad = async ({ view, layer })
           v: '2'
         }
       }"
-      :token="'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI1YzA3ZWEzZS0yYmMzLTQ3MzAtYmQ3MS05OWNiZTBiNzQxMGQiLCJpZCI6MjU5LCJhc3NldElkIjo3NTM0MywiYXNzZXRzIjp7Ijc1MzQzIjp7InR5cGUiOiIzRFRJTEVTIiwicHJlZml4IjoiTllDRG9JVFQvdjEifX0sInNyYyI6Ijc4NmQwNDM5LTdkYmMtNDNlZS1iOWZjLThmYzljZTA3M2EyZiIsImlhdCI6MTcxMTA5MjkzNCwiZXhwIjoxNzExMDk2NTM0fQ.TPrhwltQi-DtSL1RpD3BbNuwjzmC35XIjHh2Ks5Eb2U'"
+      :token="'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI4MjkwNjdjNi02OTgzLTQ4ZmMtYjQ3OS05YTIyYTgyMGU2OTMiLCJpZCI6NTQxNDAsImFzc2V0SWQiOjc1MzQzLCJhc3NldHMiOnsiNzUzNDMiOnsidHlwZSI6IjNEVElMRVMiLCJwcmVmaXgiOiJOWUNEb0lUVC92MSJ9fSwic3JjIjoiZGViYWUyOWQtMjZmYy00NTZlLThlMTMtMmQ1ZjdkNDQ1NTcyIiwiaWF0IjoxNzExMzUyMjY1LCJleHAiOjE3MTEzNTU4NjV9.nyAEmWyZe90CeVX7643KAhRXm9oST88IyJOwmXJ-p70'"
       :url="url4"
       @load="layerLoad"
     >

@@ -10,6 +10,7 @@ const base = import.meta.env.VITE_BASE_URL
 import { reactive } from 'vue'
 import { setData } from '@vunk/core'
 import { useReloaded } from '@vunk/core/composables'
+import { ClassBreaksRenderer } from 'esri/renderers'
 
 const formdata = reactive({
   url: base + '/data/geojson/polygon10w.json',
@@ -52,6 +53,59 @@ const renderer =  new SimpleRenderer({
 })
 
 
+const classBreaksRenderer = new ClassBreaksRenderer({
+  field: 'index',
+  defaultSymbol: new PolygonSymbol3D({
+    symbolLayers: [
+      new ExtrudeSymbol3DLayer({
+        size: 100,  // 100,000 meters in height
+        material: { color: 'red' },
+      }),
+    ],
+  }),
+
+  classBreakInfos: [
+
+    {
+      minValue: 0,
+      maxValue: 1000,
+      symbol: new PolygonSymbol3D({
+        symbolLayers: [
+          new ExtrudeSymbol3DLayer({
+            size: 100,  // 100,000 meters in height
+            material: { color: 'red' },
+          }),
+        ],
+      }),
+    },
+    {
+      minValue: 1000,
+      maxValue: 5000,
+      symbol: new PolygonSymbol3D({
+        symbolLayers: [
+          new ExtrudeSymbol3DLayer({
+            size: 5000,  // 100,000 meters in height
+            material: { color: 'blue' },
+          }),
+        ],
+      }),
+    },
+    {
+      minValue: 5000,
+      maxValue: 10000,
+      symbol: new PolygonSymbol3D({
+        symbolLayers: [
+          new ExtrudeSymbol3DLayer({
+            size: 10000,  // 100,000 meters in height
+            material: { color: 'green' },
+          }),
+        ],
+      }),
+    },
+  ],
+})
+
+
 
 
 const layerClick:__VaGeojsonLayer.OnClick = ({ result }) => {
@@ -61,6 +115,12 @@ const layerClick:__VaGeojsonLayer.OnClick = ({ result }) => {
 const layerLoad:__VaGeojsonLayer.OnLoad = async (e) => {
   const view = e.view as __esri.SceneView
   await e.layer.when()
+
+  console.log(e.layer)
+  e.layer.queryFeatures().then((res) => {
+    console.log(res)
+  })
+
   view.goTo(e.layer.fullExtent)
 }
 
@@ -86,7 +146,7 @@ const layerLoad:__VaGeojsonLayer.OnLoad = async (e) => {
       :cursor="'pointer'"
       :geometry-type="'polygon'"
       :url="formdata.url"
-      :renderer="renderer"
+      :renderer="classBreaksRenderer"
       @load="layerLoad"
       @click="layerClick"
     >
