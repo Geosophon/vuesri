@@ -1,7 +1,7 @@
 import Graphic from 'esri/Graphic'
 import { Polygon, Point, Polyline, Extent } from 'esri/geometry'
 
-import { PolygonSymbol3D, SimpleMarkerSymbol, PointSymbol3D, PictureMarkerSymbol, SimpleFillSymbol, FillSymbol3DLayer, SimpleLineSymbol, CIMSymbol } from 'esri/symbols'
+import { PolygonSymbol3D, SimpleMarkerSymbol, PointSymbol3D, PictureMarkerSymbol, SimpleFillSymbol, FillSymbol3DLayer, SimpleLineSymbol, CIMSymbol, ExtrudeSymbol3DLayer } from 'esri/symbols'
 import { HeatmapRenderer, SimpleRenderer } from 'esri/renderers'
 import * as heatmapRendererCreator from 'esri/smartMapping/renderers/heatmap'
 import esriConfig from 'esri/config'
@@ -77,6 +77,7 @@ import AreaMeasurement3D from 'esri/widgets/AreaMeasurement3D'
 
 
 
+
 export {
   TileLayer,
   Basemap,
@@ -135,4 +136,5 @@ export {
   MapView,
   VectorTileLayer,
   AreaMeasurement3D,
+  ExtrudeSymbol3DLayer,
 }

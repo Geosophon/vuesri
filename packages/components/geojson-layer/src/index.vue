@@ -21,6 +21,7 @@ export default defineComponent({
     const layerEventsOnEmits = _VaLayerHitEventsCtx.createOnEmits(emit)
     // core
     const layer = new GeoJSONLayer({
+      url: props.url,
       ...props.defaultOptions,
     })
 
@@ -33,11 +34,7 @@ export default defineComponent({
     watchEffect(() => {
       layer.geometryType = props.geometryType
     })
-    watchEffect(() => {
-      layer.url = props.url
-      
-      layer.refresh()
-    })
+
     watchEffect(() => {
       if (props.renderer === undefined) return
       layer.renderer = props.renderer
@@ -46,7 +43,10 @@ export default defineComponent({
       layer.definitionExpression = props.definitionExpression
     })
 
+
+
     _VaLayerUse.useAddLayer(map, layer, props)
+
 
     emit('load', { view, layer })
     provide('vaLayer', layer)

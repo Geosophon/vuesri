@@ -69,6 +69,13 @@ esriConfig.request.interceptors.push({
 :::
 
 
+## 加载数量
+
+:::demo
+geojson-layer/many
+:::
+
+
 ## GeojsonLayer Props
 :::props
 geojson-layer/src/ctx
