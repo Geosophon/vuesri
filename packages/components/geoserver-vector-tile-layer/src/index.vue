@@ -1,7 +1,7 @@
 <script lang="ts">
 import { props, emits } from './ctx'
 import { computed, defineComponent, nextTick, ref, shallowReactive, watch } from 'vue'
-import { TileInfo, request } from '@vuesri-core/arcgis'
+import { Extent, TileInfo, request } from '@vuesri-core/arcgis'
 import { createVectorTileJson } from './const'
 import { useRequestInterceptor } from '@vuesri-core/composables/config'
 import { QueryParams } from './types'
@@ -25,6 +25,7 @@ export default defineComponent({
 
     const originOptions = shallowReactive({} as {
       tileInfo: __esri.TileInfo
+      extent: __esri.Extent
     })
 
     const ready = ref(true)
@@ -63,7 +64,7 @@ export default defineComponent({
     const blobUrl = computed(() => {
       const tileInfo = props.tileInfo || originOptions.tileInfo
       if (!tileInfo) return ''
-      const fullExtent = props.fullExtent
+      const fullExtent = props.fullExtent || originOptions.extent
       const vectorTileJson = createVectorTileJson(
         props, 
         tileInfo,
@@ -119,8 +120,6 @@ export default defineComponent({
       ready.value = true
     })
 
-    console.log('layerStyle: ',layerStyle)
-
 
 
     async function rCapabilities () {
@@ -141,7 +140,7 @@ export default defineComponent({
         // eslint-disable-next-line no-console
         if (!options) return console.warn(`No capabilities found for layer ${props.layerId} in ${props.url}`)
 
-        // const extentOptions = options.tileGrid.getExtent()
+        const extentOptions = options.tileGrid.getExtent()
         const tileMatrixSet = result.Contents.TileMatrixSet.find((item) => item.Identifier === props.tileMatrixSetId)
 
         // eslint-disable-next-line no-console
@@ -172,9 +171,19 @@ export default defineComponent({
           },
         })
 
-        console.log('result: ',result)
+        console.log('extentOptions: ', extentOptions)
+        console.log('options: ', options)
 
       
+        originOptions.extent = new Extent({
+          xmin: extentOptions[0],
+          ymin: extentOptions[1],
+          xmax: extentOptions[2],
+          ymax: extentOptions[3],
+          spatialReference: {
+            wkid: wkid,
+          },
+        })
 
         originOptions.tileInfo = tileInfo
      

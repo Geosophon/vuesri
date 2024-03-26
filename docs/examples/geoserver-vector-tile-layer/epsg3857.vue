@@ -84,7 +84,6 @@ const layerId = 'cite:lzz3857'
       :layer-id="layerId"
       :tile-info="tileInfo3857"
       :options-from-capabilities="true"
-      :full-extent="fullExtent3857"
       :tile-matrix-set-id="tileMatrixSetId"
     ></VaGeoserverVectorTileLayer>
   </VaSceneView>

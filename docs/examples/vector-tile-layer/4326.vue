@@ -9,6 +9,23 @@ import { TileInfo } from '@vuesri-core/arcgis'
 import { Point } from 'esri/geometry'
 import { VaGeojsonLayer, __VaGeojsonLayer } from '@vuesri-core/components/geojson-layer'
 
+import { VaGeoserverVectorTileLayer } from '@vuesri-core/components/geoserver-vector-tile-layer'
+import { lods as lods4490v } from '@vuesri-core/shared/config/tile-info/4490v'
+
+const tileInfo4326v = new TileInfo({
+  origin: {
+    x: -180,
+    y: 90,
+  },
+  spatialReference: {
+    wkid: 4326,
+  },
+  format: 'pbf',
+  size: [256, 256],
+  lods: lods4490v,
+})
+
+
 
 /* Reference in memory geojson data by a blob url */
 const geojson = {
@@ -1487,6 +1504,12 @@ const style = {
   },
 } as Style
 
+
+/* geoserver */
+const baseUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
+const layerId = 'cite:cx4326'
+const tileMatrixSetId = 'EPSG:4326'
+/* end of geoserver */
 </script>
 <template>
   <VaSceneView :default-options="defaultOptions">
@@ -1503,5 +1526,14 @@ const style = {
       :geometry-type="'point'"
       :url="url"
     ></VaGeojsonLayer>
+
+    <!-- :options-from-capabilities="true" -->
+    <VaGeoserverVectorTileLayer
+      :tile-info="tileInfo4326v"
+      :layer-id="layerId"
+      :tile-matrix-set-id="tileMatrixSetId"
+      :url="baseUrl"
+    >
+    </VaGeoserverVectorTileLayer>
   </VaSceneView>
 </template>

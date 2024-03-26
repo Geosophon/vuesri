@@ -22,6 +22,17 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
   await view.when()
   await e.layer.when()
   view.goTo(e.layer.activeLayer.fullExtent)
+
+
+  setTimeout(() => {
+    console.log('e.layer.activeLayer: ', e.layer.activeLayer.tileMatrixSet)
+
+    console.log('view.map.basemap.baseLayers.item[0]',view.map.basemap.baseLayers.getItemAt(0))
+
+  }, 1000)
+
+
+
   fullExtent.value = e.layer.activeLayer.fullExtent
 }
 
@@ -55,9 +66,9 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
       </VaWmtsLayer>
     </VaBasemap>
 
-    <VaGeoserverVectorTileLayer
+    <!-- <VaGeoserverVectorTileLayer
       :url="baseUrl"
-      :layer-id="layerId"
+      :layer-id="layerId2"
       :tile-matrix-set-id="tileMatrixSetId"
       
       :options-from-capabilities="true"
@@ -66,6 +77,6 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
           'fill-color': 'red'
         }
       }"
-    ></VaGeoserverVectorTileLayer>
+    ></VaGeoserverVectorTileLayer> -->
   </VaMapView>
 </template>
