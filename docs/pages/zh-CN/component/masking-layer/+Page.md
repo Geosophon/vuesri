@@ -5,13 +5,24 @@ lang: zh-CN
 
 # MaskingLayer
 
-MaskingLayer
+[Masking effect using a custom layer view](https://developers.arcgis.com/javascript/latest/sample-code/custom-lv-masking/) 官方用例的封装
+
+他只能被用于 `MapView`，不支持 `SceneView`
+
+
 
 
 ## 基础用法
 
 :::demo 
 masking-layer/basic
+:::
+
+
+## Index
+
+:::demo 
+masking-layer/add-index
 :::
 
 ## MaskingLayer Props

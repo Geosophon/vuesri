@@ -37,30 +37,33 @@ const change = () => {
 }
 </script>
 <template>
-<VaMapView>
-  <template #before>
-    <p>
-      <el-button @click="change">change </el-button>
-    </p>
-   
-  </template>
+  <VaMapView>
+    <template #before>
+      <p>
+        <el-button @click="change">
+          change
+        </el-button>
+      </p>
+    </template>
 
-  <VaSkyBasemap :spatial-reference="{wkid: 4326}" :type="'vec_c'"></VaSkyBasemap>
+    <VaSkyBasemap
+      :spatial-reference="{wkid: 4326}"
+      :type="'vec_c'"
+    ></VaSkyBasemap>
 
 
-  <VaMaskingLayer
-    :color="[0, 0, 0, 0.7]"
-    :distance="24"
-    :geometry="geometry"
-    :index="99"
-  ></VaMaskingLayer>
+    <VaMaskingLayer
+      :color="[0, 0, 0, 0.7]"
+      :distance="24"
+      :geometry="geometry"
+      :index="99"
+    ></VaMaskingLayer>
 
 
   
-  <VaGraphicsLayer :index="98">
-    <VaGraphic :geometry="geometry2">
-    </VaGraphic>
-  </VaGraphicsLayer>
-  
-</VaMapView>
+    <VaGraphicsLayer :index="98">
+      <VaGraphic :geometry="geometry2">
+      </VaGraphic>
+    </VaGraphicsLayer>
+  </VaMapView>
 </template>
