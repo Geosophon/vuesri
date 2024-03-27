@@ -76,6 +76,15 @@ geojson-layer/many
 :::
 
 
+
+## GLTF
+
+:::demo
+geojson-layer/gltf
+:::
+
+
+
 ## GeojsonLayer Props
 :::props
 geojson-layer/src/ctx
