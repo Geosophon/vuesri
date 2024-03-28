@@ -145,6 +145,10 @@
       {
         "link": "/masking-layer",
         "text": "MaskingLayer"
+      },
+      {
+        "link": "/cluster-3d-layer",
+        "text": "Cluster3dLayer"
       }
     ]
   },

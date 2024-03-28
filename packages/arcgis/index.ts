@@ -73,8 +73,8 @@ import MapView from 'esri/views/MapView'
 import VectorTileLayer from 'esri/layers/VectorTileLayer'
 import AreaMeasurement3D from 'esri/widgets/AreaMeasurement3D'
 
-
-
+import Query from 'esri/rest/support/Query'
+import * as query from 'esri/rest/query'
 
 
 
@@ -137,4 +137,6 @@ export {
   VectorTileLayer,
   AreaMeasurement3D,
   ExtrudeSymbol3DLayer,
+  Query,
+  query,
 }
