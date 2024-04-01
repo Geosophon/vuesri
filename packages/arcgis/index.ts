@@ -75,6 +75,9 @@ import AreaMeasurement3D from 'esri/widgets/AreaMeasurement3D'
 
 import Query from 'esri/rest/support/Query'
 import * as query from 'esri/rest/query'
+import FeatureReductionCluster from 'esri/layers/support/FeatureReductionCluster'
+
+
 
 
 
@@ -139,4 +142,5 @@ export {
   ExtrudeSymbol3DLayer,
   Query,
   query,
+  FeatureReductionCluster,
 }

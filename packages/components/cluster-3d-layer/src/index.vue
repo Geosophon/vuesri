@@ -22,7 +22,12 @@ export default defineComponent({
 
 
     const layer = new Cluster3DLayer({
+      renderer: props.renderer,
       ...props.defaultOptions,
+    })
+
+    watchEffect(() => {
+      layer.source = props.source as __esri.Collection<__esri.Graphic>
     })
 
     watchEffect(() => {

@@ -1,17 +1,25 @@
 
 import { fixPath } from  './alias'
-import { rollup, InputOptions, OutputOptions } from 'rollup'
-import vue from 'rollup-plugin-vue'
+import { rollup, InputOptions, OutputOptions, RollupOptions, InputPluginOption } from 'rollup'
+import vue from '@vitejs/plugin-vue'
 import css from 'rollup-plugin-css-only'
 import { nodeResolve } from '@rollup/plugin-node-resolve'
-import esbuild, { minify as minifyPlugin } from 'rollup-plugin-esbuild'
+import esbuild from 'rollup-plugin-esbuild'
 import { libExternal } from '@lib-env/build-constants'
 import commonjs from '@rollup/plugin-commonjs'
-import vueJsx from 'unplugin-vue-jsx/rollup'
+import vueJsx from '@vitejs/plugin-vue-jsx'
 import alias from '@rollup/plugin-alias'
 import multiInput from 'rollup-plugin-multi-input'
-import replace from '@rollup/plugin-replace'
 
+const esbuildPlugin = esbuild({
+  target: 'esnext',
+  tsconfigRaw: {
+    compilerOptions: {
+      experimentalDecorators: true,
+      useDefineForClassFields: false,
+    },
+  },
+})
 
 export function rollupComponents (opts: {
   files: string[],
@@ -32,29 +40,17 @@ export function rollupComponents (opts: {
         nodeResolve({
           extensions: ['.json', '.js',  '.ts'],
           browser: true,
-          preferBuiltins: false,
-        }),
-
-        replace({
-          'process.env.NODE_DEBUG': 'false',
-          'process.env.NODE_ENV': JSON.stringify('production'),
-          preventAssignment: true,
         }),
         css({
           output: 'index.css',
         }),
         
-        vue({
-          preprocessStyles: false,
-        }),
+        vue(),
         vueJsx({}),
  
-        esbuild(),
+        esbuildPlugin,
+
         commonjs(),
-        minifyPlugin({
-          sourceMap: false,
-          target: 'esnext',
-        }),
       ],
       external: [
         ...libExternal, 
@@ -94,25 +90,25 @@ export async function rollupFile (opts: {
         extensions: ['.js', '.json', '.ts'],
         browser: true,
       }),
-      css({
-        output: 'index.css',
-      }),
-      vue(),
-      esbuild(), 
+      // css({
+      //   output: 'index.css',
+      // }),
+      // vue(),
+
+      esbuildPlugin,
+
       commonjs(),
-      minifyPlugin({
-        sourceMap: false,
-        target: 'esnext',
-      }),
     ],
     external: [
       ...libExternal,
       ...opts.external ?? [],
     ],
     
-  }
+  } as RollupOptions
 
-  opts.multi && inputConfig.plugins.push(multiInput())
+  opts.multi 
+    && (inputConfig.plugins as InputPluginOption[])
+      .push(multiInput())
 
   const outConfig: OutputOptions = {
     format: 'esm',
