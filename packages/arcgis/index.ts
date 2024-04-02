@@ -76,7 +76,8 @@ import AreaMeasurement3D from 'esri/widgets/AreaMeasurement3D'
 import Query from 'esri/rest/support/Query'
 import * as query from 'esri/rest/query'
 import FeatureReductionCluster from 'esri/layers/support/FeatureReductionCluster'
-
+import Field from 'esri/layers/support/Field'
+import { subclass, property, aliasOf, cast } from 'esri/core/accessorSupport/decorators'
 
 
 
@@ -143,4 +144,6 @@ export {
   Query,
   query,
   FeatureReductionCluster,
+  Field,
+  subclass, property, aliasOf, cast,
 }
