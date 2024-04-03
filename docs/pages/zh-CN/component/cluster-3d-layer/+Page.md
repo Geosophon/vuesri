@@ -14,4 +14,8 @@ Cluster3dLayer
 cluster-3d-layer/basic
 :::
 
+:::demo 
+cluster-3d-layer/graphics
+:::
+
 ## Cluster3dLayer 其他

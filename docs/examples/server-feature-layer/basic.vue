@@ -25,25 +25,30 @@ const renderer = new SimpleRenderer({
 const definitionExpression = ref('1=1')
 </script>
 <template>
-<VaSceneView>
-  <template #before>
-    <p>
-      <ElButton @click="definitionExpression = `Park = 'Big Bend National Park'`">park</ElButton>
-      <ElButton @click="definitionExpression = `1=1`">1=1</ElButton>
-    </p>
-  </template>
-  <VaSkyBasemap :type="'vec_w'" :spatial-reference="{ wkid: 3857 }"></VaSkyBasemap>
-  <VaServerFeatureLayer 
+  <VaSceneView>
+    <template #before>
+      <p>
+        <ElButton @click="definitionExpression = `Park = 'Big Bend National Park'`">
+          park
+        </ElButton>
+        <ElButton @click="definitionExpression = `1=1`">
+          1=1
+        </ElButton>
+      </p>
+    </template>
+    <VaSkyBasemap
+      :type="'vec_w'"
+      :spatial-reference="{ wkid: 3857 }"
+    ></VaSkyBasemap>
+    <VaServerFeatureLayer 
 
-    :definitionExpression="definitionExpression"
-    :renderer="renderer"
-    :cursor="'pointer'"
-    :url="'https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/US_National_Parks_Annual_Visitation/FeatureServer/0'"
-    @load="layerLoad"
-    @click="layerClick"
-    
-  >
-  </VaServerFeatureLayer>
-
-</VaSceneView>
+      :definition-expression="definitionExpression"
+      :renderer="renderer"
+      :cursor="'pointer'"
+      :url="'https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/US_National_Parks_Annual_Visitation/FeatureServer/0'"
+      @load="layerLoad"
+      @click="layerClick"
+    >
+    </VaServerFeatureLayer>
+  </VaSceneView>
 </template>
