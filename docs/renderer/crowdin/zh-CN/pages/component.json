@@ -207,6 +207,10 @@
       {
         "link": "/area-measurement-3d",
         "text": "AreaMeasurement3d"
+      },
+      {
+        "link": "/terrain-clip",
+        "text": "TerrainClip"
       }
     ]
   },
