@@ -274,8 +274,17 @@ export const vuePropsContainerPlugin = (
               return comment as string
             }, '')
 
+            // 找出是否有 property 标签
+            const hasProperty = jsdocs.some((value) => {
+              return value.tags?.find((item) => item.tagName.escapedText === 'property')
+            })
+
             if (link) {
               prop = `[${prop}](${link})`
+            }
+
+            if (hasProperty) {
+              prop = `:${prop}`
             }
 
 
@@ -297,10 +306,12 @@ export const vuePropsContainerPlugin = (
             const required = requiredProperty 
               ? getValueFromInitializer(requiredProperty.initializer) != 'false' : false
 
+
             if (required) {
               prop = `${prop}*`
             }
          
+ 
       
 
             a.push({

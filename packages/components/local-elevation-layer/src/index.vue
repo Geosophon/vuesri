@@ -1,0 +1,43 @@
+<script lang="ts">
+import { props, emits } from './ctx'
+import { defineComponent, provide, watchEffect } from 'vue'
+import { LocalElevationLayer } from '@vuesri-core/components/local-elevation-layer'
+
+import { _VaLayerUse } from '@vuesri-core/components/layer'
+import { useSceneView } from '@vuesri-core/composables'
+
+export default defineComponent({
+  name: 'VaLocalElevationLayer',
+  props,
+  emits,
+  setup (props, { emit }) {
+    const view = useSceneView()
+    const layer = new LocalElevationLayer({
+      ...props.defaultOptions,
+    })
+
+    watchEffect(() => {
+      layer.geometry = props.geometry || null
+    })
+
+    watchEffect(() => {
+      layer.elevation = props.elevation
+    })
+
+    _VaLayerUse.useAddLayer(view.map.ground.layers, layer, props)
+    _VaLayerUse.useSetLayerBasicOptions(layer, props)
+    _VaLayerUse.useScaleVisibleHandler(view, props, (v) => {
+      layer.visible = v
+    })
+
+    provide('vaLayer', layer)
+
+    emit('load', { view, layer })
+
+    return {}
+  },
+})
+</script>
+<template>
+  <slot></slot>
+</template>

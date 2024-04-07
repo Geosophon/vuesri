@@ -153,6 +153,10 @@
       {
         "link": "/cluster-3d-layer",
         "text": "Cluster3dLayer"
+      },
+      {
+        "link": "/local-elevation-layer",
+        "text": "LocalElevationLayer"
       }
     ]
   },
