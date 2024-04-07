@@ -5,7 +5,7 @@ import LocalElevation from './LocalElevation'
 import { useView } from '@vuesri/core'
 import { watchDebounced } from '@vueuse/core'
 export default defineComponent({
-  name: 'SkVaTerrainClip',
+  name: 'VaTerrainClip',
   props,
   emits,
   setup (props) {
@@ -88,7 +88,5 @@ export default defineComponent({
 })
 </script>
 <template>
-  <div>
-    <slot></slot>
-  </div>
+  <slot></slot>
 </template>

@@ -5,7 +5,11 @@ import { useSetVisible } from '@vuesri-core/composables/attrs'
 import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
 import { isWithinScale } from '@vuesri-core/shared'
 
-export function useAddLayer (map: __esri.Map|__esri.Collection<__esri.Layer>,
+
+
+export function useAddLayer (map: 
+    __esri.Map
+  |__esri.Collection<__esri.Layer>,
    layer: __esri.Layer, props: {
     index?: number
     orphan?: boolean

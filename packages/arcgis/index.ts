@@ -78,8 +78,9 @@ import * as query from 'esri/rest/query'
 import FeatureReductionCluster from 'esri/layers/support/FeatureReductionCluster'
 import Field from 'esri/layers/support/Field'
 import { subclass, property, aliasOf, cast } from 'esri/core/accessorSupport/decorators'
+import BaseElevationLayer from 'esri/layers/BaseElevationLayer'
 
-
+import ElevationLayer from 'esri/layers/ElevationLayer'
 
 
 
@@ -150,4 +151,6 @@ export {
   subclass, property, aliasOf, cast,
   TextSymbol,
   ClassBreaksRenderer,
+  BaseElevationLayer,
+  ElevationLayer,
 }
