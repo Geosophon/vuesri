@@ -1,172 +1,22 @@
-import { PointSymbol3D } from '@vuesri-core/arcgis'
-import FeatureReductionCluster from 'esri/layers/support/FeatureReductionCluster'
+import { ClassBreaksRenderer, PointSymbol3D, SimpleLineSymbol, SimpleMarkerSymbol } from '@vuesri-core/arcgis'
 
-export const uniqueValueInfos: __esri.UniqueValueInfoProperties[] =  [
-  {
-    value: '310101',
-    symbol: new PointSymbol3D({
-      symbolLayers: [{
-        type: 'icon',
-        size: 100,
-        material: { color: 'rgb(0,200,15)' },
-        //resource: { href: './images/anjian.png' },
-      }],
-    }),
-  },
-  {
-    value: '310104',
-    symbol: new PointSymbol3D({
-      symbolLayers: [{
-        type: 'icon',
-        size: 100,
-        material: { color: 'rgb(0,0,15)' },
-        //resource: { href: './images/camera.png' },
-      }],
-    }),
-  },
-  {
-    value: '310105',
-    symbol: new PointSymbol3D({
-      symbolLayers: [{
-        type: 'icon',
-        size: 100,
-        material: { color: 'rgb(0,0,155)' },
-      }],
-    }),
-  },
-  {
-    value: '310106',
-    symbol: new PointSymbol3D({
-      symbolLayers: [{
-        type: 'icon',
-        size: 100,
-        material: { color: 'rgb(0,0,255)' },
-      }],
-    }),
-  },
-  {
-    value: '310107',
-    symbol: new PointSymbol3D({
-      symbolLayers: [{
-        type: 'icon',
-        size: 100,
-        material: { color: 'rgb(165,15,125)' },
-      }],
-    }),
-  },
-  {
-    value: '310109',
-    symbol: new PointSymbol3D({
-      symbolLayers: [{
-        type: 'icon',
-        size: 100,
-        material: { color: 'rgb(255,125,0)' },
-      }],
-    }),
-  },
-  {
-    value: '310110',
-    symbol: new PointSymbol3D({
-      symbolLayers: [{
-        type: 'icon',
-        size: 100,
-        material: { color: 'rgb(0,15,0)' },
-      }],
-    }),
-  },
-  {
-    value: '310112',
-    symbol: new PointSymbol3D({
-      symbolLayers: [{
-        type: 'icon',
-        size: 100,
-        material: { color: 'rgb(0,155,0)' },
-      }],
-    }),
-  },
-  {
-    value: '310113',
-    symbol: new PointSymbol3D({
-      symbolLayers: [{
-        type: 'icon',
-        size: 100,
-        material: { color: 'rgb(0,255,0)' },
-      }],
-    }),
-  },
-  {
-    value: '310114',
-    symbol: new PointSymbol3D({
-      symbolLayers: [{
-        type: 'icon',
-        size: 100,
-        material: { color: 'rgb(125,125,125)' },
-      }],
-    }),
-  },
-  {
-    value: '310115',
-    symbol: new PointSymbol3D({
-      symbolLayers: [{
-        type: 'icon',
-        size: 100,
-        material: { color: 'rgb(105,0,0)' },
-      }],
-    }),
-  },
-  {
-    value: '310116',
-    symbol: new PointSymbol3D({
-      symbolLayers: [{
-        type: 'icon',
-        size: 100,
-        material: { color: 'rgb(155,0,0)' },
-      }],
-    }),
-  },
-  {
-    value: '310117',
-    symbol: new PointSymbol3D({
-      symbolLayers: [{
-        type: 'icon',
-        size: 100,
-        material: { color: 'rgb(255,0,0)' },
-      }],
-    }),
-  },
-  {
-    value: '310118',
-    symbol: new PointSymbol3D({
-      symbolLayers: [{
-        type: 'icon',
-        size: 100,
-        material: { color: 'rgb(255,0,0)' },
-      }],
-    }),
-  },
-  {
-    value: '310120',
-    symbol: new PointSymbol3D({
-      symbolLayers: [{
-        type: 'icon',
-        size: 100,
-        material: { color: 'rgb(255,80,50)' },
-      }],
-    }),
-  },
-  {
-    value: '310151',
-    symbol: new PointSymbol3D({
-      symbolLayers: [{
-        type: 'icon',
-        size: 100,
-        material: { color: 'rgb(255,20,100)' },
-      }],
-    }),
-  },
-]
-
-
-export const x = new FeatureReductionCluster({
-    
+const defaultClusterRenderer = new ClassBreaksRenderer({
+  defaultSymbol: new SimpleMarkerSymbol({
+    size: 6,
+    color: '#FF0000',
+  }),
+  field: 'clusterCount',
 })
+const smSymbol = new SimpleMarkerSymbol({ size: 22, outline: new SimpleLineSymbol({ color: [221, 159, 34, 0.8] }), color: [255, 204, 102, 0.8] })
+const mdSymbol = new SimpleMarkerSymbol({ size: 24, outline: new SimpleLineSymbol({ color: [82, 163, 204, 0.8] }), color: [102, 204, 255, 0.8] })
+const lgSymbol = new SimpleMarkerSymbol({ size: 28, outline: new SimpleLineSymbol({ color: [41, 163, 41, 0.8] }), color: [51, 204, 51, 0.8] })
+const xlSymbol = new SimpleMarkerSymbol({ size: 32, outline: new SimpleLineSymbol({ color: [200, 52, 59, 0.8] }), color: [250, 65, 74, 0.8] })
+defaultClusterRenderer.addClassBreakInfo(0, 5, smSymbol)
+defaultClusterRenderer.addClassBreakInfo(5, 10, mdSymbol)
+defaultClusterRenderer.addClassBreakInfo(10, 20, lgSymbol)
+defaultClusterRenderer.addClassBreakInfo(20, Infinity, xlSymbol)
+
+export {
+  defaultClusterRenderer,
+}
+

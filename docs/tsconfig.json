@@ -34,7 +34,6 @@
       "ESNext", "DOM", "dom.iterable"
     ],
     "types": [
-      "arcgis-js-api",
       "node",
     ],
     "rootDir": "../"

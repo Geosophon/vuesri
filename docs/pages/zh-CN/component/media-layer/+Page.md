@@ -16,6 +16,9 @@ lang: zh-CN
 media-layer/basic
 :::
 
+
+
+
 ## 基础用法
 
 :::demo 
@@ -24,6 +27,16 @@ media-layer/layers/index
 [media-layer/layers/jpg-layer]
 >>>
 :::
+
+## Elements
+
+:::demo 
+media-layer/elements/index
+>>>tabs
+[media-layer/elements/jpg-layer]
+>>>
+:::
+
 
 
 ## MediaLayer Props

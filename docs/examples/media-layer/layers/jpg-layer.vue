@@ -2,8 +2,8 @@
 import { VaMediaLayer } from '@vuesri-core/components/media-layer'
 import { Extent } from '@vuesri-core/arcgis'
 import { LocalMediaElementSource, ImageElement, ExtentAndRotationGeoreference } from '@vuesri-core/arcgis/4.24'
-
 import cloudImg from './img.png'
+
 const source: __esri.LocalMediaElementSource = new LocalMediaElementSource({
   elements: [
     new ImageElement({
@@ -24,7 +24,7 @@ const source: __esri.LocalMediaElementSource = new LocalMediaElementSource({
 })
 </script>
 <template>
-<VaMediaLayer :source="source"></VaMediaLayer>
+  <VaMediaLayer :source="source"></VaMediaLayer>
 </template>
 <style lang='scss' scoped>
 </style>

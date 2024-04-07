@@ -10,8 +10,8 @@ export default defineComponent({
   components: {
     Events,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView() as __esri.MapView | __esri.SceneView
     const map = view.map
@@ -130,7 +130,10 @@ export default defineComponent({
 <template>
   <div ref="sketchNode">
     <template v-if="ready">
-      <Events v-bind="eventsBindProps" v-on="eventsOnEmits"></Events>
+      <Events
+        v-bind="eventsBindProps"
+        v-on="eventsOnEmits"
+      ></Events>
       <slot></slot>
     </template>
   </div>

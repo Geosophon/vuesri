@@ -1,74 +1,330 @@
-import { FeatureLayer } from '@vuesri-core/arcgis'
-import { subclass } from 'esri/core/accessorSupport/decorators'
-import Field from 'esri/layers/support/Field'
-import { FeatureReductionGridProperties } from './types'
+import { subclass, Extent, Graphic, GraphicsLayer, SimpleMarkerSymbol, Point, TextSymbol } from '@vuesri-core/arcgis'
+import { Cluster3DLayerProperties } from './types'
+import { defaultClusterRenderer } from './const'
+
 
 
 @subclass('vuesri.core.Cluster3DLayer')
-export class Cluster3DLayer extends FeatureLayer {
+export class Cluster3DLayer extends GraphicsLayer {
+
+  protected view: __esri.SceneView | null = null
+
+  private handles: __esri.Handle[] = []
+
+  private gridClusters: GridCluster[] = []
+
+  source: Graphic[] = []
 
   /**
-   * 二维数组
-   * 集合 Grid 中的 Graphic
+   * 单个要素样式
    */
-  private featureReductionGridInfo:[][] = []
+  singleSymbol?: SimpleMarkerSymbol
 
-  public custormFeatureReduction: FeatureReductionGrid = new FeatureReductionGrid({
-    size: [50, 50],
-  })
 
   /**
-   * 聚合要素字段
+   * sets the size of each clusters bounds
    */
-  private clusterField: Field[] = [
-    new Field({
-      name: 'clusterCount',
-      type: 'integer',
-    }),
-    new Field({
-      name: 'clusterId',
-      type: 'integer',
-    }),
-  ]
-  constructor (options: __esri.FeatureLayerProperties) {
-    super(options)
-  }
+  clusterRatio: number = 75
 
-  async load (signal?: AbortSignal) {
+  /**
+   * the scale to stop clustering at and just display single points
+   */
+  clusterToScale = 5000000
 
-    // 添加聚合要素字段 
-    this.watch('fields', (v) => {
-      if (!v?.length) {
-        this.fields = [...this.clusterField]
-        return
-      }
-      const theFirstField = v[0]
-      if (theFirstField === this.clusterField[0]) {
-        return
-      }
-      this.fields.unshift(...this.clusterField)
-    })
+  /**
+   * the min amount of points required in a cluster bounds to justify creating a cluster
+   */
+  clusterMinCount = 2
 
-    super.load(signal)
 
-    this.watch('source', (v) => {
-      console.log(v)
+  clusterRenderer = defaultClusterRenderer
+
+  constructor (properties?: Cluster3DLayerProperties) {
+    
+    super(properties)
+
+    const layerCreateHandle = this.on('layerview-create', (e) => {
+      this.onLayerviewCreate(e)
     })
   
+    this.handles.push(layerCreateHandle)
+
+    this.source = properties?.source || []
+
+    if (properties?.clusterRatio) {
+      this.clusterRatio = properties.clusterRatio
+    }
+
+    if (properties?.clusterToScale) {
+      this.clusterToScale = properties.clusterToScale
+    }
+
+    if (properties?.clusterMinCount) {
+      this.clusterMinCount = properties.clusterMinCount
+    }
+
+    if (properties?.clusterRenderer) {
+      this.clusterRenderer = properties.clusterRenderer
+    }
+
+
+
+ 
+  }
+  
+
+  private onLayerviewCreate (e: __esri.LayerLayerviewCreateEvent) {
+    if (!this.view) {
+
+      this.view = e.layerView.view as __esri.SceneView
+      const stationaryWatch = this.view.watch('stationary', (v) => {
+        if (v) {
+          this.draw()
+        }
+      })
+      this.handles.push(stationaryWatch)
+
+
+      this.draw()
+
     
-    // console.log(this.source)
+
+
+    }
+  
   }
+
+  public draw () {
+
+    if (!this.view || !this.source.length || !this.view.extent) {
+      return
+    }
+
+    this.clear()
+ 
+    if (this.isClustered) {
+      this.createClusterGrid()
+    }
+
+
+    // 遍历所有的点位，分配给不同的聚合网格
+    for (const graphic of this.source) {
+
+      const point = this.getPointFromGraphic(graphic)
+      const contained = this.view.extent.expand(1.2).contains(point)
+
+      if (!contained) {
+        continue
+      }
+
+ 
+      if (this.isClustered) {
+        // loop cluster grid to see if it should be added to one
+        for (const gridCluster of this.gridClusters) {
+          if (gridCluster.extent.contains(point)) {
+        
+            gridCluster.points.push(point)
+            gridCluster.singles.push(graphic)
+
+            // 点位平均值
+            gridCluster.x =  gridCluster.points.reduce((acc, p) => acc + p.x, 0) / gridCluster.points.length
+
+            gridCluster.y =  gridCluster.points.reduce((acc, p) => acc + p.y, 0) / gridCluster.points.length
+
+     
+
+            gridCluster.clusterCount++
+        
+          }
+        }
+
+      } else {
+
+        // 非聚合场景直接添加 single 点位
+        this.createSingle(graphic)
+    
+      }
+
+
+
+    }
+
+    if (this.isClustered) {
+      for (let i = 0; i < this.gridClusters.length; i++) {
+        const gridCluster = this.gridClusters[i]
+        if (gridCluster.clusterCount >= this.clusterMinCount) {
+      
+          this.createCluster(gridCluster)
+  
+
+        } else {
+      
+
+          for (const single of gridCluster.singles) {
+            this.createSingle(single)
+          }
+       
+  
+        }
+      }
+    
+    }
+
+
+
+
+
+
+  }
+
+  private async createCluster (grid: GridCluster) {
+
+    const cluster = new Cluster()
+    const point = new Point({
+      x: grid.x,
+      y: grid.y,
+      spatialReference: this.view?.spatialReference,
+    })
+    const attributes = {
+      x: grid.x,
+      y: grid.y,
+      clusterCount: grid.clusterCount,
+      isCluster: true,
+      gridCluster: grid,
+    }
+
+    cluster.clusterGraphic = new Graphic({
+      geometry: point,
+      attributes,
+    })
+
+    cluster.textGraphic = new Graphic({
+      geometry: point,
+      attributes,
+      symbol: new TextSymbol({
+        text: grid.clusterCount.toString(),
+        color: '#fff',
+
+        font: {
+          size: 12,
+        },
+        verticalAlignment: 'middle',
+      }),
+    })
+    
+
+
+    const cbi = await this.clusterRenderer.getClassBreakInfo(cluster.clusterGraphic)
+
+    if (cbi) {
+      cluster.clusterGraphic.symbol = cbi.symbol
+    }
+
+
+
+    this.add(cluster.clusterGraphic)
+    this.add(cluster.textGraphic)
+  }
+
+  private createSingle (g: __esri.Graphic) {
+    this.add(g)
+  }
+
+  /**
+   * 建立网格聚合
+   */
+  private createClusterGrid () {
+    if (!this.view) {
+      throw new Error('view is not defined')
+    }
+    const xCount = Math.round(this.view.width / this.clusterRatio)
+    const yCount = Math.round(this.view.height / this.clusterRatio)
+
+    const xw = (this.view.extent.xmax - this.view.extent.xmin) / xCount
+    const yw = (this.view.extent.ymax - this.view.extent.ymin) / yCount
+
+    this.gridClusters = []
+    let gsxmin, gsxmax, gsymin, gsymax
+    for  (let i = 0; i < xCount; i++) { 
+      gsxmin = this.view.extent.xmin + xw * i
+      gsxmax = gsxmin + xw
+      for (let j = 0; j < yCount; j++) {
+        gsymin = this.view.extent.ymin + yw * j
+        gsymax = gsymin + yw
+        const extent = new Extent({
+          xmin: gsxmin,
+          ymin: gsymin,
+          xmax: gsxmax,
+          ymax: gsymax,
+          spatialReference: this.view.spatialReference,
+        })
+        const gridCluster = new GridCluster()
+        gridCluster.extent = extent
+        this.gridClusters.push(gridCluster)
+      }
+  
+    }
+
+  }
+
+  private clear () {
+    this.removeAll()
+    // this.clusters = {}
+  }
+
+  private get isClustered () {
+    if (!this.view) {
+      return false
+    }
+   
+    return this.view.scale > this.clusterToScale
+  }
+
+  private getPointFromGraphic (graphic: Graphic) {
+    if (graphic.geometry.type === 'polygon') {
+      return (graphic.geometry as __esri.Polygon).centroid
+    }
+    if (graphic.geometry.type === 'polyline') {
+      return (graphic.geometry as __esri.Polyline).extent.center
+    }
+    return graphic.geometry as __esri.Point
+  }
+
+  dispose () {
+    this.clear()
+    this.handles.forEach(handle => handle.remove())
+  }
+
+  
+
 }
 
-const testInstance = new Cluster3DLayer({})
 
-/**
- * 要素通过屏幕 Grid 聚合
- */
-export class FeatureReductionGrid {
-  type = 'grid'
-  size: [number, number] = [0, 0]
-  constructor (opts: FeatureReductionGridProperties) {
-    this.size = opts.size
-  }
+class Cluster {
+  clusterGraphic: Graphic
+  textGraphic: Graphic
+  areaGraphic: Graphic
+  clusterId: number
 }
+
+
+class GridCluster {
+  extent: __esri.Extent
+  clusterCount: number = 0
+  points: __esri.Point[] = []
+
+  singles: __esri.Graphic[] = []
+  
+  
+  /**
+   * recalc the x and y of the cluster by averaging the points 
+   */
+  x: number = 0
+
+  /**
+   * recalc the x and y of the cluster by averaging the points 
+   */
+  y: number = 0
+}
+
+

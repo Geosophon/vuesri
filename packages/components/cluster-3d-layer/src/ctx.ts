@@ -1,16 +1,22 @@
 import { PropType } from 'vue'
-import { _VaClientFeatureLayerCtx } from '@vuesri-core/components/client-feature-layer'
-import { Cluster3DLayerProperties, LoadEvent } from './types'
-import { _VaFeatureLayerCtx } from '@vuesri-core/components/feature-layer'
+import { ClickEvent, Cluster3DLayerProperties, LoadEvent, PointerMoveEvent } from './types'
+import { _VaLayerCtx } from '@vuesri-core/components/layer'
+
 export const props = {
-  ..._VaClientFeatureLayerCtx.props,
+  ..._VaLayerCtx.props,
   defaultOptions: {
     type: Object as PropType<Cluster3DLayerProperties>,
     default: () => ({}),
   },
+
+  source: {
+    type: Array as PropType<__esri.Graphic[]>,
+    default: () => [],
+  },
 }
 
 export const emits = {
-  ..._VaFeatureLayerCtx.emits,
+  click: (e: ClickEvent) => e,
+  pointerMove: (e: PointerMoveEvent) => e,
   load: (e: LoadEvent) => e,
 }
