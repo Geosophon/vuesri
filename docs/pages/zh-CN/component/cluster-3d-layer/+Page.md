@@ -12,10 +12,17 @@ Cluster3dLayer
 
 :::demo 
 cluster-3d-layer/basic
+>>>tabs
+[cluster-3d-layer/const]
+>>>
 :::
 
-:::demo 
+<!-- :::demo 
 cluster-3d-layer/graphics
-:::
+::: -->
 
-## Cluster3dLayer 其他
+## Cluster3dLayer Props
+
+:::props
+cluster-3d-layer/src/ctx
+:::

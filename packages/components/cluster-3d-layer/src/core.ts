@@ -1,4 +1,4 @@
-import { subclass, Extent, Graphic, GraphicsLayer, SimpleMarkerSymbol, Point } from '@vuesri-core/arcgis'
+import { subclass, Extent, Graphic, GraphicsLayer, SimpleMarkerSymbol, Point, TextSymbol } from '@vuesri-core/arcgis'
 import { Cluster3DLayerProperties } from './types'
 import { defaultClusterRenderer } from './const'
 
@@ -10,10 +10,6 @@ export class Cluster3DLayer extends GraphicsLayer {
   protected view: __esri.SceneView | null = null
 
   private handles: __esri.Handle[] = []
-
-  private clusters: {
-   [key: string]: Cluster
-  } = {}
 
   private gridClusters: GridCluster[] = []
 
@@ -28,12 +24,12 @@ export class Cluster3DLayer extends GraphicsLayer {
   /**
    * sets the size of each clusters bounds
    */
-  clusterRatio: number = 175
+  clusterRatio: number = 75
 
   /**
    * the scale to stop clustering at and just display single points
    */
-  clusterToScale = 50000000
+  clusterToScale = 5000000
 
   /**
    * the min amount of points required in a cluster bounds to justify creating a cluster
@@ -54,6 +50,24 @@ export class Cluster3DLayer extends GraphicsLayer {
     this.handles.push(layerCreateHandle)
 
     this.source = properties?.source || []
+
+    if (properties?.clusterRatio) {
+      this.clusterRatio = properties.clusterRatio
+    }
+
+    if (properties?.clusterToScale) {
+      this.clusterToScale = properties.clusterToScale
+    }
+
+    if (properties?.clusterMinCount) {
+      this.clusterMinCount = properties.clusterMinCount
+    }
+
+    if (properties?.clusterRenderer) {
+      this.clusterRenderer = properties.clusterRenderer
+    }
+
+
 
  
   }
@@ -112,14 +126,12 @@ export class Cluster3DLayer extends GraphicsLayer {
             gridCluster.points.push(point)
             gridCluster.singles.push(graphic)
 
-            gridCluster.x = gridCluster.clusterCount > 0 
-              ? (gridCluster.x + point.x * gridCluster.clusterCount ) / gridCluster.clusterCount + 1
-              : point.x
+            // 点位平均值
+            gridCluster.x =  gridCluster.points.reduce((acc, p) => acc + p.x, 0) / gridCluster.points.length
 
-            gridCluster.y = gridCluster.clusterCount > 0
-              ? (gridCluster.y + point.y * gridCluster.clusterCount) / gridCluster.clusterCount + 1
-              : point.y
+            gridCluster.y =  gridCluster.points.reduce((acc, p) => acc + p.y, 0) / gridCluster.points.length
 
+     
 
             gridCluster.clusterCount++
         
@@ -186,13 +198,32 @@ export class Cluster3DLayer extends GraphicsLayer {
       attributes,
     })
 
+    cluster.textGraphic = new Graphic({
+      geometry: point,
+      attributes,
+      symbol: new TextSymbol({
+        text: grid.clusterCount.toString(),
+        color: '#fff',
+
+        font: {
+          size: 12,
+        },
+        verticalAlignment: 'middle',
+      }),
+    })
+    
+
+
     const cbi = await this.clusterRenderer.getClassBreakInfo(cluster.clusterGraphic)
 
     if (cbi) {
       cluster.clusterGraphic.symbol = cbi.symbol
     }
 
+
+
     this.add(cluster.clusterGraphic)
+    this.add(cluster.textGraphic)
   }
 
   private createSingle (g: __esri.Graphic) {
@@ -238,7 +269,7 @@ export class Cluster3DLayer extends GraphicsLayer {
 
   private clear () {
     this.removeAll()
-    this.clusters = {}
+    // this.clusters = {}
   }
 
   private get isClustered () {

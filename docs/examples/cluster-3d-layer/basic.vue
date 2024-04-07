@@ -3,8 +3,7 @@ import { VaSceneView, __VaSceneView } from '@vuesri-core/components/scene-view'
 import { Map, PointSymbol3D, Query, query } from '@vuesri-core/arcgis'
 import { VaCluster3dLayer, __VaCluster3dLayer } from '@vuesri-core/components/cluster-3d-layer'
 import { shallowRef } from 'vue'
-import { UniqueValueRenderer } from 'esri/renderers'
-import { uniqueValueInfos } from './const'
+import { defaultClusterRenderer } from './const'
 
 const map:__esri.Map = new Map({
   basemap: 'arcgis-imagery',
@@ -40,6 +39,14 @@ query.executeQueryJSON(queryUrl, queryObj).then(res => {
   fields.value = res.fields
 })
 
+
+const clusterOptions:__VaCluster3dLayer.Cluster3DLayerProperties = {
+  clusterRenderer: defaultClusterRenderer,
+  clusterRatio: 100,
+  clusterToScale: 2000000,
+  clusterMinCount: 2,
+}
+
 const layerLoad:__VaCluster3dLayer.OnLoad = async (e) => {
   const view = e.view as __esri.SceneView
   console.log('layer loaded', e.layer)
@@ -54,6 +61,7 @@ const layerLoad:__VaCluster3dLayer.OnLoad = async (e) => {
     <VaCluster3dLayer
       v-if="source.length"
       :source="source"
+      :default-options="clusterOptions"
       @load="layerLoad"
     ></VaCluster3dLayer>
   </VaSceneView>
