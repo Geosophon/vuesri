@@ -132,6 +132,10 @@
       {
         "link": "/integrated-mesh-3d-tiles-layer",
         "text": "IntegratedMesh3dTilesLayer"
+      },
+      {
+        "link": "/elevation-layer",
+        "text": "ElevationLayer"
       }
     ]
   },
@@ -149,6 +153,10 @@
       {
         "link": "/cluster-3d-layer",
         "text": "Cluster3dLayer"
+      },
+      {
+        "link": "/local-elevation-layer",
+        "text": "LocalElevationLayer"
       }
     ]
   },
