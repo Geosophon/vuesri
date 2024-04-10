@@ -1,92 +1,72 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { defineComponent, onMounted, onUnmounted } from 'vue'
-import LocalElevation from './LocalElevation'
-import { useView } from '@vuesri/core'
-import { watchDebounced } from '@vueuse/core'
+import { defineComponent } from 'vue'
+import { VaLocalElevationLayer } from '@vuesri-core/components/local-elevation-layer'
+import { VaGraphicsLayer } from '@vuesri-core/components/graphics-layer'
+import { VaSketch, __VaSketch } from '@vuesri-core/components/sketch'
+import { Status } from './types'
+import { useModelComputed, useReloaded } from '@vunk/core/composables'
+
 export default defineComponent({
   name: 'VaTerrainClip',
+  components: {
+    VaLocalElevationLayer,
+    VaGraphicsLayer,
+    VaSketch,
+  },
   props,
   emits,
-  setup (props) {
-    const view = useView() as __esri.SceneView
+  setup (props, { emit }) {
 
-    const createElevationLayer = async (
-      polygon: __esri.Polygon,
-      height: number,
-      layerId = '',
+    const skethInit = useModelComputed<Status>({
+      default: 'complete',
+      key: 'status',
+    }, props, emit)
+
+    const reshow = useReloaded(() => skethInit.value)
+
+    const sketchLoad = async (
+      { sketch }: __VaSketch.LoadEvent, 
+      type: Status,
     ) => {
-      const layer = new LocalElevation(
-        polygon.clone(),
-        height,
-        view,
-      ) as __esri.ElevationLayer
-      layer.id = layerId || 'customElevationLayer' + crypto.randomUUID()
-      view.map.ground.layers.add(layer)
-    }
-
-    // 获取面的最低点高度
-    const getPolygonMinHeightPoint = (polygon: __esri.Polygon) => {
-      let minHeight = 999999
-      let point: number[] = []
-      for (let i = 0; i < polygon.rings[0].length; i++) {
-        if (polygon.rings[0][i][2] < minHeight) {
-          minHeight = polygon.rings[0][i][2]
-          point = polygon.rings[0][i]
-        }
+      const layer = sketch.layer
+      if (type === 'update') {
+        sketch.update(layer.graphics.at(-1))
       }
-      return point
+      if (type === 'create') {
+        sketch.create('polygon')
+      }
+    }
+    const sketchComplete = async () => {
+      if (skethInit.value === 'create') {
+        skethInit.value = 'complete' 
+      }
     }
 
-    const clearCustomElevationLayer = () => {
-      const list = view.map.ground.layers.filter((item) =>
-        item.id.includes('customElevationLayer'),
-      )
-      list.forEach((item) => {
-        view.map.ground.layers.remove(item)
-        item.destroy()
-      })
+    return {
+      skethInit,
+      reshow,
+      sketchComplete,
+      sketchLoad,
     }
-
-    onMounted(async () => {
-      await view.map.ground.layers.at(0)?.when()
-      watchDebounced(
-        () => props.graphics,
-        async (graphics) => {
-          clearCustomElevationLayer()
-          graphics.forEach((graphic) => {
-            if (graphic.geometry.type !== 'polygon') return
-            const polygon = graphic.geometry as __esri.Polygon
-            const initMinHeight = getPolygonMinHeightPoint(polygon)[2]
-            createElevationLayer(
-              polygon,
-              initMinHeight,
-              graphic.attributes?.layerId,
-            )
-          })
-        },
-        { debounce: 500, immediate: true },
-      )
-      // watch( () => props.graphics,async (graphics) => {
-      //   clearCustomElevationLayer()
-      //   graphics.forEach(graphic => {
-      //     if (graphic.geometry.type !== 'polygon') return
-      //     const polygon = graphic.geometry as __esri.Polygon
-      //     const initMinHeight = getPolygonMinHeightPoint(polygon)[2]
-      //     createElevationLayer(polygon, initMinHeight,graphic.attributes?.layerId)
-      //   })
-
-      // },{immediate: true})
-    })
-
-    onUnmounted(() => {
-      clearCustomElevationLayer()
-    })
-
-    return {}
   },
 })
 </script>
 <template>
-  <slot></slot>
+  <VaGraphicsLayer>
+    <VaLocalElevationLayer>
+      <VaSketch
+        v-if="reshow && skethInit !== 'complete'"
+        v-show="false"
+        :model-value="modelValue"
+        :orphan="true"
+        :view-model-polygon-symbol="viewModelPolygonSymbol"
+        @update:modelValue="$emit('update:modelValue', $event)"
+        @load="(e) => sketchLoad(e, skethInit)"
+        @complete="sketchComplete"
+      ></VaSketch>
+
+      <slot></slot>
+    </VaLocalElevationLayer>
+  </VaGraphicsLayer>
 </template>

@@ -1,6 +1,7 @@
 import { PropType } from 'vue'
 import { LocalElevationProperties, LoadEvent } from './types'
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
+import type { LocalElevationRenderer } from './core'
 
 
 export const props = {
@@ -14,19 +15,19 @@ export const props = {
    * @description
    * The geometry to use for the elevation layer.
    */
-  geometry: {
-    type: Object as PropType<__esri.Polygon>,
-    default: undefined,
+  source: {
+    type: Array as PropType<__esri.Graphic[]>,
+    default: () => [],
   },
 
   /**
    * @property
    * @description
-   * The elevation value to use for the elevation layer.
+   * 定义如何渲染高程
    */
-  elevation: {
-    type: Number,
-    default: -10,
+  renderer: {
+    type: Object as PropType<LocalElevationRenderer>,
+    default: undefined,
   },
   
 }

@@ -81,6 +81,9 @@ import { subclass, property, aliasOf, cast } from 'esri/core/accessorSupport/dec
 import BaseElevationLayer from 'esri/layers/BaseElevationLayer'
 
 import ElevationLayer from 'esri/layers/ElevationLayer'
+import { union } from 'esri/geometry/geometryEngine'
+import Renderer from 'esri/renderers/Renderer'
+
 
 
 
@@ -153,4 +156,6 @@ export {
   ClassBreaksRenderer,
   BaseElevationLayer,
   ElevationLayer,
+  union,
+  Renderer,
 }

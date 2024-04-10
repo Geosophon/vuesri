@@ -1,7 +1,8 @@
 import { BaseElevationLayer, property, subclass } from '@vuesri-core/arcgis'
 
-import { LocalElevationProperties } from './types'
+import { LocalElevationProperties, LocalElevationGeometryRendererProperties, LocalElevationRendererProperties} from './types'
 import { debounce } from 'lodash-es'
+import { extentFromGraphics, pathsFromGeometry } from '@vuesri-core/shared'
 
 export {
   LocalElevationLayer,
@@ -10,32 +11,67 @@ export {
 @subclass('vuesri.core.LocalElevationLayer')
 class LocalElevationLayer extends BaseElevationLayer {
 
-  @property()
-  public elevation: number = -100
+  @property() 
+  public source: __esri.Graphic[] = []
 
   @property()
-  public geometry: __esri.Polygon | null = null
+  public renderer: LocalElevationRenderer = new LocalElevationGeometryRenderer({})
+
+
+  private elevationMap: Map<__esri.Graphic, number> = new Map()
+
+  private initElevationMap () {
+    this.elevationMap.clear()
+    if (this.renderer.type === 'local-elevation-unique-value') {
+
+      const renderer = this.renderer as LocalElevationUniqueValueRenderer
+      this.source.forEach((graphic) => {
+        const value = graphic.attributes[renderer.field]
+        if (value === undefined || value === null) {
+          this.elevationMap.set(graphic, this.renderer.defaultElevation)
+          return
+        }
+        
+        renderer.uniqueValueInfos.some((info) => {
+          if (info.value === value) {
+            this.elevationMap.set(graphic, info.elevation)
+            return true
+          }
+          return false
+        })
+      
+      })
+    }
+    if (this.renderer.type === 'local-elevation-geometry') {
+      const renderer = this.renderer as LocalElevationGeometryRenderer
+      this.source.forEach((graphic) => {
+        this.elevationMap.set(graphic, renderer.expression(graphic))
+      })
+    }
+
+  }
   
+
   constructor (opts: LocalElevationProperties) {
     super(opts)
-    this.geometry = opts.geometry || null
-    opts.elevation && (this.elevation = opts.elevation)
+    opts.source && (this.source = opts.source)
+    opts.renderer && (this.renderer = opts.renderer)
 
-    
-    const geometryWatch = this.watch('geometry', (v) => {
-      if (v){
-        this.fullExtent = v.extent
+    const sourceWatch = this.watch('source', (v) => {
+      if (v?.length){
+        this.fullExtent = extentFromGraphics(v)
         this.refresh()
       }
     })
+    
 
-    const elevationWatch = this.watch('elevation', (v) => {
-      this.elevation = v
+    const rendererWatch = this.watch('renderer', (v) => {
+      this.renderer = v
       this.refresh()
     })
 
-    this.addHandles(geometryWatch)
-    this.addHandles(elevationWatch)
+    this.addHandles(sourceWatch)
+    this.addHandles(rendererWatch)
    
   }
 
@@ -46,23 +82,28 @@ class LocalElevationLayer extends BaseElevationLayer {
 
 
 
-  private reshow () {
+
+  private _reshow () {
     this.visible = false
     Promise.resolve().then(() => {
       this.visible = true
     })
   }
+  private reshow = debounce(this._reshow, 400)
 
   /**
    * [TODO] refresh
    */
-  refresh = debounce(this.reshow, 400).bind(this)
+  refresh () {
+    this.initElevationMap()
+    this.reshow()
+  } 
 
 
 
   async fetchTile (level: number, row: number, column: number, options?: __esri.BaseElevationLayerFetchTileOptions): Promise<__esri.ElevationTileData> {
 
-    if (!this.geometry) {
+    if (!this.source?.length) {
       return null as unknown as __esri.ElevationTileData
     }
 
@@ -87,11 +128,31 @@ class LocalElevationLayer extends BaseElevationLayer {
 
     for (let i = 0; i < size_1; i++) {
       for (let j = 0; j < size_1; j++) {
-        const a = this.geometry?.rings.some((ring) =>
-          this.rayCasting([xmin + j * step, ymin + i * step], ring),
-        )
-        data.values[(size - i) * size_1 + j] = a
-          ? this.elevation
+        let flag = false
+        let currentGraphic: __esri.Graphic = null as unknown as __esri.Graphic
+
+        this.source.some((graphic) => {
+          const geometry = graphic.geometry as __esri.Polygon
+          if (geometry.type !== 'polygon') {
+            return false
+          }
+          const a = geometry.rings.some((ring) =>
+            this.rayCasting([
+              xmin + j * step, 
+              ymin + i * step,
+            ], ring),
+          )
+          if (a) {
+            flag = true
+            currentGraphic = graphic
+            return true
+          }
+        })
+        
+        data.values[(size - i) * size_1 + j] = flag
+          ? (
+            this.elevationMap.get(currentGraphic) ?? this.renderer.defaultElevation
+          )
           : undefined as unknown as number
       }
     }
@@ -145,4 +206,68 @@ class LocalElevationLayer extends BaseElevationLayer {
     return flag
   }
 }
+
+
+
+export class LocalElevationRenderer {
+  readonly type?: 'local-elevation-unique-value' 
+  | 'local-elevation-geometry' 
+  defaultElevation: number = -100
+  constructor (e: LocalElevationRendererProperties) {
+    if (e.defaultElevation !== undefined) {
+      this.defaultElevation = e.defaultElevation
+    }
+  }
+}
+
+
+/**
+ * @description
+ * 高程渲染器 通过graphic中的值进行渲染
+ */
+export class LocalElevationUniqueValueRenderer extends LocalElevationRenderer {
+  // LocalElevationUniqueValueRenderer
+  readonly type = 'local-elevation-unique-value'
+
+  field = 'elevation'
+  uniqueValueInfos: {
+    value: string | number
+    elevation: number
+  }[] = []
+}
+
+export class LocalElevationGeometryRenderer extends LocalElevationRenderer {
+  // LocalElevationGeometryRenderer
+  readonly type = 'local-elevation-geometry'
+
+  // minValue?: number 
+  // maxValue?: number
+
+
+  expression = (g: __esri.Graphic) => {
+    const geo = g.geometry as __esri.Polygon
+    if (geo.type !== 'polygon') {
+      return this.defaultElevation
+    }
+    return this.getPolygonMinz(geo)
+  }
+
+  constructor (e: LocalElevationGeometryRendererProperties) {
+    super(e)
+    e.expression && (this.expression = e.expression)
+  }
+
+  private getPolygonMinz (polygon: __esri.Polygon)  {
+    const paths = pathsFromGeometry(polygon)
+    const points = paths.flat()
+    // 获取points中最小的z值
+    return Math.min(...points
+      .map(p => p.z)
+      .filter(z => typeof z === 'number'),
+    )
+  }
+
+}
+
+
 

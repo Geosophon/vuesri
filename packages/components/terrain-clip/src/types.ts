@@ -1,8 +1,3 @@
-
-
-export interface LocalElevationProperties extends __esri.BaseElevationLayerProperties {
-  geometry?: __esri.Polygon
-  elevation?: number
-}
+export type Status = 'create'|'update'|'complete'
 
 export {}

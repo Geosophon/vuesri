@@ -7,17 +7,12 @@ lang: zh-CN
 
 挖地分析
 
-<!-- ## 基础用法
+## 基础用法
 
 :::demo
 terrain-clip/basic
-::: -->
-
-## Test
-
-:::demo
-terrain-clip/test
 :::
+
 
 ## TerrainClip Props
 

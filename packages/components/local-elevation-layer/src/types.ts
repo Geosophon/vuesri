@@ -1,9 +1,10 @@
 import { ReturnVoid } from '@vunk/core'
-import type { LocalElevationLayer } from './core'
+import type { LocalElevationLayer, LocalElevationRenderer } from './core'
 
 export interface LocalElevationProperties extends __esri.BaseElevationLayerProperties {
+  source?: __esri.Graphic[]
   geometry?: __esri.Polygon
-  elevation?: number
+  renderer?: LocalElevationRenderer
 }
 
 export interface LoadEvent {
@@ -12,6 +13,15 @@ export interface LoadEvent {
 }
 
 export type OnLoad = (event: LoadEvent) => ReturnVoid
+
+
+export interface LocalElevationRendererProperties {
+  defaultElevation?: number
+}
+
+export interface LocalElevationGeometryRendererProperties extends LocalElevationRendererProperties {
+  expression?: (graphic: __esri.Graphic) => number
+}
 
 export {
   LocalElevationLayer,

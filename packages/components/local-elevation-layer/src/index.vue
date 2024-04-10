@@ -17,12 +17,14 @@ export default defineComponent({
     })
 
     watchEffect(() => {
-      layer.geometry = props.geometry || null
+      layer.source = props.source
+    })
+    watchEffect(() => {
+      if (props.renderer) {
+        layer.renderer = props.renderer
+      }
     })
 
-    watchEffect(() => {
-      layer.elevation = props.elevation
-    })
 
     _VaLayerUse.useAddLayer(view.map.ground.layers, layer, props)
     _VaLayerUse.useSetLayerBasicOptions(layer, props)
