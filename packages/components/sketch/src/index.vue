@@ -5,6 +5,7 @@ import { useView } from '@vuesri-core/shared/use'
 import { GraphicsLayer, Sketch } from '@vuesri-core/arcgis'
 import { _VaViewUiUse } from '@vuesri-core/components/view-ui'
 import Events from './events/index.vue'
+import { ToggleHandler } from '@vunk/core/shared/utils-class'
 export default defineComponent({
   name: 'VaSketch',
   components: {
@@ -66,6 +67,20 @@ export default defineComponent({
 
 
     // core
+
+    class GroundLayerHiddenToggle extends ToggleHandler {
+      private toggleVisible () {
+        map.ground.layers.forEach(item => {
+          item.visible = !item.visible
+        })
+      }
+      add () {
+        this.toggleVisible()
+        this.removeHandler = this.toggleVisible.bind(this)
+      }
+    }
+    const groundLayerHiddenToggle = new GroundLayerHiddenToggle()
+    
     onMounted(() => {
       const sketch = new Sketch({
         container: sketchNode.value,
@@ -73,7 +88,6 @@ export default defineComponent({
         layer,
         creationMode: 'single',
         ...props.defaultOptions,
-        
       })
 
       watchEffect(() => {
@@ -115,6 +129,18 @@ export default defineComponent({
       provide('vaGraphicsLayer', layer)
       provide('vaSketch', sketch)
       ready.value = true
+
+
+      /* 
+        fix: LocalElevationLayer 
+        奇怪的bug: 本地高程图层叠加时，绘制组件无法使用
+      */
+      groundLayerHiddenToggle.add()
+      sketch.when(() => {
+        groundLayerHiddenToggle.remove()
+      })
+      /*enf of fix: LocalElevationLayer */
+
       emit('load', { sketch, view })
     })
 

@@ -40,6 +40,7 @@ export function rollupComponents (opts: {
         nodeResolve({
           extensions: ['.json', '.js',  '.ts'],
           browser: true,
+          preferBuiltins: false,
         }),
         css({
           output: 'index.css',
