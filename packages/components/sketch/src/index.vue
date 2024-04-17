@@ -20,7 +20,11 @@ export default defineComponent({
     if (!layer) { // 如果不存在graphicsLayer 则生成一个
       layer = new GraphicsLayer()
       map.add(layer)
+      onUnmounted(() => {
+        map.remove(layer)
+      })
     }
+    
     const eventsBindProps = createEventsBindProps(props)
     const eventsOnEmits = createEventsOnEmits(emit)
 

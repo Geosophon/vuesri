@@ -2,14 +2,14 @@
 import { usePopupTemplate, useWmsLayer } from '@vuesri-core/composables'
 import { props, emits } from './ctx'
 import { defineComponent,  onBeforeUnmount } from 'vue'
-import { request, Graphic } from '@vuesri-core/arcgis'
+import { esriRequest, Graphic } from '@vuesri-core/arcgis'
 
 
 export default defineComponent({
   name: 'VaWmsLayerPopupTemplate',
-  emits,
   props,
-  setup (props, { emit }) {
+  emits,
+  setup () {
     const layer = useWmsLayer()
     const origin = layer.fetchFeatureInfoFunction
     const popupTemplate = usePopupTemplate()
@@ -22,7 +22,7 @@ export default defineComponent({
       query.feature_count = 5
 
       // Perform the web request.
-      const { data } = await request(layer.featureInfoUrl, { 
+      const { data } = await esriRequest(layer.featureInfoUrl, { 
         query,
 
       })  

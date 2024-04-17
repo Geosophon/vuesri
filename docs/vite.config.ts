@@ -70,6 +70,12 @@ export default defineConfig(async ({ mode }) => {
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/sandcastle/, ''),
         },
+
+        '^/test-api/.*': {
+          target: 'http://119.3.38.30:8087',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/test-api/, ''),
+        },
       },
     },
     ssr: {

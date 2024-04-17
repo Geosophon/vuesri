@@ -157,6 +157,10 @@
       {
         "link": "/local-elevation-layer",
         "text": "LocalElevationLayer"
+      },
+      {
+        "link": "/media-tile-layer",
+        "text": "MediaTileLayer"
       }
     ]
   },
