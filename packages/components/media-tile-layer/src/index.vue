@@ -1,0 +1,191 @@
+<script lang="ts">
+import { props, emits } from './ctx'
+import { computed, defineComponent, onBeforeUnmount, shallowReactive } from 'vue'
+import { VaMediaLayer, __VaMediaLayer } from '@vuesri-core/components/media-layer'
+import { ExtentAndRotationGeoreference, ImageElement, LocalMediaElementSource } from '@vuesri-core/arcgis/4.24'
+import { useView } from '@vuesri-core/composables'
+import { Handles, webMercatorUtils } from '@vuesri-core/arcgis'
+import { RequestBody, RequestResponse, MediaTile } from './types'
+import { compareArray } from '@vunk/core/shared/utils-array'
+import { throttle } from 'lodash-es'
+
+export default defineComponent({
+  name: 'VaMediaTileLayer',
+  components: {
+    VaMediaLayer,
+  },
+  props,
+  emits,
+  setup (props, { emit }) {
+    const view = useView() as __esri.SceneView | __esri.MapView
+    const source = new LocalMediaElementSource({
+      elements: [],
+    })
+    const origin = computed(() => {
+      if (props.url.startsWith('/')) {
+        return '/' + props.url.split('/')[0]
+      }
+      return new URL(props.url).origin
+    })
+
+    const layerLoad: __VaMediaLayer.OnLoad = (e) => {
+      emit('load', e)
+    }
+
+
+    /* query */
+    const handles = new Handles()
+    const currentQuery = shallowReactive({} as RequestBody)
+    const setCurrentQuery = () => {
+      currentQuery.layerName = props.layerName
+      currentQuery.scale = view.scale
+      const extent4326 = webMercatorUtils.webMercatorToGeographic(view.extent) as __esri.Extent
+      currentQuery.extent = extent4326.expand(1.5)
+      currentQuery.height = view.height
+      currentQuery.width = view.width
+    }
+    const stationaryWath = view.watch('stationary', (v) => {
+      if (v) {
+        refresh()
+      }
+    })
+    handles.add(stationaryWath)
+    
+    // 监听地图拖拽事件
+    const throttleRefresh = throttle(refresh, 800)
+    const dragOn = view.on('drag', () => {
+      throttleRefresh()
+    })
+    handles.add(dragOn)
+
+
+
+    onBeforeUnmount(() => {
+      handles.removeAll()
+    })
+    /* end of query */
+
+    /* cache */
+    const currentSource = shallowReactive({
+      zoom: 0,
+    })
+
+    const pyramidCache: Map<
+      number/* zoom */, 
+      Map<string/* el.id */, __esri.MediaElement>
+    > = new Map()
+    const getPyramidCacheItem = (
+      zoom: number, 
+      id: string,
+    ) => {
+      if (pyramidCache.has(zoom)) {
+        const zoomCache = pyramidCache.get(zoom)
+        if (zoomCache && zoomCache.has(id)) {
+          return zoomCache.get(id)
+        }
+      }
+    }
+    const setPyramidCacheItem = (
+      zoom: number, 
+      id: string, 
+      el: __esri.MediaElement,
+    ) => {
+      if (!pyramidCache.has(zoom)) {
+        pyramidCache.set(zoom, new Map())
+      }
+      const zoomCache = pyramidCache.get(zoom)
+      if (zoomCache) {
+        zoomCache.set(id, el)
+      }
+    }
+    /* end of cache */
+
+    function refresh () {
+      setCurrentQuery()
+      read()
+    }
+
+    function read () {
+      if (!props.url) return
+
+      return fetch(props.url, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        method: 'post',
+        body: JSON.stringify(currentQuery),
+      }).then(res => res.json())
+        .then((data: RequestResponse) => {
+
+          /* 层级改变了准备删除原有所有的元素 */
+          const oElements = source.elements.toArray()
+          let isZoomChanged = false
+          let delElements: __esri.MediaElement[] = []
+          if (data.zoom !== currentSource.zoom) { 
+            isZoomChanged = true
+            // 层级切换了 清除原有元素
+            delElements = oElements
+          }
+          currentSource.zoom = data.zoom
+          /* end 层级改变了准备删除原有所有的元素 */
+
+          const nElements = data.elements.reduce((acc, element) => {
+            const mediaElement = createMediaElement(element, data.zoom)
+            if (mediaElement) {
+              acc.push(mediaElement)
+            }
+            return acc
+          }, [] as __esri.MediaElement[])
+
+
+          if (isZoomChanged) {
+            source.elements.addMany(nElements)
+            // 定时清理任务
+            setTimeout(() => {
+              source.elements.removeMany(delElements)
+            }, 1000)
+          } else {
+            const { addRows, deleteRows } = compareArray(oElements, nElements, 'id')
+            source.elements.addMany(addRows)
+            source.elements.removeMany(deleteRows)
+
+          }
+        })
+    }
+    function createMediaElement (element: MediaTile, zoom: number) {
+      const cacheItem = getPyramidCacheItem(zoom, element.id)
+      if (cacheItem) return cacheItem
+
+      if (element.type === 'image') {
+        element.url = origin.value + `/${props.layerName}/${element.id}.jpg`
+        const imageElement = new ImageElement({
+          image: element.url,
+          georeference: new ExtentAndRotationGeoreference({
+            extent: {
+              ...element.extent,
+              spatialReference: {
+                wkid: 4326,
+              },
+            },
+          }),
+        })
+        imageElement['id'] = element.id
+        setPyramidCacheItem(zoom, element.id, imageElement)
+        return imageElement
+      } 
+    }
+    return {
+      layerLoad,
+      source,
+    }
+  },
+})
+</script>
+<template>
+  <VaMediaLayer
+    :source="source"
+    @load="layerLoad"
+  >
+    <slot></slot>
+  </VaMediaLayer>
+</template>

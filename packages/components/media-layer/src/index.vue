@@ -6,8 +6,8 @@ import { MediaLayer } from '@vuesri-core/arcgis/4.24'
 import { useView } from '@vuesri-core/composables'
 export default defineComponent({
   name: 'VaMediaLayer',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView()
     const map = view.map

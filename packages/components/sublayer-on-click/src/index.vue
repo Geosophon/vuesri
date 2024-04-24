@@ -27,6 +27,12 @@ export default defineComponent({
 
       query.geometry = extent
       query.outFields = ['*']
+
+
+      for (const key in props.query) {
+        query[key] = props.query[key]
+      }
+      
       sublayer.queryFeatures(query).then((res) => {
         emit('click', {
           ...e,

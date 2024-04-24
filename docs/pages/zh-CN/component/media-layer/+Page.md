@@ -37,8 +37,6 @@ media-layer/elements/index
 >>>
 :::
 
-
-
 ## MediaLayer Props
 
 |prop|type|default|descriptions|

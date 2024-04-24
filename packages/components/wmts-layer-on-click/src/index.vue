@@ -4,12 +4,12 @@ import { defineComponent, onActivated, onDeactivated, onUnmounted } from 'vue'
 import { useView, useWmtsLayer } from '@vuesri-core/composables'
 import { sMitter } from '@vuesri-core/shared'
 import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
-import { request } from '@vuesri-core/arcgis'
+import { esriRequest } from '@vuesri-core/arcgis'
 
 export default defineComponent({
   name: 'VaWmtsLayerOnClick',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view =  useView() as __esri.MapView | __esri.SceneView
     const layer = useWmtsLayer()
@@ -58,7 +58,7 @@ export default defineComponent({
       let requestResponse: __esri.RequestResponse|undefined
       if (layerId) {
 
-        requestResponse = await request(layer.url, {
+        requestResponse = await esriRequest(layer.url, {
           query: {
             SERVICE: 'WMTS',
             LAYER: layerId,

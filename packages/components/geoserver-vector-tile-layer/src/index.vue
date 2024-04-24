@@ -1,7 +1,7 @@
 <script lang="ts">
 import { props, emits } from './ctx'
 import { computed, defineComponent, nextTick, ref, shallowReactive, watch } from 'vue'
-import { Extent, TileInfo, request } from '@vuesri-core/arcgis'
+import { Extent, TileInfo, esriRequest } from '@vuesri-core/arcgis'
 import { createVectorTileJson } from './const'
 import { useRequestInterceptor } from '@vuesri-core/composables/config'
 import { QueryParams } from './types'
@@ -123,7 +123,7 @@ export default defineComponent({
 
 
     async function rCapabilities () {
-      return request(props.url, {
+      return esriRequest(props.url, {
         responseType: 'text',
         query: {
           SERVICE: 'WMTS',

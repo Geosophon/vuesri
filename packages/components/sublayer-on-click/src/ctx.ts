@@ -1,8 +1,8 @@
 import { PropType } from 'vue'
 import { ClickEvent } from './types'
 export const props = {
-  modelValue: {
-    type: Object as PropType<unknown>,
+  query: {
+    type: Object as PropType<__esri.QueryProperties>,
     default: () => ({}),
   },
 }

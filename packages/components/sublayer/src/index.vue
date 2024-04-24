@@ -1,15 +1,15 @@
 <script lang="ts">
 import { props, emits } from './ctx'
 import { defineComponent, provide, watchEffect } from 'vue'
-import { Sublayer, request } from '@vuesri-core/arcgis'
+import { Sublayer, esriRequest } from '@vuesri-core/arcgis'
 import { useLayer, useSublayers, useView } from '@vuesri-core/composables'
 import { _VaLayerUse } from '@vuesri-core/components/layer'
 
 export default defineComponent({
   name: 'VaSublayer',
-  emits,
   props,
-  setup(props, { emit }) {
+  emits,
+  setup (props, { emit }) {
     const view = useView()
     const sublayers = useSublayers()
     const layer = useLayer() as __esri.MapImageLayer | __esri.TileLayer
@@ -59,15 +59,15 @@ export default defineComponent({
 
 
  
-    async function rLayerInfo() {
+    async function rLayerInfo () {
       await layer.when()
       const sublayerUrl = sublayer.url
 
-      const res = await request(sublayerUrl,
+      const res = await esriRequest(sublayerUrl,
         {
           query: {
             f: 'json',
-          }
+          },
         })
 
       return res.data as {

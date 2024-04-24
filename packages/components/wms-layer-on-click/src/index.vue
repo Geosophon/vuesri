@@ -4,12 +4,12 @@ import { props, emits } from './ctx'
 import { defineComponent, onActivated, onDeactivated, onUnmounted } from 'vue'
 import { sMitter } from '@vuesri-core/shared'
 import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
-import { request } from '@vuesri-core/arcgis'
+import { esriRequest } from '@vuesri-core/arcgis'
 
 export default defineComponent({
   name: 'VaWmsLayerOnClick',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view =  useView() as __esri.MapView | __esri.SceneView
     const layer = useWmsLayer()
@@ -39,7 +39,7 @@ export default defineComponent({
       const crs = `EPSG:${wkid}`
       let requestResponse: __esri.RequestResponse|undefined
       if (usedLayersName) {
-        requestResponse = await request(layer.featureInfoUrl, {
+        requestResponse = await esriRequest(layer.featureInfoUrl, {
           query: {
             SERVICE: 'WMS',
             LAYERS: usedLayersName,

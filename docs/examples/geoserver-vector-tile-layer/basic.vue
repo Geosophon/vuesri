@@ -66,6 +66,9 @@ const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
       </VaWmtsLayer>
     </VaBasemap>
 
+    <VaTdtWebTileLayer :type="'cia_c'">
+    </VaTdtWebTileLayer>
+
     <!-- <VaGeoserverVectorTileLayer
       :url="baseUrl"
       :layer-id="layerId2"

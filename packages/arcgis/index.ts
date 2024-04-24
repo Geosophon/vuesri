@@ -63,7 +63,7 @@ import WebTileLayer from 'esri/layers/WebTileLayer'
 import WFSLayer from 'esri/layers/WFSLayer'
 import WMSLayer from 'esri/layers/WMSLayer'
 
-import request from 'esri/request'
+import esriRequest from 'esri/request'
 import WMTSLayer from 'esri/layers/WMTSLayer'
 import Zoom from 'esri/widgets/Zoom'
 import TileLayer from 'esri/layers/TileLayer'
@@ -83,6 +83,7 @@ import BaseElevationLayer from 'esri/layers/BaseElevationLayer'
 import ElevationLayer from 'esri/layers/ElevationLayer'
 import { union } from 'esri/geometry/geometryEngine'
 import Renderer from 'esri/renderers/Renderer'
+import * as webMercatorUtils from 'esri/geometry/support/webMercatorUtils'
 
 
 
@@ -139,7 +140,7 @@ export {
   WebTileLayer,
   WFSLayer,
   WMSLayer,
-  request,
+  esriRequest,
   WMTSLayer,
   Zoom,
   esriConfig,
@@ -158,4 +159,6 @@ export {
   ElevationLayer,
   union,
   Renderer,
+  webMercatorUtils,
 }
+
