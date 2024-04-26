@@ -10,6 +10,8 @@ import commonjs from '@rollup/plugin-commonjs'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import alias from '@rollup/plugin-alias'
 import multiInput from 'rollup-plugin-multi-input'
+import replace from '@rollup/plugin-replace'
+
 
 const esbuildPlugin = esbuild({
   target: 'esnext',
@@ -31,6 +33,7 @@ export function rollupComponents (opts: {
     const entry = opts.entry(file)  // 入口
     const inputConfig: InputOptions = {
       input: entry,
+      
       plugins: [
         alias({
           entries: [
@@ -42,6 +45,13 @@ export function rollupComponents (opts: {
           browser: true,
           preferBuiltins: false,
         }),
+        replace({
+          preventAssignment: true,
+          values: {
+            'process.env.NODE_DEBUG': 'false',
+          },
+        }),
+
         css({
           output: 'index.css',
         }),
