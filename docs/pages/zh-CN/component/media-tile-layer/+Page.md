@@ -30,6 +30,7 @@ media-tile-layer/src/ctx
 :::details parameters
 
 ```yaml
+SERVICE: ZZTS
 LAYER: rs1
 SCALE: 11160.911554355149
 SRS: EPSG:4326
