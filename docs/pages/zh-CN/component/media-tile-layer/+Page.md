@@ -27,24 +27,15 @@ media-tile-layer/src/ctx
 ## MediaTileLayer Other
 
 
-:::details Body 参数  application/json
+:::details parameters
 
-```json
-{
-  "scale": 1123554.9027279573,
-  "layerName": "cx-test",
-  "extent": {
-    "spatialReference": {
-      "wkid": 4326
-    },
-    "xmin": 120.65428463577682,
-    "ymin": 29.23810475229507,
-    "xmax": 121.99753471864986,
-    "ymax": 30.281311033482393
-  },
-  "height": 450,
-  "width": 503
-}
+```yaml
+LAYER: rs1
+SCALE: 11160.911554355149
+SRS: EPSG:4326
+BBOX: 120.91820094618856,30.845048464808947,120.95281897380741,30.860420449289336
+HEIGHT: 450
+WIDTH: 870
 ```
 :::
 

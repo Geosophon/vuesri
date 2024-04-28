@@ -1,4 +1,6 @@
+import { PropType } from 'vue'
 import { LoadEvent } from './types'
+import { NormalObject } from '@vunk/core'
 
 export const props = {
   /**
@@ -25,7 +27,16 @@ export const props = {
    * fetch 请求头
    */
   headers: {
-    type: Object,
+    type: Object as PropType<NormalObject>,
+    default: () => ({}),
+  },
+
+  /**
+   *  @description
+   * 自定义参数
+   */
+  customParameters: {
+    type: Object as PropType<NormalObject>,
     default: () => ({}),
   },
 }

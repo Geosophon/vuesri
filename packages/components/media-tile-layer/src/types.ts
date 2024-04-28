@@ -3,11 +3,13 @@ import { ReturnVoid } from '@vunk/core'
 
 
 export interface RequestBody {
-  layerName: string
-  extent: __esri.Extent
-  width: number
-  height: number
-  scale: number
+  SERVICE: 'ZZTS'
+  WIDTH: number
+  HEIGHT: number
+  SCALE: number
+  SRS: string // 'EPSG:4326'
+  BBOX: number[]
+  LAYER: string
 }
 
 

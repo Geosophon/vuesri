@@ -8,6 +8,7 @@ import { Handles, webMercatorUtils } from '@vuesri-core/arcgis'
 import { RequestBody, RequestResponse, MediaTile } from './types'
 import { compareArray } from '@vunk/core/shared/utils-array'
 import { throttle } from 'lodash-es'
+import { fetchMediaTile } from './api'
 
 export default defineComponent({
   name: 'VaMediaTileLayer',
@@ -35,14 +36,35 @@ export default defineComponent({
 
     /* query */
     const handles = new Handles()
-    const currentQuery = shallowReactive({} as RequestBody)
+    const currentQuery = shallowReactive({
+      SERVICE: 'ZZTS',
+    } as RequestBody)
+    
     const setCurrentQuery = () => {
-      currentQuery.layerName = props.layerName
-      currentQuery.scale = view.scale
-      const extent4326 = webMercatorUtils.webMercatorToGeographic(view.extent) as __esri.Extent
-      currentQuery.extent = extent4326.expand(1.5)
-      currentQuery.height = view.height
-      currentQuery.width = view.width
+      currentQuery.LAYER = props.layerName
+      currentQuery.SCALE = view.scale
+
+      let extent4326 = view.extent
+
+      if (
+        view.extent.spatialReference.wkid === 102100
+      || view.extent.spatialReference.wkid === 3857
+      ) {
+        extent4326 = webMercatorUtils.webMercatorToGeographic(view.extent) as __esri.Extent
+      }
+      const extent = extent4326.expand(1.5)
+      currentQuery.SRS = 'EPSG:' + extent.spatialReference.wkid
+
+      currentQuery.BBOX = [
+        extent.xmin,
+        extent.ymin,
+        extent.xmax,
+        extent.ymax,
+      ]
+      
+
+      currentQuery.HEIGHT = view.height
+      currentQuery.WIDTH = view.width
     }
     const stationaryWath = view.watch('stationary', (v) => {
       if (v) {
@@ -107,15 +129,16 @@ export default defineComponent({
 
     function read () {
       if (!props.url) return
-
-      return fetch(props.url, {
-        headers: {
-          'Content-Type': 'application/json',
-          ...props.headers,
+      
+      return fetchMediaTile(props.url, currentQuery, {
+        setRequestInit: (config) => {
+          const headers = config.headers as Headers
+          for (const key in props.headers) {
+            headers.set(key, props.headers[key])
+          }
+          return config
         },
-        method: 'post',
-        body: JSON.stringify(currentQuery),
-      }).then(res => res.json())
+      })
         .then((data: RequestResponse) => {
 
           /* 层级改变了准备删除原有所有的元素 */
