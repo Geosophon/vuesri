@@ -39,7 +39,7 @@ export default defineComponent({
     const currentQuery = shallowReactive({
       SERVICE: 'ZZTS',
     } as RequestBody)
-    
+
     const setCurrentQuery = () => {
       currentQuery.LAYER = props.layerName
       currentQuery.SCALE = view.scale
@@ -130,15 +130,19 @@ export default defineComponent({
     function read () {
       if (!props.url) return
       
-      return fetchMediaTile(props.url, currentQuery, {
-        setRequestInit: (config) => {
-          const headers = config.headers as Headers
-          for (const key in props.headers) {
-            headers.set(key, props.headers[key])
-          }
-          return config
-        },
-      })
+      return fetchMediaTile(
+        props.url,
+        currentQuery, 
+        props.customParameters,
+        {
+          setRequestInit: (config) => {
+            const headers = config.headers as Headers
+            for (const key in props.headers) {
+              headers.set(key, props.headers[key])
+            }
+            return config
+          },
+        })
         .then((data: RequestResponse) => {
 
           /* 层级改变了准备删除原有所有的元素 */
