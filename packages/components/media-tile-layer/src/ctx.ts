@@ -19,6 +19,15 @@ export const props = {
     type: String,
     required: true as const,
   },
+
+  /**
+   * @description
+   * fetch 请求头
+   */
+  headers: {
+    type: Object,
+    default: () => ({}),
+  },
 }
 
 export const emits = {

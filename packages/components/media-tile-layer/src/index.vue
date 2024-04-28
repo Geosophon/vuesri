@@ -111,6 +111,7 @@ export default defineComponent({
       return fetch(props.url, {
         headers: {
           'Content-Type': 'application/json',
+          ...props.headers,
         },
         method: 'post',
         body: JSON.stringify(currentQuery),
