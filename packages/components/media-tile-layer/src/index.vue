@@ -1,10 +1,10 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { computed, defineComponent, onBeforeUnmount, shallowReactive } from 'vue'
+import { computed, defineComponent, onBeforeUnmount, shallowReactive, shallowRef } from 'vue'
 import { VaMediaLayer, __VaMediaLayer } from '@vuesri-core/components/media-layer'
 import { ExtentAndRotationGeoreference, ImageElement, LocalMediaElementSource } from '@vuesri-core/arcgis/4.24'
 import { useView } from '@vuesri-core/composables'
-import { Handles, webMercatorUtils } from '@vuesri-core/arcgis'
+import { Extent, Handles, webMercatorUtils } from '@vuesri-core/arcgis'
 import { RequestBody, RequestResponse, MediaTile } from './types'
 import { compareArray } from '@vunk/core/shared/utils-array'
 import { throttle } from 'lodash-es'
@@ -29,7 +29,11 @@ export default defineComponent({
       return new URL(props.url).origin
     })
 
+    const layerRef = shallowRef<__esri.MediaLayer>()
     const layerLoad: __VaMediaLayer.OnLoad = (e) => {
+      e.layer.when(() => {
+        layerRef.value = e.layer
+      })
       emit('load', e)
     }
 
@@ -54,14 +58,15 @@ export default defineComponent({
       }
       const extent = extent4326.expand(1.5)
       currentQuery.SRS = 'EPSG:' + extent.spatialReference.wkid
-
-      currentQuery.BBOX = [
-        extent.xmin,
-        extent.ymin,
-        extent.xmax,
-        extent.ymax,
-      ]
-      
+      currentQuery.BBOX = new Extent({
+        xmin: extent.xmin,
+        ymin: extent.ymin,
+        xmax: extent.xmax,
+        ymax: extent.ymax,
+        spatialReference: {
+          wkid: 4326,
+        },
+      })
 
       currentQuery.HEIGHT = view.height
       currentQuery.WIDTH = view.width
@@ -129,10 +134,35 @@ export default defineComponent({
 
     function read () {
       if (!props.url) return
-      
+      const fullExtent = layerRef.value?.fullExtent ?? new Extent({
+        xmin: -180,
+        ymin: -90,
+        xmax: 180,
+        ymax: 90,
+        spatialReference: {
+          wkid: 4326,
+        },
+      })
+      if (!fullExtent.intersects(currentQuery.BBOX)) return
+
+      const innerExtent = new Extent({
+        xmin: Math.max(fullExtent.xmin, currentQuery.BBOX.xmin),
+        ymin: Math.max(fullExtent.ymin, currentQuery.BBOX.ymin),
+        xmax: Math.min(fullExtent.xmax, currentQuery.BBOX.xmax),
+        ymax: Math.min(fullExtent.ymax, currentQuery.BBOX.ymax),
+        spatialReference: {
+          wkid: 4326,
+        },
+      })
+    
+
+
       return fetchMediaTile(
         props.url,
-        currentQuery, 
+        {
+          ...currentQuery,
+          BBOX: innerExtent,
+        }, 
         props.customParameters,
         {
           setRequestInit: (config) => {

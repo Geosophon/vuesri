@@ -16,9 +16,13 @@ export const fetchMediaTile = async (
     method: 'GET',
     url: url,
     params: {
-   
       ...body,
-      BBOX: body.BBOX.join(','),
+      BBOX: [
+        body.BBOX.xmin,
+        body.BBOX.ymin,
+        body.BBOX.xmax,
+        body.BBOX.ymax,
+      ].join(','),
       ...customParameters,
     },
     ...options,

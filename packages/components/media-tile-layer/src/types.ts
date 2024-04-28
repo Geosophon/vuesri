@@ -8,7 +8,7 @@ export interface RequestBody {
   HEIGHT: number
   SCALE: number
   SRS: string // 'EPSG:4326'
-  BBOX: number[]
+  BBOX: __esri.Extent
   LAYER: string
 }
 
