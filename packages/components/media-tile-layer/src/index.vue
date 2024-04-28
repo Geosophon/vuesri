@@ -134,15 +134,8 @@ export default defineComponent({
 
     function read () {
       if (!props.url) return
-      const fullExtent = layerRef.value?.fullExtent ?? new Extent({
-        xmin: -180,
-        ymin: -90,
-        xmax: 180,
-        ymax: 90,
-        spatialReference: {
-          wkid: 4326,
-        },
-      })
+      const fullExtent = props.fullExtent
+
       if (!fullExtent.intersects(currentQuery.BBOX)) return
 
       const innerExtent = new Extent({

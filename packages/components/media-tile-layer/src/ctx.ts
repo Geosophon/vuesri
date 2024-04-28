@@ -1,6 +1,7 @@
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
 import { NormalObject } from '@vunk/core'
+import { Extent } from '@vuesri-core/arcgis'
 
 export const props = {
   /**
@@ -38,6 +39,23 @@ export const props = {
   customParameters: {
     type: Object as PropType<NormalObject>,
     default: () => ({}),
+  },
+
+  /**
+   * @description
+   * fullextent
+   */
+  fullExtent: {
+    type: Object as PropType<__esri.Extent>,
+    default: () => new Extent({
+      xmin: -180,
+      ymin: -90,
+      xmax: 180,
+      ymax: 90,
+      spatialReference: {
+        wkid: 4326,
+      },
+    }),
   },
 }
 

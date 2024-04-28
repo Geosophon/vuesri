@@ -17,7 +17,7 @@ const extent = new Extent({
 })
 
 // const url = '/test-api/layer/media/elements'
-const url = 'http://119.3.38.30:8087/layer/media/elements'
+const url = 'http://192.168.110.222:33334/lzz/proxy/mapServer/layer/media/elements'
 
 const defaultOptions: __esri.MapViewProperties = {
   center: extent.center,
@@ -37,7 +37,14 @@ const defaultOptions: __esri.MapViewProperties = {
     ></VaTdtBasemap>
     <VaMediaTileLayer
       :url="url"
-      :layer-name="'rs1'"
+      :layer-name="'SSTD:D20240428-000001-P0'"
+      :custom-parameters="{
+        layerId: 'SSTD:D20240428-000001-P0',
+      }"
+      :headers="{
+        
+        'token': 'FE259D2F8431483D9E6F88A7E2A5DC5AA4T2RPST4FK7AW7L'
+      }"
     ></VaMediaTileLayer>
   </VaMapView>
 </template>
