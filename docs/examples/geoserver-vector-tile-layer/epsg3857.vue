@@ -39,10 +39,10 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
   console.log('tileMatrixSetReflect: ',tileMatrixSetReflect)
 }
 
-const tileMatrixSetId = 'lzz385702'
-const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
-const layerId = 'cite:lzz3857'
-
+const tileMatrixSetId = 'EPSG:4326'
+const vectorUrl = 'http://192.168.110.222:33334/lzz/proxy/gwc/service/wmts'
+const layerId = 'SSTD:V20240424-000002-P2'
+const token = 'EA759D3768F743559E619E4453C2541CWR3QJHJE8OLTQIGZ'
 </script>
 <template>
   <VaSceneView> 

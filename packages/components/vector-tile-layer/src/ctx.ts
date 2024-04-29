@@ -1,6 +1,7 @@
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
+import { NormalObject } from '@vunk/core'
 export const props = {
   ..._VaLayerCtx.props,
   /**
@@ -18,6 +19,16 @@ export const props = {
   style: {
     type: Object as PropType<any>,
     default: undefined,
+  },
+
+
+  /**
+   * @description
+   * 自定义参数
+   */
+  customParameters: {
+    type: Object as PropType<NormalObject>,
+    default: () => ({}),
   },
 
 }

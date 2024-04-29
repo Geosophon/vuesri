@@ -53,7 +53,13 @@ export default defineComponent({
           requestOptions.query = {}
         }
         const query = requestOptions.query as QueryParams
+
         query.TILEMATRIX = `${params.TILEMATRIXSET}:${params.TILEMATRIX}`
+
+        // props.customParameters
+        for (const key in props.customParameters) {
+          query[key] = props.customParameters[key]
+        }
       },
     })
     interceptorToggle.add()
@@ -123,11 +129,13 @@ export default defineComponent({
 
 
     async function rCapabilities () {
+ 
       return esriRequest(props.url, {
         responseType: 'text',
         query: {
           SERVICE: 'WMTS',
           REQUEST: 'GetCapabilities',
+          ...props.customParameters,
         },
       }).then((res) => {
         const result = parser.read(res.data)
@@ -171,9 +179,6 @@ export default defineComponent({
           },
         })
 
-        console.log('extentOptions: ', extentOptions)
-        console.log('options: ', options)
-
       
         originOptions.extent = new Extent({
           xmin: extentOptions[0],
@@ -202,6 +207,7 @@ export default defineComponent({
   <VaVectorTileLayer 
     v-if="ready"
     :style="layerStyle"
+    :custom-parameters="customParameters"
   >
     <slot />
   </VaVectorTileLayer>

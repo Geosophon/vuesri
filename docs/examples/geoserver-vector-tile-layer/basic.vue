@@ -38,6 +38,8 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
 
 const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
 
+
+
 </script>
 <template>
   <VaMapView>

@@ -1,4 +1,5 @@
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
+import { NormalObject } from '@vunk/core'
 import type { AnyLayer } from 'mapbox-gl'
 import { PropType } from 'vue'
 
@@ -53,6 +54,15 @@ export const props = {
     default: undefined,
   },
 
+
+  /**
+   * @description
+   * 自定义参数
+   */
+  customParameters: {
+    type: Object as PropType<NormalObject>,
+    default: () => ({}),
+  },
 }
 
 export const emits = {

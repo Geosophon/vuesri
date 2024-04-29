@@ -1,6 +1,6 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { defineComponent, provide } from 'vue'
+import { defineComponent, provide, watchEffect } from 'vue'
 import { VectorTileLayer } from '@vuesri-core/arcgis'
 import { _VaLayerUse } from '@vuesri-core/components/layer'
 import { useView } from '@vuesri-core/composables'
@@ -17,7 +17,10 @@ export default defineComponent({
       style: props.style,
       ...props.defaultOptions,
     })
-    console.log('layer', layer)
+    watchEffect(() => {
+      layer.customParameters = props.customParameters
+    })
+    
     provide('vaLayer', layer)
     provide('vaVectorTileLayer', layer)
 
