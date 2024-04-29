@@ -1,6 +1,6 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { computed, defineComponent, onBeforeUnmount, shallowReactive, shallowRef } from 'vue'
+import { defineComponent, onBeforeUnmount, shallowReactive, shallowRef } from 'vue'
 import { VaMediaLayer, __VaMediaLayer } from '@vuesri-core/components/media-layer'
 import { ExtentAndRotationGeoreference, ImageElement, LocalMediaElementSource } from '@vuesri-core/arcgis/4.24'
 import { useView } from '@vuesri-core/composables'
@@ -21,12 +21,6 @@ export default defineComponent({
     const view = useView() as __esri.SceneView | __esri.MapView
     const source = new LocalMediaElementSource({
       elements: [],
-    })
-    const origin = computed(() => {
-      if (props.url.startsWith('/')) {
-        return '/' + props.url.split('/')[0]
-      }
-      return new URL(props.url).origin
     })
 
     const layerRef = shallowRef<__esri.MediaLayer>()
@@ -135,9 +129,7 @@ export default defineComponent({
     function read () {
       if (!props.url) return
       const fullExtent = props.fullExtent
-
       if (!fullExtent.intersects(currentQuery.BBOX)) return
-
       const innerExtent = new Extent({
         xmin: Math.max(fullExtent.xmin, currentQuery.BBOX.xmin),
         ymin: Math.max(fullExtent.ymin, currentQuery.BBOX.ymin),
@@ -148,7 +140,6 @@ export default defineComponent({
         },
       })
     
-
 
       return fetchMediaTile(
         props.url,
@@ -208,7 +199,6 @@ export default defineComponent({
       if (cacheItem) return cacheItem
 
       if (element.type === 'image') {
-        element.url = origin.value + `/${props.layerName}/${element.id}.jpg`
         const imageElement = new ImageElement({
           image: element.url,
           georeference: new ExtentAndRotationGeoreference({
