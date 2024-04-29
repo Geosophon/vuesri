@@ -37,7 +37,6 @@ export default defineComponent({
     const currentQuery = shallowReactive({
       SERVICE: 'ZZTS',
     } as RequestBody)
-
     const setCurrentQuery = () => {
       currentQuery.LAYER = props.layerName
       currentQuery.SCALE = view.scale
@@ -50,8 +49,9 @@ export default defineComponent({
       ) {
         extent4326 = webMercatorUtils.webMercatorToGeographic(view.extent) as __esri.Extent
       }
-      const extent = extent4326.expand(1.5)
-      currentQuery.SRS = 'EPSG:' + extent.spatialReference.wkid
+
+      const extent = extent4326
+
       currentQuery.BBOX = new Extent({
         xmin: extent.xmin,
         ymin: extent.ymin,
@@ -65,6 +65,7 @@ export default defineComponent({
       currentQuery.HEIGHT = view.height
       currentQuery.WIDTH = view.width
     }
+
     const stationaryWath = view.watch('stationary', (v) => {
       if (v) {
         refresh()
@@ -128,25 +129,13 @@ export default defineComponent({
 
     function read () {
       if (!props.url) return
-      const fullExtent = props.fullExtent
-      if (!fullExtent.intersects(currentQuery.BBOX)) return
-      const innerExtent = new Extent({
-        xmin: Math.max(fullExtent.xmin, currentQuery.BBOX.xmin),
-        ymin: Math.max(fullExtent.ymin, currentQuery.BBOX.ymin),
-        xmax: Math.min(fullExtent.xmax, currentQuery.BBOX.xmax),
-        ymax: Math.min(fullExtent.ymax, currentQuery.BBOX.ymax),
-        spatialReference: {
-          wkid: 4326,
-        },
-      })
-    
+      // const fullExtent = props.fullExtent
+      // if (!fullExtent.intersects(currentQuery.BBOX)) return
+
 
       return fetchMediaTile(
         props.url,
-        {
-          ...currentQuery,
-          BBOX: innerExtent,
-        }, 
+        currentQuery, 
         props.customParameters,
         {
           setRequestInit: (config) => {

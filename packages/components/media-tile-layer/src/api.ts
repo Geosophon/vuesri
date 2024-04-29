@@ -16,6 +16,7 @@ export const fetchMediaTile = async (
     method: 'GET',
     url: url,
     params: {
+      SRS: 'EPSG:' + body.BBOX.spatialReference.wkid,
       ...body,
       BBOX: [
         body.BBOX.xmin,
