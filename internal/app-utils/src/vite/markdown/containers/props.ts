@@ -361,7 +361,10 @@ export const vuePropsContainerPlugin = (
                   .replaceAll('|', '<br>')
                 : '-',
   
-              default: defaultStr || '-',
+              default: defaultStr 
+                // 替换换行符号为 <br>
+                .replaceAll('\n', '<br>')
+                || '-',
               descriptions: descriptions || '-',
             })
             return a
