@@ -118,6 +118,14 @@ export default defineComponent({
       const zoomCache = pyramidCache.get(zoom)
       if (zoomCache) {
         zoomCache.set(id, el)
+
+        const handle = el.watch('loadStatus', (v) => {
+          if (v === 'failed') {
+            zoomCache.delete(id)
+            handle.remove()
+          }
+        })
+
       }
     }
     /* end of cache */
