@@ -1,6 +1,6 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { defineComponent, onBeforeUnmount, shallowReactive, shallowRef } from 'vue'
+import { defineComponent, nextTick, onBeforeUnmount, shallowReactive, shallowRef } from 'vue'
 import { VaMediaLayer, __VaMediaLayer } from '@vuesri-core/components/media-layer'
 import { ExtentAndRotationGeoreference, ImageElement, LocalMediaElementSource } from '@vuesri-core/arcgis/4.24'
 import { useView } from '@vuesri-core/composables'
@@ -118,15 +118,67 @@ export default defineComponent({
       const zoomCache = pyramidCache.get(zoom)
       if (zoomCache) {
         zoomCache.set(id, el)
+      }
+    }
+    const removePyramidCacheItem = (
+      zoom: number, 
+      id: string,
+    ) => {
+      if (pyramidCache.has(zoom)) {
+        const zoomCache = pyramidCache.get(zoom)
+        if (zoomCache) {
+          zoomCache.delete(id)
+        }
+      }
+    }
+    const retryHandles: Record<string, {
+      count: number,
+      handle?: __esri.WatchHandle,
+    }> = {}
+    function addManyWithRetry (
+      elements: __esri.MediaElement[],
+      zoom: number
+    ) {
+      source.elements.addMany(elements)
 
-        const handle = el.watch('loadStatus', (v) => {
+      elements.forEach((el) => {
+        if (!retryHandles[el['id']]) {
+          retryHandles[el['id']] = {
+            count: 0,
+          }
+        }
+        const handleInfo = retryHandles[el['id']]
+        if (handleInfo?.handle) {
+          handleInfo.handle.remove()
+          if (!handleInfo.count) {
+            handleInfo.count = 1
+          }  else {
+            handleInfo.count++
+          }
+        }
+
+        handleInfo.handle = el.watch('loadStatus', (v) => {
+          if (v === 'loaded') {
+            setPyramidCacheItem(zoom, el['id'], el)
+            handleInfo.handle?.remove()
+          }
           if (v === 'failed') {
-            zoomCache.delete(id)
-            handle.remove()
+            removePyramidCacheItem(zoom, el['id'])
+            source.elements.remove(el)
+            handleInfo.handle?.remove()
+
+            if (handleInfo?.count && handleInfo.count > 3) {
+              return
+            }
+
+            setTimeout(() => {
+              const retryEl = mediaElementClone(el)
+              addManyWithRetry([retryEl], zoom)
+            }, 1000)
           }
         })
+      })
 
-      }
     }
     /* end of cache */
 
@@ -137,10 +189,6 @@ export default defineComponent({
 
     function read () {
       if (!props.url) return
-      // const fullExtent = props.fullExtent
-      // if (!fullExtent.intersects(currentQuery.BBOX)) return
-
-
       return fetchMediaTile(
         props.url,
         currentQuery, 
@@ -178,19 +226,22 @@ export default defineComponent({
 
 
           if (isZoomChanged) {
-            source.elements.addMany(nElements)
+            // source.elements.addMany(nElements)
+            addManyWithRetry(nElements, data.zoom)
             // 定时清理任务
             setTimeout(() => {
               source.elements.removeMany(delElements)
             }, 1000)
           } else {
             const { addRows, deleteRows } = compareArray(oElements, nElements, 'id')
-            source.elements.addMany(addRows)
+            addManyWithRetry(addRows, data.zoom)
             source.elements.removeMany(deleteRows)
 
           }
         })
     }
+
+
     function createMediaElement (element: MediaTile, zoom: number) {
       const cacheItem = getPyramidCacheItem(zoom, element.id)
       if (cacheItem) return cacheItem
@@ -208,9 +259,20 @@ export default defineComponent({
           }),
         })
         imageElement['id'] = element.id
-        setPyramidCacheItem(zoom, element.id, imageElement)
         return imageElement
       } 
+    }
+    function mediaElementClone (element: __esri.MediaElement) {
+      if (element.type === 'image') {
+        const imageElement = new ImageElement({
+          image: element.image,
+          georeference: element.georeference,
+        })
+        imageElement['id'] = element['id']
+        return imageElement
+      } else {
+        throw new Error('mediaElementClone not support type')
+      }
     }
     return {
       layerLoad,

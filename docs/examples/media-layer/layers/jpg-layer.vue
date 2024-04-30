@@ -22,6 +22,7 @@ const source: __esri.LocalMediaElementSource = new LocalMediaElementSource({
     }),
   ],
 })
+console.log(source, 'source')
 </script>
 <template>
   <VaMediaLayer :source="source"></VaMediaLayer>

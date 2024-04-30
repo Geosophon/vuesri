@@ -23,7 +23,7 @@ const extent = new Extent({
 
 
 // const url = '/test-api/layer/media/elements'
-const url = 'http://192.168.110.222:33334/lzz/proxy/mapServer/layer/media/elements'
+const url = 'http://119.3.38.30:8090/zz-mapServer/proxy/mapServer/layer/media/elements'
 
 const defaultOptions: __esri.MapViewProperties = {
   center: extent.center,
@@ -32,8 +32,8 @@ const defaultOptions: __esri.MapViewProperties = {
 
 const formdata = reactive({
   url: url,
-  layerName: 'SSTD:D20240428-000001-P0',
-  token: 'FE259D2F8431483D9E6F88A7E2A5DC5AA4T2RPST4FK7AW7L',
+  layerName: 'SSTD:wenlin11-P1',
+  token: '9959318A9D744223A9EEE12EDF04F654FKS25N3YOL17OYLD',
 })
 
 const formItems: __VkfForm.FormItem[] = [
