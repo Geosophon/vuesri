@@ -24,6 +24,7 @@ export interface MediaTile {
   url: string
   id: string
   extent: __esri.ExtentProperties
+  image?: HTMLImageElement | string
 }
 
 export interface LoadEvent extends __VaMediaLayer.LoadEvent {}

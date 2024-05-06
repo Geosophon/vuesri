@@ -11,31 +11,47 @@ import { useUpdating } from '@vunk/core/composables'
 
 const updating = useUpdating(nextTick)
 
+/* 
+xmax
+: 
+122.742924043633
+xmin
+: 
+117.96922121524364
+ymax
+: 
+30.869274740242954
+ymin
+: 
+28.400118104869154
+*/
 const extent = new Extent({
-  xmin: 120.86486802,
-  ymin: 30.77097798,
-  xmax: 121.0061519,
-  ymax: 30.93426796,
+  xmax: 122.742924043633,
+  xmin: 117.96922121524364,
+  ymax: 30.869274740242954,
+  ymin: 28.400118104869154,
+  
+
   spatialReference: {
     wkid: 4326,
   },
 })
 
 
-// const url = '/test-api/layer/media/elements'
-const url = 'http://119.3.38.30:8090/zz-mapServer/proxy/mapServer/layer/media/elements'
+const url = '/test-api/layer/media/elements'
+// const url = '/layer/media/elements'
 
 const defaultOptions: __esri.MapViewProperties = {
   center: extent.center,
-  scale: 4500,
+  scale: 614500,
 }
 
 const formdata = reactive({
   url: url,
-  layerName: 'SSTD:wenlin11-P1',
-  token: '9959318A9D744223A9EEE12EDF04F654FKS25N3YOL17OYLD',
+  layerName: 'SSTD:D20240506-000005-P0',
+  token: '63B0E46112174AF597857AF7E2D4196FETCI87AGBEU4RRCP',
 })
-
+ 
 const formItems: __VkfForm.FormItem[] = [
   {
     templateType: 'VkfInput',
@@ -90,6 +106,7 @@ const formItems: __VkfForm.FormItem[] = [
       :layer-name="formdata.layerName"
       :custom-parameters="{
         layerId: formdata.layerName,
+        token: formdata.token
       }"
       :headers="{
         token: formdata.token

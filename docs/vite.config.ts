@@ -72,8 +72,9 @@ export default defineConfig(async ({ mode }) => {
         },
 
         '^/test-api/.*': {
-          target: 'http://119.3.38.30:8087',
+          target: 'http://119.3.38.30:8090/zz-mapServer/proxy/mapServer',
           changeOrigin: true,
+
           rewrite: (path) => path.replace(/^\/test-api/, ''),
         },
       },

@@ -9,6 +9,7 @@ import { RequestBody, RequestResponse, MediaTile } from './types'
 import { compareArray } from '@vunk/core/shared/utils-array'
 import { throttle } from 'lodash-es'
 import { fetchMediaTile } from './api'
+import { loadImage } from './utils'
 
 export default defineComponent({
   name: 'VaMediaTileLayer',
@@ -42,14 +43,12 @@ export default defineComponent({
       currentQuery.SCALE = view.scale
 
       let extent4326 = view.extent
-
       if (
         view.extent.spatialReference.wkid === 102100
       || view.extent.spatialReference.wkid === 3857
       ) {
         extent4326 = webMercatorUtils.webMercatorToGeographic(view.extent) as __esri.Extent
       }
-
       const extent = extent4326
 
       currentQuery.BBOX = new Extent({
@@ -65,23 +64,19 @@ export default defineComponent({
       currentQuery.HEIGHT = view.height
       currentQuery.WIDTH = view.width
     }
-
     const stationaryWath = view.watch('stationary', (v) => {
       if (v) {
         refresh()
       }
     })
     handles.add(stationaryWath)
-    
+  
     // 监听地图拖拽事件
     const throttleRefresh = throttle(refresh, 800)
     const dragOn = view.on('drag', () => {
       throttleRefresh()
     })
     handles.add(dragOn)
-
-
-
     onBeforeUnmount(() => {
       handles.removeAll()
     })
@@ -91,94 +86,11 @@ export default defineComponent({
     const currentSource = shallowReactive({
       zoom: 0,
     })
-
-    const pyramidCache: Map<
-      number/* zoom */, 
-      Map<string/* el.id */, __esri.MediaElement>
-    > = new Map()
-    const getPyramidCacheItem = (
-      zoom: number, 
-      id: string,
-    ) => {
-      if (pyramidCache.has(zoom)) {
-        const zoomCache = pyramidCache.get(zoom)
-        if (zoomCache && zoomCache.has(id)) {
-          return zoomCache.get(id)
-        }
-      }
-    }
-    const setPyramidCacheItem = (
-      zoom: number, 
-      id: string, 
-      el: __esri.MediaElement,
-    ) => {
-      if (!pyramidCache.has(zoom)) {
-        pyramidCache.set(zoom, new Map())
-      }
-      const zoomCache = pyramidCache.get(zoom)
-      if (zoomCache) {
-        zoomCache.set(id, el)
-      }
-    }
-    const removePyramidCacheItem = (
-      zoom: number, 
-      id: string,
-    ) => {
-      if (pyramidCache.has(zoom)) {
-        const zoomCache = pyramidCache.get(zoom)
-        if (zoomCache) {
-          zoomCache.delete(id)
-        }
-      }
-    }
-    const retryHandles: Record<string, {
-      count: number,
-      handle?: __esri.WatchHandle,
-    }> = {}
     function addManyWithRetry (
       elements: __esri.MediaElement[],
       zoom: number
     ) {
       source.elements.addMany(elements)
-
-      elements.forEach((el) => {
-        if (!retryHandles[el['id']]) {
-          retryHandles[el['id']] = {
-            count: 0,
-          }
-        }
-        const handleInfo = retryHandles[el['id']]
-        if (handleInfo?.handle) {
-          handleInfo.handle.remove()
-          if (!handleInfo.count) {
-            handleInfo.count = 1
-          }  else {
-            handleInfo.count++
-          }
-        }
-
-        handleInfo.handle = el.watch('loadStatus', (v) => {
-          if (v === 'loaded') {
-            setPyramidCacheItem(zoom, el['id'], el)
-            handleInfo.handle?.remove()
-          }
-          if (v === 'failed') {
-            removePyramidCacheItem(zoom, el['id'])
-            source.elements.remove(el)
-            handleInfo.handle?.remove()
-
-            if (handleInfo?.count && handleInfo.count > 3) {
-              return
-            }
-
-            setTimeout(() => {
-              const retryEl = mediaElementClone(el)
-              addManyWithRetry([retryEl], zoom)
-            }, 1000)
-          }
-        })
-      })
-
     }
     /* end of cache */
 
@@ -202,8 +114,9 @@ export default defineComponent({
             return config
           },
         })
-        .then((data: RequestResponse) => {
-
+        .then(async (data: RequestResponse) => {
+          
+        
           /* 层级改变了准备删除原有所有的元素 */
           const oElements = source.elements.toArray()
           let isZoomChanged = false
@@ -216,39 +129,50 @@ export default defineComponent({
           currentSource.zoom = data.zoom
           /* end 层级改变了准备删除原有所有的元素 */
 
-          const nElements = data.elements.reduce((acc, element) => {
+          const nElements:__esri.MediaElement[] = []
+          for (const element of data.elements) {
+            try {
+              const image = await loadImage(element.url)
+              element.image = element.url
+            } catch (error) {
+              console.error('load image error', element.url)
+              continue
+            }
+
             const mediaElement = createMediaElement(element, data.zoom)
             if (mediaElement) {
-              acc.push(mediaElement)
+              nElements.push(mediaElement)
             }
-            return acc
-          }, [] as __esri.MediaElement[])
-
+          }
+          
 
           if (isZoomChanged) {
-            // source.elements.addMany(nElements)
             addManyWithRetry(nElements, data.zoom)
-            // 定时清理任务
-            setTimeout(() => {
-              source.elements.removeMany(delElements)
-            }, 1000)
+            
+            // source.elements.removeMany(delElements)
           } else {
             const { addRows, deleteRows } = compareArray(oElements, nElements, 'id')
             addManyWithRetry(addRows, data.zoom)
-            source.elements.removeMany(deleteRows)
-
+            // source.elements.removeMany(deleteRows)
+            delElements = deleteRows
           }
+
+          return delElements
+        }).then((delElements) => {
+          setTimeout(() => {
+            source.elements.removeMany(delElements)
+          }, 800)
         })
     }
 
 
-    function createMediaElement (element: MediaTile, zoom: number) {
-      const cacheItem = getPyramidCacheItem(zoom, element.id)
-      if (cacheItem) return cacheItem
-
+     function createMediaElement (
+      element: MediaTile,
+      zoom: number
+    ) {
       if (element.type === 'image') {
         const imageElement = new ImageElement({
-          image: element.url,
+          image: element.image,
           georeference: new ExtentAndRotationGeoreference({
             extent: {
               ...element.extent,
@@ -262,18 +186,7 @@ export default defineComponent({
         return imageElement
       } 
     }
-    function mediaElementClone (element: __esri.MediaElement) {
-      if (element.type === 'image') {
-        const imageElement = new ImageElement({
-          image: element.image,
-          georeference: element.georeference,
-        })
-        imageElement['id'] = element['id']
-        return imageElement
-      } else {
-        throw new Error('mediaElementClone not support type')
-      }
-    }
+
     return {
       layerLoad,
       source,
