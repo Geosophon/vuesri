@@ -49,7 +49,7 @@ const defaultOptions: __esri.MapViewProperties = {
 const formdata = reactive({
   url: url,
   layerName: 'SSTD:D20240506-000005-P0',
-  token: '63B0E46112174AF597857AF7E2D4196FETCI87AGBEU4RRCP',
+  token: '1EA9063DF4904498BAAB25899882C2D9E3WKA6V28LMLM5JU',
 })
  
 const formItems: __VkfForm.FormItem[] = [

@@ -160,7 +160,12 @@ export default defineComponent({
           return delElements
         }).then((delElements) => {
           setTimeout(() => {
-            source.elements.removeMany(delElements)
+            const { updateRows } = compareArray(
+              source.elements.toArray(), 
+              delElements, 
+              'id'
+            )
+            source.elements.removeMany(updateRows)
           }, 800)
         })
     }
