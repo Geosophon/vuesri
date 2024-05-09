@@ -10,7 +10,6 @@ const url =  import.meta.env.VITE_BASE_URL + '/data/cell.json'
 const layerLoad:__VaGeojsonLayer.OnLoad = async (e) => {
   const view = e.view as __esri.MapView
   await e.layer.when()
-  console.log(e.layer)
   view.goTo(e.layer.fullExtent)
 }
 const layerClick:__VaGeojsonLayer.OnClick = ({ result }) => {

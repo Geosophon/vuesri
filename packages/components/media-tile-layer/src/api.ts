@@ -1,5 +1,5 @@
 import { RestFetch } from '@vunk/core/shared/utils-fetch'
-import { RequestBody } from './types'
+import { RequestCapabilitiesParams, RequestCapabilitiesResponse, RequestTileParams, RequestTileResponse } from './types'
 import { NormalObject, RestFetchRequestOptions } from '@vunk/core'
 
 const restFetch = new RestFetch({
@@ -8,13 +8,14 @@ const restFetch = new RestFetch({
 
 export const fetchMediaTile = async (
   url: string,
-  body: RequestBody,
+  body: RequestTileParams,
   customParameters: NormalObject = {},
   options: Partial<RestFetchRequestOptions> = {},
 ) => {
   return restFetch.request({
+    baseURL: url,
     method: 'GET',
-    url: url,
+    url: '/elements',
     params: {
       SRS: 'EPSG:' + body.BBOX.spatialReference.wkid,
       ...body,
@@ -27,5 +28,24 @@ export const fetchMediaTile = async (
       ...customParameters,
     },
     ...options,
-  })
+  }) as Promise<RequestTileResponse>
+}
+
+
+export const fetchCapabilities = async (
+  url: string,
+  params: RequestCapabilitiesParams,
+  customParameters: NormalObject = {},
+  options: Partial<RestFetchRequestOptions> = {},
+) => {
+  return restFetch.request({
+    baseURL: url,
+    method: 'GET',
+    url: '',
+    params: {
+      ...params,
+      ...customParameters,
+    },
+    ...options,
+  }) as Promise<RequestCapabilitiesResponse>
 }

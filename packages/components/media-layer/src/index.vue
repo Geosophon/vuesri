@@ -18,11 +18,14 @@ export default defineComponent({
       layer.source = props.source
     })
 
+
     _VaLayerUse.useAddLayer(map, layer, props)
     _VaLayerUse.useSetLayerOptions(layer, props)
-
+    
     provide('vaMediaLayer', layer)
     provide('vaLayer', layer)
+    
+
     
     emit('load', {
       layer,
