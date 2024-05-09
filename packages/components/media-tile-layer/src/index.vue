@@ -31,7 +31,7 @@ export default defineComponent({
       e.layer.when(() => {
         layerRef.value = e.layer
       })
-      nextTick(() => {
+      nextTick(() => { // 确保插件已经加载
         emit('load', e as LoadEvent)
       })
     }

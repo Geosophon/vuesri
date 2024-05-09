@@ -35,7 +35,6 @@ const capabilitiesPromise = rCapabilities()
 const layerWhen = layer.when.bind(layer)
 
 layer.when = (...args) => {
-  console.log('layer.when')
   return capabilitiesPromise.then(() => layerWhen(...args))
 }
 
