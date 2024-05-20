@@ -29,6 +29,10 @@ export const props = {
     default: levelToScale[18],
   },
 
+  tileInfoVersion: {
+    type: Number,
+    default: 1,
+  }
 }
 
 export const emits = {

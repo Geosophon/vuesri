@@ -10,7 +10,7 @@ import { Point } from 'esri/geometry'
 import { VaGeojsonLayer, __VaGeojsonLayer } from '@vuesri-core/components/geojson-layer'
 
 import { VaGeoserverVectorTileLayer } from '@vuesri-core/components/geoserver-vector-tile-layer'
-import { lods as lods4490v } from '@vuesri-core/shared/config/tile-info/4490v'
+import { lods as lods4490v2 } from '@vuesri-core/shared/config/tile-info/4490v2'
 
 const tileInfo4326v = new TileInfo({
   origin: {
@@ -22,7 +22,7 @@ const tileInfo4326v = new TileInfo({
   },
   format: 'pbf',
   size: [256, 256],
-  lods: lods4490v,
+  lods: lods4490v2,
 })
 
 

@@ -3,17 +3,31 @@ import { props, emits } from './ctx'
 import { computed, defineComponent, nextTick, ref, watch } from 'vue'
 import { VaWebTileLayer, __VaWebTileLayer, _VaWebTileLayerCtx } from '@vuesri-core/components/web-tile-layer'
 import * as tileInfo4490 from '@vuesri-core/shared/config/tile-info/4490'
+import * as tileInfo4490v2 from '@vuesri-core/shared/config/tile-info/4490v2'
 import * as tileInfo3857 from '@vuesri-core/shared/config/tile-info/3857'
 import { Extent } from '@vuesri-core/arcgis'
 
 const wkidToInfo = {
-  4326: tileInfo4490,
-  4490: tileInfo4490,
-  3857: tileInfo3857,
-  102100: tileInfo3857,
-  4549: tileInfo3857,
+  1: {
+    4326: tileInfo4490,
+    4490: tileInfo4490,
+    3857: tileInfo3857,
+    102100: tileInfo3857,
+    4549: tileInfo3857,
+  },
 
+  2: {
+    4326: tileInfo4490v2,
+    4490: tileInfo4490v2,
+    3857: tileInfo3857,
+    102100: tileInfo3857,
+    4549: tileInfo3857, 
+  }
 }
+
+
+
+
 export default defineComponent({
   name: 'VaTdtWebTileLayer',
   components: {
@@ -37,11 +51,12 @@ export default defineComponent({
  
       if (!wkid) new Error('不支持未知的wkid')
 
-      const info = wkidToInfo[wkid]
+      const info = wkidToInfo[props.tileInfoVersion][wkid]
 
       const tileInfo: __esri.TileInfoProperties = {
         origin: info.origin,
         spatialReference: props.spatialReference,
+        size: info.tileInfo.size
       }
       tileInfo.lods = info.lods.slice(1, 19)
 
