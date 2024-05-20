@@ -4,7 +4,7 @@ import { Extent } from '@vuesri-core/arcgis'
 import { VaMediaTileLayer, __VaMediaTileLayer } from '@vuesri-core/components/media-tile-layer'
 import { VaMapView, VaTdtBasemap } from '@vuesri/core'
 import { VkfForm, __VkfForm } from '@vunk/form'
-import { nextTick, reactive } from 'vue'
+import { nextTick, reactive, ref } from 'vue'
 import { setData } from '@vunk/core'
 import { useUpdating } from '@vunk/core/composables'
 
@@ -51,7 +51,7 @@ http://119.3.38.30:8090/zz-mapServer/proxy/mapServer/layer/media/elements?SRS=EP
 const formdata = reactive({
   url: url,
   layerName: 'SSTD:D20240519-000006-P0',
-  token: '503F0D244FC84081AD5C676D3B51EACFS9GUW1PAUVWP33OY',
+  token: '565A1FCFA0B14290A9B685B6597B4EDBQXV1ETSCY8WIC9P8',
 })
  
 const formItems: __VkfForm.FormItem[] = [
@@ -89,12 +89,24 @@ const layerLoad: __VaMediaTileLayer.OnLoad = async (e) => {
   view.goTo(fullExtent)
 }
 
+const currentZoom = ref(0)
+const getRequestInfo:__VaMediaTileLayer.OnRequest = (e) => {
+  currentZoom.value = e.zoom
+}
+
+const handleClick: __VaMediaTileLayer.OnClick = (e) => {
+  console.log(e.result?.element.get('id'))
+}
+
 </script>
 <template>
   <VaMapView 
     :default-options="defaultOptions"
   >
     <template #before>
+      <p>
+        <span>当前缩放级别: {{ currentZoom }}</span>
+      </p>
       <VkfForm
         :label-width="100"
         :form-items="formItems"
@@ -122,6 +134,8 @@ const layerLoad: __VaMediaTileLayer.OnLoad = async (e) => {
         token: formdata.token
       }"
       @load="layerLoad"
+      @click="handleClick"
+      @request="getRequestInfo"
     ></VaMediaTileLayer>
   </VaMapView>
 </template>

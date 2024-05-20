@@ -16,7 +16,6 @@ export interface RequestTileParams {
 export interface RequestTileResponse {
   elements: MediaTile[]
   zoom: number
-  total?: number
 }
 
 export interface RequestCapabilitiesParams {
@@ -48,9 +47,18 @@ export interface MediaTileLayer extends __esri.MediaLayer {
   capabilities: RequestCapabilitiesResponse
 }
 
+
+export type RequestEvent = RequestTileResponse
+export type OnRequest = (e: RequestEvent) => ReturnVoid
+
 export interface LoadEvent extends __VaMediaLayer.LoadEvent {
   layer: MediaTileLayer
 }
 
 export type OnLoad = (e: LoadEvent) => ReturnVoid
 
+export type ClickEvent = __VaMediaLayer.ClickEvent
+export type OnClick = (e: ClickEvent) => ReturnVoid
+
+export type PointerMoveEvent = __VaMediaLayer.PointerMoveEvent
+export type OnPointerMove = (e: PointerMoveEvent) => ReturnVoid

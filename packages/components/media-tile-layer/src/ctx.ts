@@ -1,7 +1,8 @@
 import { PropType } from 'vue'
-import { LoadEvent } from './types'
+import { LoadEvent, RequestTileResponse } from './types'
 import { NormalObject } from '@vunk/core'
 import { Extent } from '@vuesri-core/arcgis'
+import { _VaMediaLayerCtx } from '@vuesri-core/components/media-layer'
 
 export const props = {
   /**
@@ -60,5 +61,10 @@ export const props = {
 }
 
 export const emits = {
+
+  ..._VaMediaLayerCtx.emits,
+  
   load: (e: LoadEvent) => e,
+  request: (e: RequestTileResponse) => e,
 }
+

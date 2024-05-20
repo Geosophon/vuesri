@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
-import { VaMediaLayer } from '@vuesri-core/components/media-layer'
+import { VaMediaLayer, __VaMediaLayer } from '@vuesri-core/components/media-layer'
 
 import { Extent } from '@vuesri-core/arcgis'
 
@@ -11,7 +11,6 @@ import {
   ExtentAndRotationGeoreference,
 } from '@vuesri-core/arcgis/4.24'
 
-console.log(ExtentAndRotationGeoreference)
 
 const source: __esri.LocalMediaElementSource = new LocalMediaElementSource({
   elements: [
@@ -31,6 +30,10 @@ const source: __esri.LocalMediaElementSource = new LocalMediaElementSource({
     }),
   ],
 })
+
+const handleClick:__VaMediaLayer.OnClick = (e) => {
+  console.log(e.result)
+}
 </script>
 <template>
 <VaSceneView :defaultOptions="{
@@ -47,6 +50,7 @@ const source: __esri.LocalMediaElementSource = new LocalMediaElementSource({
 
   <VaMediaLayer :source="source"
     :opacity="0.5"
+    @click="handleClick"
     ></VaMediaLayer>
 </VaSceneView>
 </template>

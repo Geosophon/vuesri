@@ -10,6 +10,7 @@ import { compareArray } from '@vunk/core/shared/utils-array'
 import { throttle } from 'lodash-es'
 import { fetchMediaTile } from './api'
 import Capabilities from './capabilities.vue'
+import { _VaMediaLayerCtx } from '@vuesri-core/components/media-layer'
 
 export default defineComponent({
   name: 'VaMediaTileLayer',
@@ -22,13 +23,19 @@ export default defineComponent({
   setup (props, { emit }) {
     const view = useView() as __esri.SceneView | __esri.MapView
     const uuid = Math.random().toString(36).substring(2, 9)
+    const layerEmits = _VaMediaLayerCtx.createOnEmits(emit, ['load'])
+
     const source = new LocalMediaElementSource({
       elements: [],
     })
     const layerRef = shallowRef<__esri.MediaLayer>()
+    const layerViewRef = shallowRef<__esri.LayerView>()
     const layerLoad: __VaMediaLayer.OnLoad = (e) => {
       e.layer.when(() => {
         layerRef.value = e.layer
+      })
+      e.layer.on('layerview-create', (e) => {
+        layerViewRef.value = e.layerView
       })
       nextTick(() => { // 确保插件已经加载
         emit('load', e as LoadEvent)
@@ -93,6 +100,8 @@ export default defineComponent({
       elements: __esri.MediaElement[],
       zoom: number
     ) {
+      if (elements.length === 0) return
+      if (layerViewRef.value?.updating) return
       source.elements.addMany(elements)
     }
     /* end of cache */
@@ -116,8 +125,8 @@ export default defineComponent({
           setRequestInit,
       })
       .then(async (data: RequestTileResponse) => {
-        
       
+        emit('request', data)
         /* 层级改变了准备删除原有所有的元素 */
         const oElements = source.elements.toArray()
         let isZoomChanged = false
@@ -158,8 +167,9 @@ export default defineComponent({
             'id'
           )
           if (updateRows.length === 0) return
+          if (layerViewRef.value?.updating) return
           source.elements.removeMany(updateRows)
-        }, 800)
+        }, 400)
       })
     }
 
@@ -195,6 +205,7 @@ export default defineComponent({
     return {
       layerLoad,
       source,
+      layerEmits,
     }
   },
 })
@@ -203,6 +214,7 @@ export default defineComponent({
   <VaMediaLayer
     :source="source"
     @load="layerLoad"
+    v-on="layerEmits"
   >
     <Capabilities
       :url="url"

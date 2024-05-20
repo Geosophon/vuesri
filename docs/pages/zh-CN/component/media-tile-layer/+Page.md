@@ -24,6 +24,14 @@ media-tile-layer/src/ctx
 :::
 
 
+## MediaTileLayer Emits
+
+|name|arguments|descriptions|
+|-|-|-|
+|load| view: __esri.View,<br>layer: __esri.MediaTileLayer | - |
+|request| __RequestTileResponse | 请求瓦片列表 |
+
+
 ## MediaTileLayer Other
 
 

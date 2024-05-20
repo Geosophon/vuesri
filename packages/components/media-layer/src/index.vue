@@ -4,13 +4,19 @@ import { defineComponent, provide, watchEffect } from 'vue'
 import { _VaLayerUse } from '@vuesri-core/components/layer'
 import { MediaLayer } from '@vuesri-core/arcgis/4.24'
 import { useView } from '@vuesri-core/composables'
+import { VaLayerHitEvents, _VaLayerHitEventsCtx } from '@vuesri-core/components/layer-hit-events'
 export default defineComponent({
   name: 'VaMediaLayer',
+  components: {
+    VaLayerHitEvents
+  },
   props,
   emits,
   setup (props, { emit }) {
     const view = useView()
     const map = view.map
+    const hitEmits = _VaLayerHitEventsCtx.createOnEmits(emit)
+
     const layer = new MediaLayer({
       ...props.defaultOptions,
     })
@@ -32,10 +38,16 @@ export default defineComponent({
       view,
     })
     
-    return {}
+    return {
+      hitEmits
+    }
   },
 })
 </script>
 <template>
+  <VaLayerHitEvents
+    v-on="hitEmits"
+  >
+  </VaLayerHitEvents>
   <slot></slot>
 </template>
