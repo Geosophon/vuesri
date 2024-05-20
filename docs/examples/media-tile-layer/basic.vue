@@ -50,8 +50,8 @@ http://119.3.38.30:8090/zz-mapServer/proxy/mapServer/layer/media/elements?SRS=EP
 */
 const formdata = reactive({
   url: url,
-  layerName: 'SSTD:D20240507-000005-P0',
-  token: 'F102B796A28844A7B2E82F0262A63B33F9WKFY6416Q8ZY2A',
+  layerName: 'SSTD:D20240519-000006-P0',
+  token: '503F0D244FC84081AD5C676D3B51EACFS9GUW1PAUVWP33OY',
 })
  
 const formItems: __VkfForm.FormItem[] = [

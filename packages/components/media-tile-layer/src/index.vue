@@ -9,7 +9,6 @@ import { RequestTileParams, RequestTileResponse, MediaTile, LoadEvent } from './
 import { compareArray } from '@vunk/core/shared/utils-array'
 import { throttle } from 'lodash-es'
 import { fetchMediaTile } from './api'
-import { loadImage } from './utils'
 import Capabilities from './capabilities.vue'
 
 export default defineComponent({
@@ -133,15 +132,9 @@ export default defineComponent({
 
         const nElements:__esri.MediaElement[] = []
         for (const element of data.elements) {
-          try {
-            const image = await loadImage(element.url)
-            element.image = element.url
-          } catch (error) {
-            console.error('load image error', element.url)
-            continue
-          }
-
-          const mediaElement = createMediaElement(element, data.zoom)
+          const mediaElement = createMediaElement(
+            element, data.zoom
+          )
           if (mediaElement) {
             nElements.push(mediaElement)
           }
@@ -150,12 +143,9 @@ export default defineComponent({
 
         if (isZoomChanged) {
           addManyWithRetry(nElements, data.zoom)
-          
-          // source.elements.removeMany(delElements)
         } else {
           const { addRows, deleteRows } = compareArray(oElements, nElements, 'id')
           addManyWithRetry(addRows, data.zoom)
-          // source.elements.removeMany(deleteRows)
           delElements = deleteRows
         }
 
@@ -167,6 +157,7 @@ export default defineComponent({
             delElements, 
             'id'
           )
+          if (updateRows.length === 0) return
           source.elements.removeMany(updateRows)
         }, 800)
       })
@@ -179,7 +170,7 @@ export default defineComponent({
     ) {
       if (element.type === 'image') {
         const imageElement = new ImageElement({
-          image: element.image,
+          image: element.url,
           georeference: new ExtentAndRotationGeoreference({
             extent: {
               ...element.extent,
