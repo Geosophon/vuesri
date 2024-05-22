@@ -17,16 +17,17 @@ const style = {
     'esri': {
       type: 'vector',
       tiles: [
-        'http://192.168.110.241:8050/zgis/vector/tile/{z}/{x}/{y}',
+        // 'http://192.168.110.241:8050/zgis/vector/tile/{z}/{x}/{y}',
+        'http://192.168.110.214:8050/zgis/vector/tile/{z}/{x}/{y}'
       ],
-      format: 'pbf',
+      // format: 'pbf',
     },
   },
   layers: [
     {
       'id': 'custom-go-vector-tile-layer',
       'source': 'esri',
-      'source-layer': 'polygon',
+      'source-layer': '123',
       'type': 'line',
       'paint': {
         'line-color': '#ff0000',

@@ -16,7 +16,6 @@ export default defineComponent({
     const layer = new VectorTileLayer({
       style: props.style,
       ...props.defaultOptions,
-      
     })
     watchEffect(() => {
       layer.customParameters = props.customParameters
