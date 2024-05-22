@@ -8,18 +8,19 @@ lang: zh-CN
 TdtWebTileLayer
 
 
-<!-- ## 基础用法
+## 基础用法
 
 :::demo 
 tdt-web-tile-layer/basic
-::: -->
+:::
 
+<!-- 
 ## TileInfo4326v 
 
 :::demo 
 tdt-web-tile-layer/tileInfo4326v
 :::
-
+ -->
 
 ## TdtWebTileLayer Props
 

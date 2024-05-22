@@ -49,22 +49,22 @@ const layerLoad:__VaGeojsonLayer.OnLoad = async  (e) => {
         <VaBasemapBaseLayers />
       </VaTdtWmtsLayer>
 
-      <!-- <VaTdtWmtsLayer
+      <VaTdtWmtsLayer
         :type="'cia_w'"
         :orphan="true"
         :token="'ea84c6c360a5c297f06e8c8c568ea337'"
       >
         <VaBasemapBaseLayers />
-      </VaTdtWmtsLayer> -->
+      </VaTdtWmtsLayer>
     </VaBasemap>
 
-    <!-- <VaTdtWebTileLayer
+    <VaTdtWebTileLayer
       :type="'vec_w'"
       :spatial-reference="{
         wkid: 102100
       }"
     >
-    </VaTdtWebTileLayer> -->
+    </VaTdtWebTileLayer>
 
     <!-- <VaTdtWmtsLayer 
       :token="'ea84c6c360a5c297f06e8c8c568ea337'" 
@@ -72,13 +72,12 @@ const layerLoad:__VaGeojsonLayer.OnLoad = async  (e) => {
     >
     </VaTdtWmtsLayer> -->
 
-    <!-- <VaServerFeatureLayer 
+    <VaServerFeatureLayer 
       :url="'https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/US_National_Parks_Annual_Visitation/FeatureServer/0'"
       :spatial-reference="{
         wkid: 102100
       }"
-      @load="layerLoad"
     >
-    </VaServerFeatureLayer> -->
+    </VaServerFeatureLayer>
   </VaMapView>
 </template>

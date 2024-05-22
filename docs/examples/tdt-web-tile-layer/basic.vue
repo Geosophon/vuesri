@@ -3,6 +3,7 @@ import { VaTdtWebTileLayer } from '@vuesri-core/components/tdt-web-tile-layer'
 import { VaBasemap } from '@vuesri-core/components/basemap'
 import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
+
 </script>
 <template>
 <VaMapView>

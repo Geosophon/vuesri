@@ -31,7 +31,7 @@ export const props = {
 
   tileInfoVersion: {
     type: Number,
-    default: 1,
+    default: 2,
   }
 }
 
