@@ -1,6 +1,6 @@
 {
   "name": "@vuesri/core",
-  "version": "1.0.25",
+  "version": "1.0.26",
   "description": "Vue3.x components for @arcgis/core",
   "main": "index.ts",
   "scripts": {

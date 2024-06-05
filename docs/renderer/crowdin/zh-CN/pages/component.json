@@ -136,6 +136,10 @@
       {
         "link": "/elevation-layer",
         "text": "ElevationLayer"
+      },
+      {
+        "link": "/supmap-zxy-tile-image",
+        "text": "SupmapZxyTileImage"
       }
     ]
   },
