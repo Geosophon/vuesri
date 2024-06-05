@@ -1,8 +1,9 @@
 <script lang="ts">
 import { props, emits } from './ctx'
 import { defineComponent, nextTick, onBeforeUnmount, shallowReactive, shallowRef } from 'vue'
-import { VaMediaLayer, __VaMediaLayer } from '@vuesri-core/components/media-layer'
+import { VaMediaLayer, __VaMediaLayer , _VaMediaLayerCtx } from '@vuesri-core/components/media-layer'
 import { ExtentAndRotationGeoreference, ImageElement, LocalMediaElementSource } from '@vuesri-core/arcgis/4.24'
+import { reactiveUtils } from '@vuesri-core/arcgis/4.23'
 import { useView } from '@vuesri-core/composables'
 import { Extent, Handles, webMercatorUtils } from '@vuesri-core/arcgis'
 import { RequestTileParams, RequestTileResponse, MediaTile, LoadEvent } from './types'
@@ -10,7 +11,7 @@ import { compareArray } from '@vunk/core/shared/utils-array'
 import { throttle } from 'lodash-es'
 import { fetchMediaTile } from './api'
 import Capabilities from './capabilities.vue'
-import { _VaMediaLayerCtx } from '@vuesri-core/components/media-layer'
+import { AnyFunc } from '@vunk/core'
 
 export default defineComponent({
   name: 'VaMediaTileLayer',
@@ -40,6 +41,12 @@ export default defineComponent({
       nextTick(() => { // 确保插件已经加载
         emit('load', e as LoadEvent)
       })
+    }
+    const whenUpdated = (cb: AnyFunc) => {
+      if (!layerViewRef.value) return
+      reactiveUtils
+        .whenOnce(() => !layerViewRef.value?.updating)
+        .then(cb)
     }
 
 
@@ -98,11 +105,11 @@ export default defineComponent({
     })
     function addManyWithRetry (
       elements: __esri.MediaElement[],
-      zoom: number
+      zoom: number,
     ) {
       if (elements.length === 0) return
-      if (layerViewRef.value?.updating) return
-      source.elements.addMany(elements)
+      whenUpdated(() => source.elements.addMany(elements))
+      
     }
     /* end of cache */
 
@@ -120,63 +127,63 @@ export default defineComponent({
         {
           queue: {
             id: uuid,
-            mode: 'abort'
+            mode: 'abort',
           },
           setRequestInit,
-      })
-      .then(async (data: RequestTileResponse) => {
+        })
+        .then(async (data: RequestTileResponse) => {
       
-        emit('request', data)
-        /* 层级改变了准备删除原有所有的元素 */
-        const oElements = source.elements.toArray()
-        let isZoomChanged = false
-        let delElements: __esri.MediaElement[] = []
-        if (data.zoom !== currentSource.zoom) { 
-          isZoomChanged = true
-          // 层级切换了 清除原有元素
-          delElements = oElements
-        }
-        currentSource.zoom = data.zoom
-        /* end 层级改变了准备删除原有所有的元素 */
-
-        const nElements:__esri.MediaElement[] = []
-        for (const element of data.elements) {
-          const mediaElement = createMediaElement(
-            element, data.zoom
-          )
-          if (mediaElement) {
-            nElements.push(mediaElement)
+          emit('request', data)
+          /* 层级改变了准备删除原有所有的元素 */
+          const oElements = source.elements.toArray()
+          let isZoomChanged = false
+          let delElements: __esri.MediaElement[] = []
+          if (data.zoom !== currentSource.zoom) { 
+            isZoomChanged = true
+            // 层级切换了 清除原有元素
+            delElements = oElements
           }
-        }
+          currentSource.zoom = data.zoom
+          /* end 层级改变了准备删除原有所有的元素 */
+
+          const nElements:__esri.MediaElement[] = []
+          for (const element of data.elements) {
+            const mediaElement = createMediaElement(
+              element, data.zoom,
+            )
+            if (mediaElement) {
+              nElements.push(mediaElement)
+            }
+          }
         
 
-        if (isZoomChanged) {
-          addManyWithRetry(nElements, data.zoom)
-        } else {
-          const { addRows, deleteRows } = compareArray(oElements, nElements, 'id')
-          addManyWithRetry(addRows, data.zoom)
-          delElements = deleteRows
-        }
+          if (isZoomChanged) {
+            addManyWithRetry(nElements, data.zoom)
+          } else {
+            const { addRows, deleteRows } = compareArray(oElements, nElements, 'id')
+            addManyWithRetry(addRows, data.zoom)
+            delElements = deleteRows
+          }
 
-        return delElements
-      }).then((delElements) => {
-        setTimeout(() => {
-          const { updateRows } = compareArray(
-            source.elements.toArray(), 
-            delElements, 
-            'id'
-          )
-          if (updateRows.length === 0) return
-          if (layerViewRef.value?.updating) return
-          source.elements.removeMany(updateRows)
-        }, 400)
-      })
+          return delElements
+        }).then((delElements) => {
+          setTimeout(() => {
+            const { updateRows } = compareArray(
+              source.elements.toArray(), 
+              delElements, 
+              'id',
+            )
+            if (updateRows.length === 0) return
+            if (layerViewRef.value?.updating) return
+            whenUpdated(() => source.elements.removeMany(updateRows))
+          }, 400)
+        })
     }
 
 
     function createMediaElement (
       element: MediaTile,
-      zoom: number
+      zoom: number,
     ) {
       if (element.type === 'image') {
         const imageElement = new ImageElement({
@@ -218,9 +225,9 @@ export default defineComponent({
   >
     <Capabilities
       :url="url"
-      :layerName="layerName"
+      :layer-name="layerName"
       :headers="headers"
-      :customParameters="customParameters"
+      :custom-parameters="customParameters"
     ></Capabilities>
     <slot></slot>
   </VaMediaLayer>

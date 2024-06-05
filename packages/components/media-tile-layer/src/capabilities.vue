@@ -3,8 +3,8 @@ import { useMediaLayer } from '@vuesri-core/composables'
 import { NormalObject } from '@vunk/core'
 import { PropType } from 'vue'
 import { fetchCapabilities } from './api'
-import { Extent } from '@vuesri-core/arcgis';
-import { MediaTileLayer } from './types';
+import { Extent } from '@vuesri-core/arcgis'
+import { MediaTileLayer } from './types'
 
 
 const props = defineProps({
@@ -46,7 +46,7 @@ function rCapabilities () {
     LAYER: props.layerName,
   }, 
   props.customParameters, {
-    setRequestInit
+    setRequestInit,
   }).then(res => {
     res.extent = new Extent(res.extent)
     layer.maxScale = res.maxScale
