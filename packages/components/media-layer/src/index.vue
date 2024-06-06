@@ -5,10 +5,12 @@ import { _VaLayerUse } from '@vuesri-core/components/layer'
 import { MediaLayer } from '@vuesri-core/arcgis/4.24'
 import { useView } from '@vuesri-core/composables'
 import { VaLayerHitEvents, _VaLayerHitEventsCtx } from '@vuesri-core/components/layer-hit-events'
+import MediaTry from './media-try.vue'
 export default defineComponent({
   name: 'VaMediaLayer',
   components: {
-    VaLayerHitEvents
+    VaLayerHitEvents,
+    MediaTry,
   },
   props,
   emits,
@@ -39,7 +41,7 @@ export default defineComponent({
     })
     
     return {
-      hitEmits
+      hitEmits,
     }
   },
 })
@@ -49,5 +51,8 @@ export default defineComponent({
     v-on="hitEmits"
   >
   </VaLayerHitEvents>
+
   <slot></slot>
+
+  <MediaTry></MediaTry>
 </template>

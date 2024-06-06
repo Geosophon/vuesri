@@ -10,7 +10,9 @@ lang: zh-CN
 可将图片或者视频, 根据 `Extent` 贴到地图上。
 
 
-## 基础用法
+
+
+<!-- ## 基础用法
 
 :::demo 
 media-layer/basic
@@ -35,6 +37,13 @@ media-layer/elements/index
 >>>tabs
 [media-layer/elements/jpg-layer]
 >>>
+::: -->
+
+
+## 重试
+
+:::demo
+media-layer/media-retry
 :::
 
 ## MediaLayer Props

@@ -32,25 +32,28 @@ const source: __esri.LocalMediaElementSource = new LocalMediaElementSource({
 })
 
 const handleClick:__VaMediaLayer.OnClick = (e) => {
-  console.log(e.result)
+  // console.log(e.result)
 }
 </script>
 <template>
-<VaSceneView :defaultOptions="{
-  zoom: 2
-}">
-  <VaTdtBasemap 
-    :type="'vec_c'"
-    :anno="false" 
-  
-    :spatial-reference="{
-      wkid: 4326
+  <VaSceneView
+    :default-options="{
+      zoom: 2
     }"
-  ></VaTdtBasemap>
+  >
+    <VaTdtBasemap 
+      :type="'vec_c'"
+      :anno="false" 
+  
+      :spatial-reference="{
+        wkid: 4326
+      }"
+    ></VaTdtBasemap>
 
-  <VaMediaLayer :source="source"
-    :opacity="0.5"
-    @click="handleClick"
+    <VaMediaLayer
+      :source="source"
+      :opacity="0.5"
+      @click="handleClick"
     ></VaMediaLayer>
-</VaSceneView>
+  </VaSceneView>
 </template>

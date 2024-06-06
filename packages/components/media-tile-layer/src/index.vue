@@ -103,9 +103,8 @@ export default defineComponent({
     const currentSource = shallowReactive({
       zoom: 0,
     })
-    function addManyWithRetry (
+    function addManyWhenUpdated (
       elements: __esri.MediaElement[],
-      zoom: number,
     ) {
       if (elements.length === 0) return
       whenUpdated(() => source.elements.addMany(elements))
@@ -149,7 +148,7 @@ export default defineComponent({
           const nElements:__esri.MediaElement[] = []
           for (const element of data.elements) {
             const mediaElement = createMediaElement(
-              element, data.zoom,
+              element,
             )
             if (mediaElement) {
               nElements.push(mediaElement)
@@ -158,10 +157,10 @@ export default defineComponent({
         
 
           if (isZoomChanged) {
-            addManyWithRetry(nElements, data.zoom)
+            addManyWhenUpdated(nElements)
           } else {
             const { addRows, deleteRows } = compareArray(oElements, nElements, 'id')
-            addManyWithRetry(addRows, data.zoom)
+            addManyWhenUpdated(addRows)
             delElements = deleteRows
           }
 
@@ -183,7 +182,6 @@ export default defineComponent({
 
     function createMediaElement (
       element: MediaTile,
-      zoom: number,
     ) {
       if (element.type === 'image') {
         const imageElement = new ImageElement({
