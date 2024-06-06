@@ -5,7 +5,7 @@ export * as __VaSupmapZxyTileImage from './src/types'
 VaSupmapZxyTileImage.install = (app: App): void => {
   app.component(
     VaSupmapZxyTileImage.name || 'VaSupmapZxyTileImage',
-    VaSupmapZxyTileImage
+    VaSupmapZxyTileImage,
   )
 }
 export {

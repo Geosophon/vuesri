@@ -1,33 +1,58 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { defineComponent } from 'vue'
+import { computed, defineComponent, shallowRef, watch } from 'vue'
 import { VaWebTileLayer, __VaWebTileLayer } from '@vuesri-core/components/web-tile-layer'
 import { useView } from '@vuesri-core/composables'
 export default defineComponent({
   name: 'VaSupmapZxyTileImage',
   components: {
-    VaWebTileLayer
+    VaWebTileLayer,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView()
+    const layerRef = shallowRef<__esri.WebTileLayer>()
     const baseLayer = view.map.basemap.baseLayers.getItemAt(0) as __esri.TileLayer
-    // https://iserver.supermap.io/iserver/services/map-china400/rest/maps/China/zxyTileImage.png
-    const defaultOptions:__VaWebTileLayer.DefaultOptions = {
-      urlTemplate: 'https://iserver.supermap.io/iserver/services/map-china400/rest/maps/China/zxyTileImage.png?z={level}&x={col}&y={row}',
 
-      tileInfo: baseLayer.tileInfo,
-      spatialReference: baseLayer.spatialReference,
+    const urlTemplate = computed(() => {
+      const url = new URL(props.url)
+      url.searchParams.set(
+        'transparent',  
+        props.transparent + '',
+      )
+      url.pathname += `/{level}/{col}/{row}.${props.format}`
+      return  decodeURIComponent(url.toString())
+    })
+
+    watch(urlTemplate, (value) => {
+      layerRef.value?.set('urlTemplate', value)
+      layerRef.value?.refresh()
+    })
+
+    const defaultOptions:__VaWebTileLayer.DefaultOptions = {
+      urlTemplate: urlTemplate.value,
+      tileInfo: props.tileInfo 
+        || baseLayer?.tileInfo,
+      spatialReference: props.spatialReference 
+        || baseLayer?.spatialReference,
     }
+
+    const layerLoad = (e: __VaWebTileLayer.LoadEvent) => {
+      layerRef.value = e.layer
+      emit('load', e)
+    }
+
     return {
-      defaultOptions
+      defaultOptions,
+      layerLoad,
     }
   },
 })
 </script>
 <template>
   <VaWebTileLayer
-    :defaultOptions="defaultOptions"
+    :default-options="defaultOptions"
+    @load="layerLoad"
   ></VaWebTileLayer>
 </template>
