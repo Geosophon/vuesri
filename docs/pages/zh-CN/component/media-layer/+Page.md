@@ -12,7 +12,7 @@ lang: zh-CN
 
 
 
-<!-- ## 基础用法
+## 基础用法
 
 :::demo 
 media-layer/basic
@@ -37,7 +37,7 @@ media-layer/elements/index
 >>>tabs
 [media-layer/elements/jpg-layer]
 >>>
-::: -->
+:::
 
 
 ## 重试
