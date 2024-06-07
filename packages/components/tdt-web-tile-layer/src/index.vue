@@ -22,7 +22,7 @@ const wkidToInfo = {
     3857: tileInfo3857,
     102100: tileInfo3857,
     4549: tileInfo3857, 
-  }
+  },
 }
 
 
@@ -56,7 +56,7 @@ export default defineComponent({
       const tileInfo: __esri.TileInfoProperties = {
         origin: info.origin,
         spatialReference: props.spatialReference,
-        size: info.tileInfo.size
+        size: info.tileInfo.size,
       }
       tileInfo.lods = info.lods.slice(1, 19)
 

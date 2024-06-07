@@ -4,6 +4,7 @@ import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { VaPopupTemplate } from '@vuesri-core/components/popup-template'
 import { VaFeaturePopupLayer } from '@vuesri-core/components/feature-popup-layer'
+import { VaTdtWebTileLayer } from '@vuesri-core/components/tdt-web-tile-layer'
 import JpgLayer from './jpg-layer.vue'
 const url =  import.meta.env.VITE_BASE_URL + '/data/cell.json'
 
@@ -21,15 +22,24 @@ const layerPointerMove: __VaGeojsonLayer.OnPointerMove = (e) => {
 </script>
 <template>
   <VaMapView>
-    <VaTdtBasemap></VaTdtBasemap>
+    <VaTdtBasemap
+      :anno="false"
+    ></VaTdtBasemap>
     <JpgLayer></JpgLayer>
+
+    <VaTdtWebTileLayer
+      :type="'cia_c'"
+    >
+    </VaTdtWebTileLayer>
+
+
     <VaGeojsonLayer
       :cursor="'pointer'"
       :geometry-type="'polygon'"
       :url="url"
       @click="layerClick"
       @load="layerLoad"
-      @pointerMove="layerPointerMove"
+      @pointer-move="layerPointerMove"
     >
       <VaPopupTemplate>
         <template #default="{attributes}">
