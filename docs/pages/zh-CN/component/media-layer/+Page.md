@@ -12,7 +12,7 @@ lang: zh-CN
 
 
 
-## 基础用法
+<!-- ## 基础用法
 
 :::demo 
 media-layer/basic
@@ -44,6 +44,13 @@ media-layer/elements/index
 
 :::demo
 media-layer/media-retry
+::: -->
+
+
+## layer-index
+
+:::demo
+media-layer/layer-index
 :::
 
 ## MediaLayer Props
