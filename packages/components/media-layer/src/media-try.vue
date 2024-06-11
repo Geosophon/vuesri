@@ -11,6 +11,12 @@ const retriesSymbol = '__va_media_layer_retries'
 
 const layerViewRef = shallowRef<__esri.LayerView>()
 const handles:__esri.Handle[] = []
+const retryHandles = new Map<
+  __esri.MediaElement,
+  __esri.WatchHandle
+>()
+
+
 onUnmounted(() => {
   handles.forEach((handle) => {
     handle.remove()
@@ -46,36 +52,55 @@ if (source instanceof LocalMediaElementSource) {
   })
 }
 
+
+
 function initRetryWatcher (
   elements: __esri.Collection<
     __esri.MediaElement
 >) {
+  for (const handle of retryHandles.values()) {
+    handle.remove()
+  }
+  retryHandles.clear()
+
   elements
     .filter((item: RealMediaElement) => {
       return item.loadStatus !== 'loaded'
     })
     .forEach((item: RealMediaElement) => {
-      reactiveUtils.whenOnce(() => {
-        return item.loadStatus === 'failed'
-      }).then(() => {
-        whenUpdated(() => {
-
-          const theRetry = elements.find((element) => {
-            return element === item
-          })
-
-          if (theRetry && (theRetry[retriesSymbol] ?? 0) < 3) {
-            elements.remove(theRetry)
-            const newElement = cloneMediaElement(theRetry, {
-              [retriesSymbol]: (theRetry[retriesSymbol] ?? 0) + 1,
-            })
-            elements.add(newElement)
+      const currentWatcher = reactiveUtils.watch(
+        () => item.loadStatus,
+        (v) => {
+          if (v !== 'failed') {
+            currentWatcher.remove()
+            retryHandles.delete(item)
+            return
           }
+          whenUpdated(() => {
+            const theRetry = elements.find((element) => {
+              return element === item
+            })
 
-        })
- 
-      })
+            if (theRetry && (theRetry[retriesSymbol] ?? 0) < 3) {
+              elements.remove(theRetry)
+              const newElement = cloneMediaElement(theRetry, {
+                [retriesSymbol]: (theRetry[retriesSymbol] ?? 0) + 1,
+              })
+              elements.add(newElement)
+            }
+          })
+       
+        },
+        {
+          once: true,
+        },
+      )
+
+      retryHandles.set(item, currentWatcher)
+
     })
+
+ 
 }
 
 

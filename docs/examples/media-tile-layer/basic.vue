@@ -46,12 +46,13 @@ const defaultOptions: __esri.MapViewProperties = {
   scale: 614500,
 }
 /* 
-http://119.3.38.30:8090/zz-mapServer/proxy/mapServer/layer/media/elements?SRS=EPSG%3A4326&SERVICE=ZZTS&LAYER=SSTD%3AD20240507-000005-P0&SCALE=288571.873604331&BBOX=119.04220751219371%2C29.758497322177462%2C120.145097475994%2C30.375100604177753&HEIGHT=899&WIDTH=1608&layerId=SSTD%3AD20240507-000005-P0&token=F102B796A28844A7B2E82F0262A63B33F9WKFY6416Q8ZY2A
+http://192.168.110.252:10081/zz-mapServer/proxy/mapServer/layer/media/elements?SRS=EPSG%3A4326&SERVICE=ZZTS&LAYER=SSTD%3AD20240606-000026-P0&SCALE=288895.27714438934&BBOX=109.78096218509081%2C39.10262833195428%2C110.85762234134081%2C39.719922643477716&HEIGHT=899&WIDTH=1568&layerId=SSTD%3AD20240606-000026-P0&token=135314C27E52464FA3BF735694585238IJFZ9YSIMIB0V0QL
 */
 const formdata = reactive({
   url: url,
-  layerName: 'SSTD:D20240519-000006-P0',
-  token: '565A1FCFA0B14290A9B685B6597B4EDBQXV1ETSCY8WIC9P8',
+  // 'http://192.168.110.252:10081/zz-mapServer/proxy/mapServer/layer/media',
+  layerName: 'SSTD:D20240606-000026-P0',
+  token: '135314C27E52464FA3BF735694585238IJFZ9YSIMIB0V0QL',
 })
  
 const formItems: __VkfForm.FormItem[] = [
@@ -111,7 +112,7 @@ const handleClick: __VaMediaTileLayer.OnClick = (e) => {
         :label-width="100"
         :form-items="formItems"
         :data="formdata"
-        @setData="setData(formdata, $event)"
+        @set-data="setData(formdata, $event)"
       >
       </VkfForm>
     </template>
