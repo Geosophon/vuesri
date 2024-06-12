@@ -52,7 +52,6 @@ const cViewWatcher = new ViewpointSyncHandler(cView, pView)
 
 const isTwoWay = computed(() => props.synchronization === 'two-way')
 
-let cInteractHandlers:__esri.Handle|null = null
 const handlerInit = () => {
   
   if (pViewWatcher.handler) {
@@ -62,18 +61,14 @@ const handlerInit = () => {
   console.log('初始化建立 pView 对 cView 的同步')
   pViewWatcher.add()
 
-  if (cInteractHandlers) {
-    return
-  }
 
   // cView 动作时，移除 pView 对 cView 的同步
-  cInteractHandlers = cView.watch('interacting, animation', (v) => {
+  const cInteractHandlers = cView.watch('interacting, animation', (v) => {
    
     if (v) {
       console.log('cView 动作时，移除 pView 对 cView 的同步')
       pViewWatcher.remove()
-      cInteractHandlers?.remove()
-      cInteractHandlers = null
+      cInteractHandlers.remove()
     }
 
   })
