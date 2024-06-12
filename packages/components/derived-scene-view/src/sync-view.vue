@@ -1,89 +1,146 @@
 <script lang="ts" setup>
 import { useParentView, useView } from '@vuesri-core/composables'
-import { sMitter } from '@vuesri-core/shared'
-import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
-import { onBeforeUnmount, PropType } from 'vue'
+import { computed, onBeforeUnmount, PropType } from 'vue'
+import { ToggleHandler } from '@vunk/shared/class'
+import { reactiveUtils } from '@vuesri-core/arcgis/4.23'
+
+type AllowedView = __esri.SceneView | __esri.MapView
+
+
+class ViewpointSyncHandler extends ToggleHandler {
+  originView: AllowedView
+  targetView: AllowedView
+  handler: __esri.WatchHandle | null
+  constructor (
+    originView: AllowedView, 
+    targetView: AllowedView,
+  ) {
+    super()
+    this.originView = originView
+    this.targetView = targetView
+  }
+  add () {
+    if (this.handler) {
+      return
+    }
+    this.handler = this.originView.watch(
+      'viewpoint', (newValue) => {
+        this.targetView.viewpoint = newValue
+      },
+    )
+    this.removeHandler = () => {
+      this.handler?.remove()
+      this.handler = null
+    }
+  }
+}
+
+
 
 const props = defineProps({
-  /**
-   * 视图双向同步
-   */
   synchronization: {
     type: String as PropType<'one-way'|'two-way'>,
     default: 'one-way',
   },
-  
 })
 
-type AllowedView = __esri.SceneView | __esri.MapView
 const pView = useParentView() as AllowedView
-const currentView = useView() as __esri.SceneView
+const cView = useView() as __esri.SceneView
 
-const PMitterToggleHandler = createMitterToggleHandler(pView[sMitter])
-const pExtentChangeHandler = new PMitterToggleHandler('watch:extent', async () => {
+const pViewWatcher = new ViewpointSyncHandler(pView, cView)
+const cViewWatcher = new ViewpointSyncHandler(cView, pView)
+
+const isTwoWay = computed(() => props.synchronization === 'two-way')
+
+let cInteractHandlers:__esri.Handle|null = null
+const handlerInit = () => {
   
-  if (pView.type === '3d') {
-
-    if (cameraEqual(currentView.camera, pView.camera)) return
-
-    // currentView.camera = pView.camera
-    currentView.goTo(pView.camera, {
-      animate: false,
-    })
-
-
-  } else {
-    currentView.extent = pView.extent
-  }
-})
-
-
-const MitterToggleHandler = createMitterToggleHandler(currentView[sMitter])
-
-const extentChangeHandler = new MitterToggleHandler('watch:extent', async () => {
-
-  if (pView.type === '3d') {
-    if (cameraEqual(currentView.camera, pView.camera)) return
-    pView.goTo(currentView.camera, {
-      animate: false,
-    })
-  } else {
-    pView.extent = currentView.extent
+  if (pViewWatcher.handler) {
+    return
   }
 
-})
+  console.log('初始化建立 pView 对 cView 的同步')
+  pViewWatcher.add()
 
+  if (cInteractHandlers) {
+    return
+  }
 
+  // cView 动作时，移除 pView 对 cView 的同步
+  cInteractHandlers = cView.watch('interacting, animation', (v) => {
+   
+    if (v) {
+      console.log('cView 动作时，移除 pView 对 cView 的同步')
+      pViewWatcher.remove()
+      cInteractHandlers?.remove()
+      cInteractHandlers = null
+    }
 
-
-
-if (props.synchronization === 'two-way') {
-  extentChangeHandler.add()
-  onBeforeUnmount(() => {
-    extentChangeHandler.remove()
   })
 
 
 }
 
-pExtentChangeHandler.add()
-onBeforeUnmount(() => {
-  pExtentChangeHandler.remove()
+
+
+handlerInit()
+
+const pHandler = pView.watch('interacting, animation', (newValue) => {
+  if (!newValue) {
+    return
+  }
+  handlerInit()
 })
 
 
-function cameraEqual (
-  camera1: __esri.Camera, 
-  camera2: __esri.Camera,
-) {
-  const flag = (
-    camera1.position.equals(camera2.position) &&
-    camera1.heading === camera2.heading &&
-    camera1.tilt === camera2.tilt &&
-    camera1.fov === camera2.fov
-  )
-  return flag
+
+
+
+  
+
+onBeforeUnmount(() => {
+  pHandler.remove()
+})
+
+
+if (isTwoWay.value) {
+  const cHandler = cView.watch('interacting, animation', (newValue) => {
+    if (!newValue) {
+      return
+    }
+
+    if (cViewWatcher.handler) {
+      return
+    }
+
+    console.log('建立 cView 对 pView 的同步')
+    cViewWatcher.add()
+
+    console.log('建立 otherView 对 pView 的同步')
+   
+
+    const pInteractHandlers = pView.watch('interacting, animation', (v) => {
+      if (v) {
+        cViewWatcher.remove()
+        console.log('pView 动作时，移除 cView 对 pView 的同步')
+        pInteractHandlers.remove()
+      }
+    })
+
+  })
+
+
+
+
+
+  onBeforeUnmount(() => {
+    cHandler.remove()
+  })
 }
+
+
+
+
 
 </script>
 <template>
