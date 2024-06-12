@@ -17,6 +17,10 @@
       {
         "link": "/view-when",
         "text": "ViewWhen"
+      },
+      {
+        "link": "/derived-scene-view",
+        "text": "DerivedSceneView"
       }
     ]
   },
