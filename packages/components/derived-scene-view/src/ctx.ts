@@ -1,14 +1,18 @@
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
+import { _VaSceneViewCtx } from '@vuesri-core/components/scene-view'
 
 export const props = {
+  ..._VaSceneViewCtx.props,
+  
   pointerEvents: {
     type: String as PropType<'none'|'auto'>,
     default: 'none',
   },
 
   /**
-   * 视图双向同步
+   * @description
+   * 选择单项或双向同步
    */
   synchronization: {
     type: String as PropType<'one-way'|'two-way'>,

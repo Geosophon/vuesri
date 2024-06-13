@@ -3,9 +3,14 @@ import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaDerivedSceneView } from '@vuesri-core/components/derived-scene-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
+
+const viewOptions:__esri.MapViewProperties = {
+  zoom: 10,
+  center: [116.46, 39.92],
+}
 </script>
 <template>
-  <VaMapView>
+  <VaMapView :default-options="viewOptions">
     <template #before>
       <VaDerivedSceneView
         :pointer-events="'auto'"

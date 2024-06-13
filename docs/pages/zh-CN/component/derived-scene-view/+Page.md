@@ -14,4 +14,11 @@ DerivedSceneView
 derived-scene-view/basic
 :::
 
-## DerivedSceneView 其他
+## DerivedSceneView Props
+
+:::props
+derived-scene-view/src/ctx
+>>>before
+|[SceneView](../scene-view/+Page.md#sceneview-props)| - | - | - |
+>>>
+:::

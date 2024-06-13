@@ -1,5 +1,6 @@
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
+import { bindPropsFactory } from '@vunk/core/shared/utils-vue'
 
 export const props = {
   defaultOptions: {
@@ -11,6 +12,8 @@ export const props = {
     default: '',
   },
 }
+
+export const createBindProps = bindPropsFactory(props)
 
 export const emits = {
   load: (e: LoadEvent) => e,
