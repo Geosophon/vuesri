@@ -21,6 +21,10 @@
       {
         "link": "/derived-scene-view",
         "text": "DerivedSceneView"
+      },
+      {
+        "link": "/derived-map-view",
+        "text": "DerivedMapView"
       }
     ]
   },

@@ -1,6 +1,7 @@
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
 import { _ViewEventsCtx } from '@vuesri-core/components/view'
+import { bindPropsFactory } from '@vunk/core/shared/utils-vue'
 export const props = {
   ..._ViewEventsCtx.props,
   /**
@@ -18,6 +19,9 @@ export const props = {
     default: '',
   },
 }
+
+export const createBindProps = bindPropsFactory(props)
+
 
 export const emits = {
   ..._ViewEventsCtx.emits,

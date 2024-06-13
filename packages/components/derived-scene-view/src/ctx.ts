@@ -5,6 +5,9 @@ import { _VaSceneViewCtx } from '@vuesri-core/components/scene-view'
 export const props = {
   ..._VaSceneViewCtx.props,
   
+  /**
+   * @property 
+   */
   pointerEvents: {
     type: String as PropType<'none'|'auto'>,
     default: 'none',

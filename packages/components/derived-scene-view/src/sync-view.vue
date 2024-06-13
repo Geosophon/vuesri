@@ -1,40 +1,11 @@
 <script lang="ts" setup>
 import { useParentView, useView } from '@vuesri-core/composables'
 import { computed, onBeforeUnmount, PropType } from 'vue'
-import { ToggleHandler } from '@vunk/shared/class'
 import { AnyFunc } from '@vunk/core'
+import { _ViewUtils } from '@vuesri-core/components/view'
 
-const syncInitSymbol = '__va_derived_scene_vie_sync_init__'
+const syncInitSymbol = '__va_derived_scene_view_sync_init__'
 type AllowedView = __esri.SceneView | __esri.MapView
-
-
-class ViewpointSyncHandler extends ToggleHandler {
-  originView: AllowedView
-  targetView: AllowedView
-  handler: __esri.WatchHandle | null
-  constructor (
-    originView: AllowedView, 
-    targetView: AllowedView,
-  ) {
-    super()
-    this.originView = originView
-    this.targetView = targetView
-  }
-  add () {
-    if (this.handler) {
-      return
-    }
-    this.handler = this.originView.watch(
-      'viewpoint', (newValue) => {
-        this.targetView.viewpoint = newValue
-      },
-    )
-    this.removeHandler = () => {
-      this.handler?.remove()
-      this.handler = null
-    }
-  }
-}
 
 const props = defineProps({
   synchronization: {
@@ -42,6 +13,8 @@ const props = defineProps({
     default: 'one-way',
   },
 })
+
+const ViewpointSyncHandler = _ViewUtils.ViewpointSyncHandler
 
 const pView = useParentView() as AllowedView & {
   [syncInitSymbol]: Map<AllowedView, AnyFunc>
@@ -115,10 +88,6 @@ if (isTwoWay.value) {
     })
 
   })
-
-
-
-
 
   onBeforeUnmount(() => {
     cHandler.remove()
