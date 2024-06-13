@@ -11,9 +11,9 @@ const retriesSymbol = '__va_media_layer_retries'
 
 const layerViewRef = shallowRef<__esri.LayerView>()
 const handles:__esri.Handle[] = []
-const retryHandles = new Map<
+const retryMap = new WeakMap<
   __esri.MediaElement,
-  __esri.WatchHandle
+  Promise<boolean>
 >()
 
 
@@ -46,9 +46,7 @@ type RealMediaElement = __esri.MediaElement & {
 if (source instanceof LocalMediaElementSource) {
   initRetryWatcher(source.elements)
   source.elements.on('change', () => {
-    setTimeout(() => {
-      initRetryWatcher(source.elements)
-    }, 600)
+    initRetryWatcher(source.elements)
   })
 }
 
@@ -58,45 +56,41 @@ function initRetryWatcher (
   elements: __esri.Collection<
     __esri.MediaElement
 >) {
-  for (const handle of retryHandles.values()) {
-    handle.remove()
-  }
-  retryHandles.clear()
-
   elements
     .filter((item: RealMediaElement) => {
       return item.loadStatus !== 'loaded'
     })
     .forEach((item: RealMediaElement) => {
-      const currentWatcher = reactiveUtils.watch(
-        () => item.loadStatus,
-        (v) => {
-          if (v !== 'failed') {
-            currentWatcher.remove()
-            retryHandles.delete(item)
-            return
-          }
-          whenUpdated(() => {
-            const theRetry = elements.find((element) => {
-              return element === item
-            })
 
-            if (theRetry && (theRetry[retriesSymbol] ?? 0) < 3) {
-              elements.remove(theRetry)
-              const newElement = cloneMediaElement(theRetry, {
-                [retriesSymbol]: (theRetry[retriesSymbol] ?? 0) + 1,
-              })
-              elements.add(newElement)
-            }
+      if (retryMap.has(item)) {
+        return
+      }
+
+      const retryPromise = reactiveUtils.whenOnce(() => item.loadStatus === 'failed')
+
+      retryMap.set(item, retryPromise)
+
+      retryPromise.then(() => {
+        whenUpdated(() => {
+          const theRetry = elements.find((element) => {
+            return element === item
           })
-       
-        },
-        {
-          once: true,
-        },
-      )
+          if (theRetry && (theRetry[retriesSymbol] ?? 0) < 30) {
+            elements.remove(theRetry)
+            const newElement = cloneMediaElement(theRetry, {
+              [retriesSymbol]: (theRetry[retriesSymbol] ?? 0) + 1,
+              id: theRetry['id'],
+            })
+   
+            setTimeout(() => {
+              elements.add(newElement)
+            }, 1000)
+        
+          }
+        })
+      })
 
-      retryHandles.set(item, currentWatcher)
+   
 
     })
 

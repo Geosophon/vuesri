@@ -146,6 +146,9 @@ export default defineComponent({
           /* end 层级改变了准备删除原有所有的元素 */
 
           const nElements:__esri.MediaElement[] = []
+
+          if (!data.elements) return
+
           for (const element of data.elements) {
             const mediaElement = createMediaElement(
               element,
@@ -167,6 +170,7 @@ export default defineComponent({
           return delElements
         }).then((delElements) => {
           setTimeout(() => {
+            if (!delElements) return
             const { updateRows } = compareArray(
               source.elements.toArray(), 
               delElements, 

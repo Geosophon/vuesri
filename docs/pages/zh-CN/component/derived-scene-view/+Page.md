@@ -8,11 +8,18 @@ lang: zh-CN
 DerivedSceneView
 
 
-## 基础用法
+<!-- ## 基础用法
 
 :::demo 
 derived-scene-view/basic
+::: -->
+
+
+## Swiper
+:::demo
+derived-scene-view/swiper
 :::
+
 
 ## DerivedSceneView Props
 
