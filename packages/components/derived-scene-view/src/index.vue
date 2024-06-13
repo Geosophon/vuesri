@@ -3,12 +3,12 @@ import { props, emits } from './ctx'
 import { defineComponent, provide } from 'vue'
 import { VaSceneView, _VaSceneViewCtx } from '@vuesri-core/components/scene-view'
 import { useView } from '@vuesri-core/composables'
-import SyncView from './sync-view.vue'
+import { ViewSyncViewpoint } from '@vuesri-core/components/view'
 
 export default defineComponent({
   name: 'VaDerivedSceneView',
   components: {
-    SyncView,
+    ViewSyncViewpoint,
     VaSceneView,
   },
   props,
@@ -31,10 +31,12 @@ export default defineComponent({
     :style="{
       'pointer-events': pointerEvents,
     }"
+    @load="$emit('load', $event)"
   >
-    <SyncView
+    <ViewSyncViewpoint
+      :sync-key="'__va_derived_scene_view_sync_init__'"
       :synchronization="synchronization"
-    ></SyncView>
+    ></ViewSyncViewpoint>
     <slot></slot>
   </VaSceneView>
 </template>

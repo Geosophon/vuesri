@@ -5,7 +5,7 @@ export * as __VaDerivedMapView from './src/types'
 VaDerivedMapView.install = (app: App): void => {
   app.component(
     VaDerivedMapView.name || 'VaDerivedMapView',
-    VaDerivedMapView
+    VaDerivedMapView,
   )
 }
 export {

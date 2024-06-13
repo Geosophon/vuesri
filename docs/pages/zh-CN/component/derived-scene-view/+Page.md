@@ -19,6 +19,6 @@ derived-scene-view/basic
 :::props
 derived-scene-view/src/ctx
 >>>before
-|[SceneView](../scene-view/+Page.md#sceneview-props)| - | - | - |
+|[SceneView](./scene-view#sceneview-props)| - | - | - |
 >>>
 :::

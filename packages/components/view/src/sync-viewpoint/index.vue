@@ -2,19 +2,24 @@
 import { useParentView, useView } from '@vuesri-core/composables'
 import { computed, onBeforeUnmount, PropType } from 'vue'
 import { AnyFunc } from '@vunk/core'
-import { _ViewUtils } from '@vuesri-core/components/view'
+import { ViewpointSyncHandler } from './utils'
 
-const syncInitSymbol = '__va_derived_scene_view_sync_init__'
+
 type AllowedView = __esri.SceneView | __esri.MapView
 
 const props = defineProps({
+  syncKey: {
+    type: String,
+    default: '__va_derived_view_sync_init__',
+  },
   synchronization: {
     type: String as PropType<'one-way'|'two-way'>,
     default: 'one-way',
   },
 })
 
-const ViewpointSyncHandler = _ViewUtils.ViewpointSyncHandler
+const syncInitSymbol = props.syncKey as '__va_derived_view_sync_init__'
+
 
 const pView = useParentView() as AllowedView & {
   [syncInitSymbol]: Map<AllowedView, AnyFunc>
@@ -23,7 +28,7 @@ if (!pView[syncInitSymbol]) {
   pView[syncInitSymbol] = new Map()
 }
 
-const cView = useView() as __esri.SceneView
+const cView = useView() as AllowedView
 const pViewWatcher = new ViewpointSyncHandler(pView, cView)
 const cViewWatcher = new ViewpointSyncHandler(cView, pView)
 

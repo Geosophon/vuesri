@@ -14,4 +14,13 @@ DerivedMapView
 derived-map-view/basic
 :::
 
-## DerivedMapView 其他
+## DerivedMapView Props
+
+
+:::props
+derived-scene-view/src/ctx
+>>>before
+|[MapView](./map-view#mapview-props)| - | - | - |
+>>>
+:::
+
