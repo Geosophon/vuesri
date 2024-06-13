@@ -15,6 +15,7 @@ export default defineComponent({
   emits,
   setup () {
     const pView = useView() as __esri.SceneView | __esri.MapView
+  
     provide('vaParentView', pView)
     return { }
   },

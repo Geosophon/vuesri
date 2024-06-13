@@ -5,7 +5,7 @@ import { VaDerivedSceneView } from '@vuesri-core/components/derived-scene-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 </script>
 <template>
-  <VaSceneView>
+  <VaMapView>
     <template #before>
       <VaDerivedSceneView
         :pointer-events="'auto'"
@@ -41,5 +41,5 @@ import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
         ></VaTdtBasemap>
       </VaDerivedSceneView>
     </template>
-  </VaSceneView>
+  </VaMapView>
 </template>
