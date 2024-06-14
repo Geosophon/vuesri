@@ -8,16 +8,16 @@ lang: zh-CN
 DerivedSceneView
 
 
-<!-- ## 基础用法
+## 基础用法
 
 :::demo 
 derived-scene-view/basic
-::: -->
+:::
 
 
-## Swiper
+## Swipe
 :::demo
-derived-scene-view/swiper
+derived-scene-view/swipe
 :::
 
 

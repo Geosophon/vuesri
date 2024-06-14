@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaDerivedSceneView } from '@vuesri-core/components/derived-scene-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'

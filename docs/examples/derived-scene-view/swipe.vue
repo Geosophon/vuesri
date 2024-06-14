@@ -1,0 +1,65 @@
+<script lang="ts" setup>
+import { VaSceneView } from '@vuesri-core/components/scene-view'
+import { VaDerivedSceneView } from '@vuesri-core/components/derived-scene-view'
+import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
+import { AnyFunc, VkAsyncTeleport, VkSwipe } from '@vunk/core'
+import { useDeferred } from '@vunk/core/composables'
+
+const otherSwipeItemDef = useDeferred<HTMLDivElement>()
+const getSwipeNode: AnyFunc = (e: {
+  $el: HTMLDivElement
+}) => {
+  const bottomItem = e.$el.querySelector('.vk-swipe-item.is-bottom') as HTMLDivElement
+  if (bottomItem) {
+    otherSwipeItemDef.resolve(bottomItem)
+  }
+}
+
+const viewOptions:__esri.SceneViewProperties = {
+  zoom: 10,
+  center: [116.46, 39.92],
+}
+</script>
+<template>
+  <VkSwipe :ref="getSwipeNode" class="map-swipe">
+    <!-- 主视图放入 top -->
+    <template #top>
+      <VaSceneView :default-options="viewOptions">
+        <template #before>
+          <!-- 副视图放入 bottom -->
+          <!-- 转移副视图到  .vk-swipe-item.is-bottom -->
+          <VkAsyncTeleport 
+            :await="otherSwipeItemDef.promise"
+            :to="otherSwipeItemDef.value"
+          >
+            <VaDerivedSceneView
+              :pointer-events="'auto'"
+              :synchronization="'two-way'"
+            >
+              <!-- 副视图图层 -->
+              <VaTdtBasemap
+                type="ter_w"
+                :spatial-reference="{
+                  wkid: 3857
+                }"
+              ></VaTdtBasemap>
+            </VaDerivedSceneView>
+          </VkAsyncTeleport>
+        </template>
+
+        <!-- 主视图图层 -->
+        <VaTdtBasemap
+          type="img_w"
+          :spatial-reference="{
+            wkid: 3857
+          }"
+        ></VaTdtBasemap>
+      </VaSceneView>
+    </template>
+  </VkSwipe>
+</template>
+<style scoped>
+.map-swipe {
+  height: 450px;
+}
+</style>
