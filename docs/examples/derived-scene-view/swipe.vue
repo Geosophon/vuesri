@@ -4,6 +4,8 @@ import { VaDerivedSceneView } from '@vuesri-core/components/derived-scene-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { AnyFunc, VkAsyncTeleport, VkSwipe } from '@vunk/core'
 import { useDeferred } from '@vunk/core/composables'
+import { ref } from 'vue'
+
 
 const otherSwipeItemDef = useDeferred<HTMLDivElement>()
 const getSwipeNode: AnyFunc = (e: {
@@ -19,9 +21,23 @@ const viewOptions:__esri.SceneViewProperties = {
   zoom: 10,
   center: [116.46, 39.92],
 }
+const disabled = ref(false)
+
 </script>
 <template>
-  <VkSwipe :ref="getSwipeNode" class="map-swipe">
+  <p>
+    <ElButton
+      @click="disabled = !disabled"
+    >
+      !disabled
+    </ElButton>
+  </p>
+
+  <VkSwipe
+    :ref="getSwipeNode" 
+    class="map-swipe"
+    :disabled="disabled"
+  >
     <!-- 主视图放入 top -->
     <template #top>
       <VaSceneView :default-options="viewOptions">
@@ -75,12 +91,13 @@ const viewOptions:__esri.SceneViewProperties = {
   clip-path: initial;
   pointer-events: none;
 }
-.map-swipe .vk-swipe-item.is-top  .esri-view-user-storage{
+.map-swipe .vk-swipe-item.is-top .esri-view-user-storage,
+.map-swipe .vk-swipe-item.is-top .esri-view-root
+{
   pointer-events: initial;
 }
 /* 颗粒化控制哪些视图被 swipe  */
-.map-swipe .vk-swipe-item.is-top .esri-view-root {
+.map-swipe:not(.is-disabled) .vk-swipe-item.is-top .esri-view-root {
   clip-path: polygon(0 0, var(--vk-swipe-split-left) 0, var(--vk-swipe-split-left) 100%, 0 100%);
-  pointer-events: initial;
 }
 </style>

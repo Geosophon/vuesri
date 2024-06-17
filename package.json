@@ -37,7 +37,7 @@
 		"@vuesri-core/shared": "workspace:*",
 		"@vuesri/core": "workspace:*",
 		"@vueuse/core": "^10.7.1",
-		"@vunk/core": "0.0.0-alpha.123",
+		"@vunk/core": "0.0.0-alpha.124",
 		"@vunk/form": "^1.1.65",
 		"@vunk/skzz": "0.0.0-alpha.110",
 		"element-plus": "npm:element-plus@latest",
