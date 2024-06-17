@@ -86,8 +86,10 @@ const layerLoad: __VaMediaTileLayer.OnLoad = async (e) => {
   const view = e.view as __esri.MapView
   await e.layer.when()
   const fullExtent = e.layer.capabilities.extent
+  console.log(fullExtent)
   await view.when()
-  view.goTo(fullExtent)
+  if (fullExtent)
+    view.goTo(fullExtent)
 }
 
 const currentZoom = ref(0)

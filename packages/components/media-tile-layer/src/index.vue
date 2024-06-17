@@ -1,6 +1,6 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { defineComponent, nextTick, onBeforeUnmount, shallowReactive, shallowRef } from 'vue'
+import { defineComponent, nextTick, onBeforeUnmount, shallowReactive, shallowRef, watch } from 'vue'
 import { VaMediaLayer, __VaMediaLayer , _VaMediaLayerCtx } from '@vuesri-core/components/media-layer'
 import { ExtentAndRotationGeoreference, ImageElement, LocalMediaElementSource } from '@vuesri-core/arcgis/4.24'
 import { reactiveUtils } from '@vuesri-core/arcgis/4.23'
@@ -58,28 +58,36 @@ export default defineComponent({
     const setCurrentQuery = () => {
       currentQuery.LAYER = props.layerName
       currentQuery.SCALE = view.scale
-
       let extent4326 = view.extent
       if (
-        view.extent.spatialReference.wkid === 102100
-      || view.extent.spatialReference.wkid === 3857
+        extent4326 &&
+        (view.extent.spatialReference.wkid === 102100
+        || view.extent.spatialReference.wkid === 3857)
       ) {
         extent4326 = webMercatorUtils.webMercatorToGeographic(view.extent) as __esri.Extent
       }
       const extent = extent4326
 
-      currentQuery.BBOX = new Extent({
-        xmin: extent.xmin,
-        ymin: extent.ymin,
-        xmax: extent.xmax,
-        ymax: extent.ymax,
-        spatialReference: {
-          wkid: 4326,
-        },
-      })
+
+      if (extent)  {
+        currentQuery.BBOX = new Extent({
+          xmin: extent.xmin,
+          ymin: extent.ymin,
+          xmax: extent.xmax,
+          ymax: extent.ymax,
+          spatialReference: {
+            wkid: 4326,
+          },
+        })
+      }
 
       currentQuery.HEIGHT = view.height
       currentQuery.WIDTH = view.width
+
+
+     
+
+
     }
     const stationaryWath = view.watch('stationary', (v) => {
       if (v) {
@@ -113,8 +121,10 @@ export default defineComponent({
     /* end of cache */
 
     function refresh () {
-      setCurrentQuery()
-      read()
+      view.when(() => {
+        setCurrentQuery()
+        read()
+      })
     }
 
     function read () {
@@ -131,7 +141,7 @@ export default defineComponent({
           setRequestInit,
         })
         .then(async (data: RequestTileResponse) => {
-      
+    
           emit('request', data)
           /* 层级改变了准备删除原有所有的元素 */
           const oElements = source.elements.toArray()
@@ -157,7 +167,7 @@ export default defineComponent({
               nElements.push(mediaElement)
             }
           }
-        
+      
 
           if (isZoomChanged) {
             addManyWhenUpdated(nElements)
@@ -180,8 +190,24 @@ export default defineComponent({
             if (layerViewRef.value?.updating) return
             whenUpdated(() => source.elements.removeMany(updateRows))
           }, 400)
+        }).catch(err => {
+          if (err.name === 'AbortError') return
+          console.error(err)
+        
         })
     }
+
+    watch(() => [
+      props.url,
+      props.layerName,
+      props.customParameters,
+      props.headers,
+    ], () => {
+      refresh()
+    }, {
+      immediate: true,
+      deep: true,
+    })
 
 
     function createMediaElement (

@@ -48,10 +48,11 @@ function rCapabilities () {
   props.customParameters, {
     setRequestInit,
   }).then(res => {
-    res.extent = new Extent(res.extent)
+    if (res.extent) {
+      res.extent = new Extent(res.extent)
+    }
     layer.maxScale = res.maxScale
     layer.minScale = res.minScale
-
     layer.capabilities = res
   })
 }
