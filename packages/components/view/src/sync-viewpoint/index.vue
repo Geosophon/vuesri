@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useParentView, useView } from '@vuesri-core/composables'
-import { computed, onBeforeUnmount, PropType } from 'vue'
+import { computed, onBeforeUnmount, onMounted, PropType } from 'vue'
 import { AnyFunc } from '@vunk/core'
 import { ViewpointSyncHandler } from './utils'
 
@@ -33,6 +33,12 @@ const pViewWatcher = new ViewpointSyncHandler(pView, cView)
 const cViewWatcher = new ViewpointSyncHandler(cView, pView)
 
 const isTwoWay = computed(() => props.synchronization === 'two-way')
+
+onMounted(() => {
+  cView.when(() => {
+    cView.viewpoint = pView.viewpoint
+  })
+})
 
 initPViewToCView()
 

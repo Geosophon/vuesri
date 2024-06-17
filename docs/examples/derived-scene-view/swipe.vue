@@ -49,6 +49,7 @@ const disabled = ref(false)
             :to="otherSwipeItemDef.value"
           >
             <VaDerivedSceneView
+              v-if="!disabled"
               :pointer-events="'auto'"
               :synchronization="'two-way'"
             >

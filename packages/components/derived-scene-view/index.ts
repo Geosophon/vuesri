@@ -5,7 +5,7 @@ export * as __VaDerivedSceneView from './src/types'
 VaDerivedSceneView.install = (app: App): void => {
   app.component(
     VaDerivedSceneView.name || 'VaDerivedSceneView',
-    VaDerivedSceneView
+    VaDerivedSceneView,
   )
 }
 export {
