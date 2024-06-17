@@ -11,6 +11,7 @@ const otherSwipeItemDef = useDeferred<HTMLDivElement>()
 const getSwipeNode: AnyFunc = (e: {
   $el: HTMLDivElement
 }) => {
+  if (!e?.$el) return
   const bottomItem = e.$el.querySelector('.vk-swipe-item.is-bottom') as HTMLDivElement
   if (bottomItem) {
     otherSwipeItemDef.resolve(bottomItem)

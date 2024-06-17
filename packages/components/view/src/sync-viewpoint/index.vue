@@ -36,7 +36,7 @@ const isTwoWay = computed(() => props.synchronization === 'two-way')
 
 onMounted(() => {
   cView.when(() => {
-    cView.viewpoint = pView.viewpoint
+    pView.viewpoint && (cView.viewpoint = pView.viewpoint)
   })
 })
 
