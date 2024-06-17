@@ -73,9 +73,14 @@ const viewOptions:__esri.SceneViewProperties = {
 .map-swipe .vk-swipe-item.is-top {
   /* 重写 clip-path， 以便颗粒化控制哪些视图被 swipe */
   clip-path: initial;
+  pointer-events: none;
+}
+.map-swipe .vk-swipe-item.is-top  .esri-view-user-storage{
+  pointer-events: initial;
 }
 /* 颗粒化控制哪些视图被 swipe  */
 .map-swipe .vk-swipe-item.is-top .esri-view-root {
   clip-path: polygon(0 0, var(--vk-swipe-split-left) 0, var(--vk-swipe-split-left) 100%, 0 100%);
+  pointer-events: initial;
 }
 </style>
