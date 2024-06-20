@@ -5,7 +5,7 @@ import { defineComponent, onActivated, onDeactivated, onUnmounted } from 'vue'
 import { sMitter } from '@vuesri-core/shared'
 import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
 import { esriRequest } from '@vuesri-core/arcgis'
-
+import { isCallable } from '@vunk/core/shared/utils-function'
 export default defineComponent({
   name: 'VaWmsLayerOnClick',
   props,
@@ -53,7 +53,11 @@ export default defineComponent({
             HEIGHT: view.height,
             I: Math.round(event.x),
             J: Math.round(event.y),
-    
+            ...(
+              isCallable(props.createQueryParameters) 
+                ? props.createQueryParameters(event) 
+                : {}
+            ),
           },
     
         })

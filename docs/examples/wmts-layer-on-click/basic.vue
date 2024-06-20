@@ -26,33 +26,36 @@ const layerClick: __VaWmtsLayerOnClick.OnClick = (e) => {
 
 </script>
 <template>
-<VaMapView :defaultOptions="{
-  zoom: 2
-}">
-  <VaTdtBasemap 
-    :type="'vec_w'"
-    :anno="false" 
-  
-    :spatial-reference="{
-      wkid: 3857
+  <VaMapView
+    :default-options="{
+      zoom: 2
     }"
-  ></VaTdtBasemap>
+  >
+    <VaTdtBasemap 
+      :type="'vec_w'"
+      :anno="false" 
+  
+      :spatial-reference="{
+        wkid: 3857
+      }"
+    ></VaTdtBasemap>
 
-  <!-- 
+    <!-- 
       :active-layer="{
         id: `${workspace}:${layerName}`,
       }"
 
    -->
-  <VaWmtsLayer 
-    :url="baseWmtsUrl" 
-    :title="'testLayer'"
-    :service-mode="'KVP'"
-    @load="wmtsLayerLoad"
-  >
-    <VaWmtsLayerOnClick
-      @click="layerClick"
-    ></VaWmtsLayerOnClick>
-  </VaWmtsLayer>
-</VaMapView>
+    <VaWmtsLayer 
+      :url="baseWmtsUrl" 
+      :title="'testLayer'"
+      :service-mode="'KVP'"
+
+      @load="wmtsLayerLoad"
+    >
+      <VaWmtsLayerOnClick
+        @click="layerClick"
+      ></VaWmtsLayerOnClick>
+    </VaWmtsLayer>
+  </VaMapView>
 </template>

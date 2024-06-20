@@ -48,40 +48,40 @@ const layerClick:__VaWmsLayerOnClick.OnClick = (e) => {
 
 </script>
 <template>
-<VaSceneView>
-  <template #before>
-    <VkfForm 
-      :formItems="formItems"
-      :data="capabilitiesState"
-      @setData="setData(capabilitiesState, $event)"
-    ></VkfForm>
-  </template>
+  <VaSceneView>
+    <template #before>
+      <VkfForm 
+        :form-items="formItems"
+        :data="capabilitiesState"
+        @set-data="setData(capabilitiesState, $event)"
+      ></VkfForm>
+    </template>
 
-  <VaTdtBasemap 
-    :type="'vec_c'"
-    :anno="false" 
-    :spatial-reference="{
-      wkid: 4490
-    }"
-  ></VaTdtBasemap>
+    <VaTdtBasemap 
+      :type="'vec_c'"
+      :anno="false" 
+      :spatial-reference="{
+        wkid: 4490
+      }"
+    ></VaTdtBasemap>
 
-  <VaWmsLayer
-    :url="geoserver + '/ows'"
-    @load="layerLoad"
-    :sublayers="[
-      {
-        name: capabilitiesState.name,
-        queryable: true,
-        popupEnabled: true,
-      }
-    ]"
-  >
+    <VaWmsLayer
+      :url="geoserver + '/ows'"
+      :sublayers="[
+        {
+          name: capabilitiesState.name,
+          queryable: true,
+          popupEnabled: true,
+        }
+      ]"
+      @load="layerLoad"
+    >
       <VaWmsLayerOnClick
         :extras="['pub:world_background']"
+
         @click="layerClick"
       >
       </VaWmsLayerOnClick>
-  </VaWmsLayer>
-
-</VaSceneView>
+    </VaWmsLayer>
+  </VaSceneView>
 </template>
