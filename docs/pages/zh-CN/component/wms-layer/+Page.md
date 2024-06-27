@@ -9,7 +9,7 @@ lang: zh-CN
 
 
 
-## 基础用法
+<!-- ## 基础用法
 
 :::demo 
 wms-layer/basic
@@ -34,7 +34,13 @@ wms-layer/cql_filter/index
 
 :::demo
 wms-layer/sublayers
+::: -->
+
+## Supermap
+:::demo
+wms-layer/supermap/index
 :::
+
 
 ## WmsLayer Http Params 
 

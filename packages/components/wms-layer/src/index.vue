@@ -7,8 +7,8 @@ import { _VaLayerUse } from '@vuesri-core/components/layer'
 import { Layer, ResourceInfoLayer } from './types'
 export default defineComponent({
   name: 'VaWmsLayer',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView()
     const map = view.map
@@ -51,6 +51,7 @@ export default defineComponent({
      * 这里需要手动添加
      */
     function setInfoToSublayer () {
+      console.log('setInfoToSublayer', layer.resourceInfo)
       if (props.sublayers?.length && layer.resourceInfo) {
 
         const layerReflect = layer.resourceInfo.layers.reduce((acc, layer) => {
@@ -58,10 +59,15 @@ export default defineComponent({
           return acc
         }, {} as Record<string, ResourceInfoLayer>)
 
+        const layerReflectByTitle = layer.resourceInfo.layers.reduce((acc, layer) => {
+          acc[layer.title] = layer
+          return acc
+        }, {} as Record<string, ResourceInfoLayer>)
+
 
         layer.sublayers.forEach((sublayer) => {
        
-          let name = sublayer.name
+          let name =  sublayer.name
           if (name.includes(':')) {
             name = name.split(':')[1]
           }
@@ -78,6 +84,16 @@ export default defineComponent({
               sublayer.fullExtent = new Extent(layerInfo.extent)
             )
 
+          }
+
+          const layerInfoByTitle = layerReflectByTitle[name]
+
+          if (layerInfoByTitle) {
+            sublayer.maxScale || (sublayer.maxScale = layerInfoByTitle.maxScale)
+            sublayer.minScale || (sublayer.minScale = layerInfoByTitle.minScale)
+            sublayer.fullExtent || (
+              sublayer.fullExtent = new Extent(layerInfoByTitle.extent)
+            )
           }
         })
       }

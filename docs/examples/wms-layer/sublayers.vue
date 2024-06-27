@@ -26,22 +26,21 @@ const layerLoad: __VaWmsLayer.OnLoad = async (e) => {
 }
 </script>
 <template>
-<VaMapView>
-  <VaTdtBasemap 
-    :type="'vec_c'"
-    :anno="false" 
-  ></VaTdtBasemap>
+  <VaMapView>
+    <VaTdtBasemap 
+      :type="'vec_c'"
+      :anno="false" 
+    ></VaTdtBasemap>
 
-  <VaWmsLayer
-    :url="url"
-    :sublayers="[
-      {
-        name: `${workspace}:${layerName}`,
-      }
-    ]"
-    @load="layerLoad"
-  >
-  </VaWmsLayer>
-
-</VaMapView>
+    <VaWmsLayer
+      :url="url"
+      :sublayers="[
+        {
+          name: `${workspace}:${layerName}`,
+        }
+      ]"
+      @load="layerLoad"
+    >
+    </VaWmsLayer>
+  </VaMapView>
 </template>
