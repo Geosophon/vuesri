@@ -54,5 +54,7 @@ export default defineComponent({
   <VaWebTileLayer
     :default-options="defaultOptions"
     @load="layerLoad"
-  ></VaWebTileLayer>
+  >
+    <slot></slot>
+  </VaWebTileLayer>
 </template>
