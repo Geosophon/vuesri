@@ -75,7 +75,7 @@ function initRetryWatcher (
           const theRetry = elements.find((element) => {
             return element === item
           })
-          if (theRetry && (theRetry[retriesSymbol] ?? 0) < 30) {
+          if (theRetry && (theRetry[retriesSymbol] ?? 0) < 5) {
             elements.remove(theRetry)
             const newElement = cloneMediaElement(theRetry, {
               [retriesSymbol]: (theRetry[retriesSymbol] ?? 0) + 1,
