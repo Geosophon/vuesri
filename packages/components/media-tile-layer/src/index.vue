@@ -1,7 +1,7 @@
 <script lang="ts">
 import { props, emits } from './ctx'
 import { defineComponent, nextTick, onBeforeUnmount, shallowReactive, shallowRef, watch } from 'vue'
-import { VaMediaLayer, __VaMediaLayer , _VaMediaLayerCtx } from '@vuesri-core/components/media-layer'
+import { VaMediaLayer, __VaMediaLayer, _VaMediaLayerCtx } from '@vuesri-core/components/media-layer'
 import { ExtentAndRotationGeoreference, ImageElement, LocalMediaElementSource } from '@vuesri-core/arcgis/4.24'
 import { reactiveUtils } from '@vuesri-core/arcgis/4.23'
 import { useView } from '@vuesri-core/composables'

@@ -5,7 +5,7 @@ export * as __VaMediaTileLayer from './src/types'
 VaMediaTileLayer.install = (app: App): void => {
   app.component(
     VaMediaTileLayer.name || 'VaMediaTileLayer',
-    VaMediaTileLayer
+    VaMediaTileLayer,
   )
 }
 export {
