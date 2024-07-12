@@ -1,6 +1,6 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { defineComponent } from 'vue'
+import { defineComponent, onBeforeUnmount } from 'vue'
 import { AreaMeasurement3D } from '@vuesri-core/arcgis'
 import { _VaViewUiUse } from '@vuesri-core/components/view-ui'
 import { useSetVisible } from '@vuesri-core/composables/attrs'
@@ -15,10 +15,15 @@ export default defineComponent({
       view,
       ...props.defaultOptions,
     })
+    onBeforeUnmount(() => {
+      areaMeasurement3dUi.destroy()
+    })
 
     _VaViewUiUse.useAddUi(view.ui, areaMeasurement3dUi, props)
     
     useSetVisible(areaMeasurement3dUi, props)
+
+  
     
     emit('load', {
       ui: areaMeasurement3dUi,
