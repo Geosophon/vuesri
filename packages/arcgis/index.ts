@@ -84,6 +84,8 @@ import ElevationLayer from 'esri/layers/ElevationLayer'
 import { union } from 'esri/geometry/geometryEngine'
 import Renderer from 'esri/renderers/Renderer'
 import * as webMercatorUtils from 'esri/geometry/support/webMercatorUtils'
+import DirectLineMeasurement3D from 'esri/widgets/DirectLineMeasurement3D'
+
 
 
 
@@ -160,5 +162,6 @@ export {
   union,
   Renderer,
   webMercatorUtils,
+  DirectLineMeasurement3D,
 }
 

@@ -231,6 +231,10 @@
       {
         "link": "/area-measurement-3d",
         "text": "AreaMeasurement3d"
+      },
+      {
+        "link": "/direct-line-measurement-3d",
+        "text": "DirectLineMeasurement3d"
       }
     ]
   },
