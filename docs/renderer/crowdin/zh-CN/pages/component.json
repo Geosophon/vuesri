@@ -235,6 +235,10 @@
       {
         "link": "/direct-line-measurement-3d",
         "text": "DirectLineMeasurement3d"
+      },
+      {
+        "link": "/sketch-view-model",
+        "text": "SketchViewModel"
       }
     ]
   },

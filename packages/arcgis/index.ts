@@ -85,6 +85,7 @@ import { union } from 'esri/geometry/geometryEngine'
 import Renderer from 'esri/renderers/Renderer'
 import * as webMercatorUtils from 'esri/geometry/support/webMercatorUtils'
 import DirectLineMeasurement3D from 'esri/widgets/DirectLineMeasurement3D'
+import SketchViewModel from 'esri/widgets/Sketch/SketchViewModel'
 
 
 
@@ -163,5 +164,6 @@ export {
   Renderer,
   webMercatorUtils,
   DirectLineMeasurement3D,
+  SketchViewModel,
 }
 

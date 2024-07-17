@@ -5,3 +5,5 @@ export * from './layers'
 export * from './useGraphic'
 export * from './usePopupTemplate'
 export * from './ui'
+
+export * from './useSketchViewModel'
