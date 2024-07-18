@@ -266,5 +266,14 @@
         "text": "WmtsLayerOnClick"
       }
     ]
+  },
+  "sketch": {
+    "text": "Sketch 绘制",
+    "children": [
+      {
+        "link": "/create-circle",
+        "text": "CreateCircle"
+      }
+    ]
   }
 }

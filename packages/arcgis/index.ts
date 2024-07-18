@@ -87,6 +87,7 @@ import * as webMercatorUtils from 'esri/geometry/support/webMercatorUtils'
 import DirectLineMeasurement3D from 'esri/widgets/DirectLineMeasurement3D'
 import SketchViewModel from 'esri/widgets/Sketch/SketchViewModel'
 
+import Circle from 'esri/geometry/Circle'
 
 
 
@@ -165,5 +166,6 @@ export {
   webMercatorUtils,
   DirectLineMeasurement3D,
   SketchViewModel,
+  Circle,
 }
 
