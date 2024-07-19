@@ -90,6 +90,7 @@ import SketchViewModel from 'esri/widgets/Sketch/SketchViewModel'
 import Circle from 'esri/geometry/Circle'
 
 
+import * as geometryEngine from 'esri/geometry/geometryEngine'
 
 
 
@@ -167,5 +168,6 @@ export {
   DirectLineMeasurement3D,
   SketchViewModel,
   Circle,
+  geometryEngine,
 }
 

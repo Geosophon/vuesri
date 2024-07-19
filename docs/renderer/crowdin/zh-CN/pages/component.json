@@ -273,6 +273,10 @@
       {
         "link": "/create-circle",
         "text": "CreateCircle"
+      },
+      {
+        "link": "/update-circle",
+        "text": "UpdateCircle"
       }
     ]
   }
