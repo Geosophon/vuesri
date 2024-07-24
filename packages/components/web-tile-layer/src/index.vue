@@ -7,8 +7,8 @@ import { WebTileLayer } from '@vuesri-core/arcgis'
 
 export default defineComponent({
   name: 'VaWebTileLayer',
-  emits,
   props,
+  emits,
   setup (props, { emit, slots }) {
     const view = useView()
     const map = view.map

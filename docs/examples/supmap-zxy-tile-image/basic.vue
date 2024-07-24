@@ -6,8 +6,13 @@ import { VaSupmapZxyTileImage } from '@vuesri-core/components/supmap-zxy-tile-im
 import { Point } from '@vuesri-core/arcgis'
 import { VkfForm, __VkfForm } from '@vunk/form'
 import { setData } from '@vunk/core'
+import { VaTdtWebTileLayer } from '@vuesri-core/components/tdt-web-tile-layer'
+
+
 
 const url = 'https://iserver.supermap.io' + '/iserver/services/map-china400/rest/maps/China/zxyTileImage'
+
+
 
 const formData = reactive({
   url: url,
@@ -63,20 +68,22 @@ const viewOptions:__esri.SceneViewProperties = {
       :spatial-reference="{
         wkid: 3857
       }"
+      :anno="false"
     ></VaTdtBasemap>
 
     <VaSupmapZxyTileImage
       :url="formData.url"
       :transparent="formData.transparent"
       :format="formData.format"
+      :opacity=".8"
     >
     </VaSupmapZxyTileImage>
 
-    <!-- <VaTdtWebTileLayer
+    <VaTdtWebTileLayer
       :type="'cta_w'"
       :spatial-reference="{
         wkid: 3857
       }"
-    ></VaTdtWebTileLayer> -->
+    ></VaTdtWebTileLayer>
   </VaSceneView>
 </template>

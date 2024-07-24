@@ -17,11 +17,25 @@ export default defineComponent({
 
     const urlTemplate = computed(() => {
       const url = new URL(props.url)
+      url.pathname += `.${props.format}`
       url.searchParams.set(
         'transparent',  
         props.transparent + '',
       )
-      url.pathname += `/{level}/{col}/{row}.${props.format}`
+
+      url.searchParams.set(
+        'z',  
+        '{level}',
+      )
+      url.searchParams.set(
+        'x',  
+        '{col}',
+      )
+      url.searchParams.set(
+        'y',  
+        '{row}',
+      )
+      
       return  decodeURIComponent(url.toString())
     })
 
