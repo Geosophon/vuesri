@@ -5,6 +5,23 @@ import { useMediaLayer } from '@vuesri-core/composables'
 import { AnyFunc, NormalObject } from '@vunk/core'
 import { onUnmounted, shallowRef } from 'vue'
 
+
+const props = defineProps({
+  /* 尝试次数 */
+  retryTimes: {
+    type: Number,
+    default: 5,
+  },
+  /**
+   * @description: 重试间隔时间
+   */
+  retryInterval: {
+    type: Number,
+    default: 1000,
+  },
+  
+})
+
 const layer = useMediaLayer()
 const source = layer.source
 const retriesSymbol = '__va_media_layer_retries'
@@ -75,7 +92,7 @@ function initRetryWatcher (
           const theRetry = elements.find((element) => {
             return element === item
           })
-          if (theRetry && (theRetry[retriesSymbol] ?? 0) < 5) {
+          if (theRetry && (theRetry[retriesSymbol] ?? 0) < props.retryTimes) {
             elements.remove(theRetry)
             const newElement = cloneMediaElement(theRetry, {
               [retriesSymbol]: (theRetry[retriesSymbol] ?? 0) + 1,
@@ -84,7 +101,7 @@ function initRetryWatcher (
    
             setTimeout(() => {
               elements.add(newElement)
-            }, 1000)
+            }, props.retryInterval)
         
           }
         })

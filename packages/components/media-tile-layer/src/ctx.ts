@@ -58,6 +58,20 @@ export const props = {
       },
     }),
   },
+
+  /* 尝试次数 */
+  retryTimes: {
+    type: Number,
+    default: 5,
+  },
+  /**
+     * @description: 重试间隔时间
+     */
+  retryInterval: {
+    type: Number,
+    default: 1000,
+  },
+
 }
 
 export const emits = {

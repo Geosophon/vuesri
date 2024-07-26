@@ -248,6 +248,8 @@ export default defineComponent({
 <template>
   <VaMediaLayer
     :source="source"
+    :retry-times="retryTimes"
+    :retry-interval="retryInterval"
     @load="layerLoad"
     v-on="layerEmits"
   >
