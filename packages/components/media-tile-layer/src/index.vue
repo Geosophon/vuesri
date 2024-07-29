@@ -97,14 +97,14 @@ export default defineComponent({
     handles.add(stationaryWath)
   
     // 监听地图拖拽事件
-    const throttleRefresh = throttle(refresh, 800)
-    const dragOn = view.on('drag', () => {
-      throttleRefresh()
-    })
-    handles.add(dragOn)
-    onBeforeUnmount(() => {
-      handles.removeAll()
-    })
+    // const throttleRefresh = throttle(refresh, 800)
+    // const dragOn = view.on('drag', () => {
+    //   throttleRefresh()
+    // })
+    // handles.add(dragOn)
+    // onBeforeUnmount(() => {
+    //   handles.removeAll()
+    // })
     /* end of query */
 
     /* cache */
