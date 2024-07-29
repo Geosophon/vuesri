@@ -102,9 +102,10 @@ export default defineComponent({
     //   throttleRefresh()
     // })
     // handles.add(dragOn)
-    // onBeforeUnmount(() => {
-    //   handles.removeAll()
-    // })
+    
+    onBeforeUnmount(() => {
+      handles.removeAll()
+    })
     /* end of query */
 
     /* cache */
