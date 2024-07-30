@@ -58,7 +58,9 @@ export default defineComponent({
       :token="token"
       :title="'tdt_web_tile_layer'"
     >
-      <VaBasemapBaseLayers />
+      <VaBasemapBaseLayers 
+        :keep-alive="keepAlive"
+      />
     </VaTdtWebTileLayer>
 
     <!-- anno -->
@@ -73,7 +75,9 @@ export default defineComponent({
       :default-options="webTileLayerOptions"
       :title="'tdt_web_tile_layer_anno'"
     >
-      <VaBasemapBaseLayers />
+      <VaBasemapBaseLayers
+        :keep-alive="keepAlive"
+      />
     </VaTdtWebTileLayer>
     
     <slot></slot>

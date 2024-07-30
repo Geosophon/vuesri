@@ -14,11 +14,13 @@ export function useAddLayer (map:
     index?: number
     orphan?: boolean
     indexTopping?: boolean
+    keepAlive?: boolean
 }): void
 export function useAddLayer (map: __esri.Collection<__esri.Sublayer>, layer: __esri.Sublayer, props: {
   index?: number
   orphan?: boolean
   indexTopping?: boolean
+  keepAlive?: boolean
 }): void
 export function useAddLayer (map, layer, props) {
   const getLayers = ():__esri.Layer[] => {
@@ -55,6 +57,9 @@ export function useAddLayer (map, layer, props) {
   })
 
   onUnmounted(() => {
+    if (props.keepAlive) {
+      return
+    }
     map.remove(layer)
   })
 
