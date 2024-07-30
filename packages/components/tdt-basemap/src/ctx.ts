@@ -40,6 +40,15 @@ export const props = {
     type: Object as PropType<__esri.WebTileLayerProperties>,
     default: () => ({} as __esri.WebTileLayerProperties),
   },
+
+  /**
+   * @description
+   * if true, 组件卸载时底图不会还原
+   */
+  keepAlive: {
+    type: Boolean,
+    default: false,
+  }
 }
 
 export const emits = {
