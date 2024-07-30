@@ -231,6 +231,14 @@
       {
         "link": "/area-measurement-3d",
         "text": "AreaMeasurement3d"
+      },
+      {
+        "link": "/direct-line-measurement-3d",
+        "text": "DirectLineMeasurement3d"
+      },
+      {
+        "link": "/sketch-view-model",
+        "text": "SketchViewModel"
       }
     ]
   },
@@ -256,6 +264,19 @@
       {
         "link": "/wmts-layer-on-click",
         "text": "WmtsLayerOnClick"
+      }
+    ]
+  },
+  "sketch": {
+    "text": "Sketch 绘制",
+    "children": [
+      {
+        "link": "/create-circle",
+        "text": "CreateCircle"
+      },
+      {
+        "link": "/update-circle",
+        "text": "UpdateCircle"
       }
     ]
   }

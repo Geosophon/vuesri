@@ -1,7 +1,7 @@
 <script lang="ts">
 import { props, emits } from './ctx'
 import { defineComponent, nextTick, onBeforeUnmount, shallowReactive, shallowRef, watch } from 'vue'
-import { VaMediaLayer, __VaMediaLayer , _VaMediaLayerCtx } from '@vuesri-core/components/media-layer'
+import { VaMediaLayer, __VaMediaLayer, _VaMediaLayerCtx } from '@vuesri-core/components/media-layer'
 import { ExtentAndRotationGeoreference, ImageElement, LocalMediaElementSource } from '@vuesri-core/arcgis/4.24'
 import { reactiveUtils } from '@vuesri-core/arcgis/4.23'
 import { useView } from '@vuesri-core/composables'
@@ -97,11 +97,12 @@ export default defineComponent({
     handles.add(stationaryWath)
   
     // 监听地图拖拽事件
-    const throttleRefresh = throttle(refresh, 800)
-    const dragOn = view.on('drag', () => {
-      throttleRefresh()
-    })
-    handles.add(dragOn)
+    // const throttleRefresh = throttle(refresh, 800)
+    // const dragOn = view.on('drag', () => {
+    //   throttleRefresh()
+    // })
+    // handles.add(dragOn)
+    
     onBeforeUnmount(() => {
       handles.removeAll()
     })
@@ -248,6 +249,8 @@ export default defineComponent({
 <template>
   <VaMediaLayer
     :source="source"
+    :retry-times="retryTimes"
+    :retry-interval="retryInterval"
     @load="layerLoad"
     v-on="layerEmits"
   >

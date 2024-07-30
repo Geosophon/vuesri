@@ -15,10 +15,24 @@ export const props = {
     required: true,
     default: () => ({}),
   },
+
+  /* 尝试次数 */
+  retryTimes: {
+    type: Number,
+    default: 5,
+  },
+  /**
+     * @description: 重试间隔时间
+     */
+  retryInterval: {
+    type: Number,
+    default: 1000,
+  },
+    
 }
 
 export const emits = {
-    // ..._VaLayerHitEventsCtx.emits
+  // ..._VaLayerHitEventsCtx.emits
   load: (e: LoadEvent) => e,
   click: (e: ClickEvent) => e,
   pointerMove: (e: PointerMoveEvent) => e,

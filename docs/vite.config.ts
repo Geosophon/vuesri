@@ -72,7 +72,7 @@ export default defineConfig(async ({ mode }) => {
         },
 
         '^/test-api/.*': {
-          target: 'http://192.168.110.252:10081/zz-mapServer/proxy/mapServer',
+          target: 'http://t1.zjsophon.com:10000/zz/zz-mapServer/proxy/mapServer',
           changeOrigin: true,
 
           rewrite: (path) => path.replace(/^\/test-api/, ''),

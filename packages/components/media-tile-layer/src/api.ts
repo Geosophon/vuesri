@@ -28,7 +28,14 @@ export const fetchMediaTile = async (
       ...customParameters,
     },
     ...options,
-  }) as Promise<RequestTileResponse>
+  }).then((res:RequestTileResponse) => {
+    res.elements.forEach((element) => {
+      element.id = body.LAYER + '_' + element.id
+    })
+
+    return res
+
+  }) 
 }
 
 

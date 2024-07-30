@@ -54,5 +54,8 @@ export default defineComponent({
 
   <slot></slot>
 
-  <MediaTry></MediaTry>
+  <MediaTry
+    :retry-times="retryTimes"
+    :retry-interval="retryInterval"
+  ></MediaTry>
 </template>
