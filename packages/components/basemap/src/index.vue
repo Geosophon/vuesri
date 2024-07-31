@@ -27,6 +27,9 @@ export default defineComponent({
     })
     !props.orphan && (map.basemap = basemap)
     onUnmounted(() => { //还原basemap
+      if (props.keepAlive) {
+        return
+      }
       map.basemap === basemap && (map.basemap = originBasemap)
     })
 

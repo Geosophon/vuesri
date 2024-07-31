@@ -42,6 +42,7 @@ export default defineComponent({
 </script>
 <template>
   <VaBasemap 
+    :keep-alive="keepAlive"
     :orphan="orphan" 
     :thumbnail-url="thumbnailUrl" 
     @load="$emit('load', $event)"

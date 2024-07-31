@@ -22,6 +22,16 @@ export const props = {
     type: String,
     default: '',
   },
+
+
+  /**
+   * @description
+   * if true, 组件卸载时底图不会还原
+   */
+  keepAlive: {
+    type: Boolean,
+    default: false,
+  }
 }
 
 export const emits = {
