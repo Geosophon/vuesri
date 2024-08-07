@@ -25,6 +25,9 @@ web-tile-layer/tile-info
 
 :::demo 
 web-tile-layer/nbmap
+>>>tabs
+[web-tile-layer/nbLayer]
+>>>
 :::
 
 

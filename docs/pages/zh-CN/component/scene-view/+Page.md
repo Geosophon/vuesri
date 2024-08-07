@@ -14,6 +14,13 @@ SceneView
 scene-view/basic
 :::
 
+
+## ViewWhen
+
+:::demo 
+scene-view/view-when
+:::
+
 ## DisableRotation
 
 :::demo 

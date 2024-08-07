@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { VaSceneView, __VaSceneView } from '@vuesri-core/components/scene-view'
+import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { Map } from '@vuesri-core/arcgis'
 
 const map:__esri.Map = new Map({

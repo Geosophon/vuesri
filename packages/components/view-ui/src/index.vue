@@ -5,8 +5,8 @@ import { useView } from '@vuesri-core/shared/use'
 import { useAddUi } from './use'
 export default defineComponent({
   name: 'VaViewUi',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView()
     const viewUiNode = ref<HTMLDivElement>()
