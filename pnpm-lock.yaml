@@ -36,8 +36,8 @@ importers:
         specifier: ^10.7.1
         version: 10.7.1(vue@3.4.14(typescript@5.4.5))
       '@vunk/core':
-        specifier: 0.0.0-alpha.124
-        version: 0.0.0-alpha.124
+        specifier: 1.0.2
+        version: 1.0.2
       '@vunk/form':
         specifier: ^1.1.65
         version: 1.1.65
@@ -2293,11 +2293,11 @@ packages:
   '@vunk/core@0.0.0-alpha.111':
     resolution: {integrity: sha512-37Obs/5ZAUZ7d15ZeY2zOTonhkKlyZFFYGnWSOrQJGjSNPIrDhyFYM4URY9p/4T5WMIUkgpFgnrgsmkWFkARbA==}
 
-  '@vunk/core@0.0.0-alpha.124':
-    resolution: {integrity: sha512-uUd483+oitaYKfPkh4c7JGk4fNL6pGj3r+g3G0BlmK1VlSG7M17u5rZZYxQQzpaVfMJ3LJ20x1fXlem5ZllfkQ==}
-
   '@vunk/core@0.0.0-alpha.130':
     resolution: {integrity: sha512-W2JGM0qpTeIQz311NQyRzN24iYRAZT5p3+eMa7ObU8bujkvDM3ayIrK5Ombzv84DqebjgcH+crphgVOAQ0FvSw==}
+
+  '@vunk/core@1.0.2':
+    resolution: {integrity: sha512-9phM9n4VAB7WJqoVwSA/iF0kYBrFAqvql+MMYXJeicaRjRPjLdVk/RLVpWTQDn0DN+EVgQta72XutPeQowDp7w==}
 
   '@vunk/form@1.1.65':
     resolution: {integrity: sha512-5JGXIXzExgJ9xhTYwoMqee+rtFDSl21/ZEFL0wu2PoOJeQeAoLdmi/ZGPSOxlI/fW5N03/OPLau1EvEXoQzz7w==}
@@ -8620,9 +8620,9 @@ snapshots:
 
   '@vunk/core@0.0.0-alpha.111': {}
 
-  '@vunk/core@0.0.0-alpha.124': {}
-
   '@vunk/core@0.0.0-alpha.130': {}
+
+  '@vunk/core@1.0.2': {}
 
   '@vunk/form@1.1.65':
     dependencies:
