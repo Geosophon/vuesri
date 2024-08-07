@@ -9,6 +9,10 @@ export default defineComponent({
       type: Boolean,
       default: false,
     },
+    index: {
+      type: Number,
+      default: undefined,
+    },
   },
   setup (props) {
     const basemap = useBasemap()
