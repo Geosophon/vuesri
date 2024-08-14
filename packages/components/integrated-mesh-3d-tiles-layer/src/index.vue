@@ -1,6 +1,6 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { defineComponent, watchEffect } from 'vue'
+import { defineComponent, provide, watchEffect } from 'vue'
 import { IntegratedMesh3DTilesLayer } from '@vuesri-core/arcgis/4.29'
 import { useSceneView } from '@vuesri-core/composables'
 import { _VaLayerUse } from '@vuesri-core/components/layer'
@@ -20,7 +20,7 @@ export default defineComponent({
     })
 
     const { interceptorToggle } = useRequestInterceptor({
-      urls: [ 
+      urls: [
         new RegExp(`${props.url.split('/tileset.json')[0]}`),
       ],
       before: (e) => {
@@ -33,12 +33,12 @@ export default defineComponent({
           }
         }
         // headers
-  
-     
+
+
       },
     })
     interceptorToggle.add()
-    
+
     watchEffect(() => {
       layer.url = props.url
     })
@@ -51,12 +51,15 @@ export default defineComponent({
     _VaLayerUse.useAddLayer(map, layer, props)
 
 
+    provide('vaLayer', layer)
+    provide('vaIntegratedMesh3dTilesLayer', layer)
+
 
     emit('load', {
       view, layer,
     })
 
-    
+
 
 
     return {}
