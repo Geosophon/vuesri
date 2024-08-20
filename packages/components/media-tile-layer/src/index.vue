@@ -8,10 +8,10 @@ import { useView } from '@vuesri-core/composables'
 import { Extent, Handles, webMercatorUtils } from '@vuesri-core/arcgis'
 import { RequestTileParams, RequestTileResponse, MediaTile, LoadEvent } from './types'
 import { compareArray } from '@vunk/core/shared/utils-array'
-import { throttle } from 'lodash-es'
 import { fetchMediaTile } from './api'
 import Capabilities from './capabilities.vue'
 import { AnyFunc } from '@vunk/core'
+import { useDeferred } from '@vunk/core/composables'
 
 export default defineComponent({
   name: 'VaMediaTileLayer',
@@ -30,22 +30,22 @@ export default defineComponent({
       elements: [],
     })
     const layerRef = shallowRef<__esri.MediaLayer>()
-    const layerViewRef = shallowRef<__esri.LayerView>()
+    const layerViewDef = useDeferred<__esri.LayerView>()
     const layerLoad: __VaMediaLayer.OnLoad = (e) => {
       e.layer.when(() => {
         layerRef.value = e.layer
       })
       e.layer.on('layerview-create', (e) => {
-        layerViewRef.value = e.layerView
+        layerViewDef.resolve(e.layerView)
       })
       nextTick(() => { // 确保插件已经加载
         emit('load', e as LoadEvent)
       })
     }
-    const whenUpdated = (cb: AnyFunc) => {
-      if (!layerViewRef.value) return
+    const whenUpdated = async (cb: AnyFunc) => {
+      const layerView = await layerViewDef.promise
       reactiveUtils
-        .whenOnce(() => !layerViewRef.value?.updating)
+        .whenOnce(() => !layerView.updating)
         .then(cb)
     }
 
@@ -188,7 +188,7 @@ export default defineComponent({
               'id',
             )
             if (updateRows.length === 0) return
-            if (layerViewRef.value?.updating) return
+            if (layerViewDef.value?.updating) return
             whenUpdated(() => source.elements.removeMany(updateRows))
           }, 400)
         }).catch(err => {
