@@ -14,11 +14,11 @@ GeoserverVectorTileLayer
 geoserver-vector-tile-layer/basic
 ::: -->
 
-## EPSG:4326
+<!-- ## EPSG:4326
 
 :::demo 
 geoserver-vector-tile-layer/epsg4326
-:::
+::: -->
 
 
 <!-- ## EPSG:3857
