@@ -3,19 +3,8 @@ import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { VaVectorTileLayer } from '@vuesri-core/components/vector-tile-layer'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import type { Style } from 'mapbox-gl'
-import { useRequestInterceptor } from '@vuesri-core/composables'
 
 const url = 'https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer'
-const { interceptorToggle } = useRequestInterceptor({
-  urls: [ url ],
-  after (e) {
-    if (e.url === url) {
-      e.data.capabilities = 'TilesOnly'
-      console.log('e.data: ',e.data)
-    } 
-  },
-})
-interceptorToggle.add()
 
 const style = {
   layers: [
@@ -127,7 +116,6 @@ const style = {
     },
   },
 } satisfies Style
-
 
 
 

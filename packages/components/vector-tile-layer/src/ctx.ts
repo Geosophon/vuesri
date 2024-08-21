@@ -31,8 +31,16 @@ export const props = {
     default: () => ({}),
   },
 
+
+  url: {
+    type: String,
+    default: undefined,
+  },
+
+
 }
 
 export const emits = {
   load: (e: LoadEvent) => e,
+
 }

@@ -2,16 +2,8 @@
 import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { VaVectorTileLayer } from '@vuesri-core/components/vector-tile-layer'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
-import type { Style } from 'mapbox-gl'
-import { useRequestInterceptor } from '@vuesri-core/composables'
-import { VaBasemap } from '@vuesri-core/components/basemap'
-import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
-import { VaTdtWebTileLayer } from '@vuesri-core/components/tdt-web-tile-layer'
-import { fullExtent, lods, origin } from '@vuesri-core/shared/config/tile-info/4490'
-import { TileInfo } from '@vuesri-core/arcgis'
 
-
-const url = 'https://api.maptiler.com/maps/basic/style.json?key=pSHUA9sSkNny3iqoWG4P'
+const url = 'https://api.maptiler.com/maps/basic/style.json'
 
 
 </script>
@@ -25,11 +17,9 @@ const url = 'https://api.maptiler.com/maps/basic/style.json?key=pSHUA9sSkNny3iqo
     ></VaTdtBasemap>
 
     <VaVectorTileLayer
-      :default-options="{
-        url: url,
-        customParameters: {
-          key: 'pSHUA9sSkNny3iqoWG4P'
-        }
+      :url="url"
+      :custom-parameters="{
+        key: 'F3BaobpbUFXhXS2bgLD9'
       }"
     >
     </VaVectorTileLayer>
