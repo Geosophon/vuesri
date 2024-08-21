@@ -54,6 +54,7 @@ function rCapabilities () {
     layer.maxScale = res.maxScale
     layer.minScale = res.minScale
     layer.capabilities = res
+    layer.capabilitiesResponse = res
   })
 }
 

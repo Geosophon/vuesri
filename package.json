@@ -40,7 +40,7 @@
 		"@vueuse/core": "^10.7.1",
 		"@vunk/core": "1.0.2",
 		"@vunk/form": "^1.1.65",
-		"@vunk/shared": "^0.5.13",
+		"@vunk/shared": "^0.5.27",
 		"@vunk/skzz": "0.0.0-alpha.110",
 		"element-plus": "npm:element-plus@latest",
 		"mitt": "^3.0.1",
