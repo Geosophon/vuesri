@@ -173,6 +173,10 @@
       {
         "link": "/media-tile-layer",
         "text": "MediaTileLayer"
+      },
+      {
+        "link": "/skzz-vector-tile-layer",
+        "text": "SkzzVectorTileLayer"
       }
     ]
   },

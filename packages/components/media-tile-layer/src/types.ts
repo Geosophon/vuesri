@@ -26,7 +26,7 @@ export interface RequestCapabilitiesParams {
 
 export interface RequestCapabilitiesResponse {
   name: string
-  extent: __esri.ExtentProperties
+  extent: __esri.Extent
   minScale: number
   maxScale: number
   sourceSpatialReference: __esri.SpatialReferenceProperties
@@ -44,7 +44,14 @@ export interface MediaTile {
 
 
 export interface MediaTileLayer extends __esri.MediaLayer {
+
+  /**
+   * @deprecated
+   * please use `capabilitiesResponse` instead
+   */
   capabilities: RequestCapabilitiesResponse
+
+  capabilitiesResponse: RequestCapabilitiesResponse
 }
 
 

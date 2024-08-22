@@ -16,6 +16,7 @@ export default defineComponent({
     const sketchViewModel = new SketchViewModel({
       view: view,
       layer: layer,
+
     })
     watchEffect(() => {
       if (props.layer){
@@ -23,6 +24,7 @@ export default defineComponent({
 
         emit('update:modelValue', [...sketchViewModel.layer.graphics])
       }
+    
     })
 
     provide('vaSketchViewModel', sketchViewModel)

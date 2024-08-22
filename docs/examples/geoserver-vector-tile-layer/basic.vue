@@ -26,9 +26,8 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
 
   setTimeout(() => {
     console.log('e.layer.activeLayer: ', e.layer.activeLayer.tileMatrixSet)
-
+    
     console.log('view.map.basemap.baseLayers.item[0]',view.map.basemap.baseLayers.getItemAt(0))
-
   }, 1000)
 
 

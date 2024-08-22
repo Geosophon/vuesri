@@ -2,6 +2,7 @@ import { _VaLayerCtx } from '@vuesri-core/components/layer'
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
 import { NormalObject } from '@vunk/core'
+import { onEmitsFactory } from '@vunk/core/shared/utils-vue'
 export const props = {
   ..._VaLayerCtx.props,
   /**
@@ -31,8 +32,18 @@ export const props = {
     default: () => ({}),
   },
 
+
+  url: {
+    type: String,
+    default: undefined,
+  },
+
+
 }
 
 export const emits = {
   load: (e: LoadEvent) => e,
 }
+
+export const createOnEmits = onEmitsFactory(emits)
+

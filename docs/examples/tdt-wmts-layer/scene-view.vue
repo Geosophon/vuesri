@@ -33,7 +33,7 @@ const layerLoad:__VaGeojsonLayer.OnLoad = async  (e) => {
   await e.layer.when()
   const view = e.view as __esri.MapView
   view.goTo(e.layer.fullExtent)
-  console.log(e.layer.fullExtent)
+
 }
 
 
