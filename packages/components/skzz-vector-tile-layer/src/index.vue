@@ -7,12 +7,13 @@ import type { Style, AnyLayer } from 'mapbox-gl'
 import { useReloaded } from '@vunk/core/composables'
 import { rCapabilities } from './api'
 import { MvtInfo, SkzzVectorTileLayer } from './types'
-
+import OnClick from './on-click.vue'
 
 export default defineComponent({
   name: 'VaSkzzVectorTileLayer',
   components: {
     VaVectorTileLayer,
+    OnClick,
   },
   props,
   emits,
@@ -120,6 +121,13 @@ export default defineComponent({
     :style="style"
     @load="layerLoad"
   >
+    <OnClick
+      v-if="queryable"
+      :base-url="url"
+      :token="token"
+      :layer-name="layerName"
+      @click="$emit('click', $event)"
+    ></OnClick>
     <slot></slot>
   </VaVectorTileLayer>
 </template>

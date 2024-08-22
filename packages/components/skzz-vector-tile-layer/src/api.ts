@@ -21,10 +21,34 @@ export async function rCapabilities (url: string, query: {
 
     const geometry = geojsonToArcGIS(bbox)
 
+
     const polygon = new Polygon(geometry)
-    
-    ;(data as unknown as MvtInfo).bbox = polygon.extent
+
+
+    ;(data as unknown as MvtInfo).bbox = polygon
+    ;(data as unknown as MvtInfo).fullExtent = polygon.extent
 
     return data as unknown as MvtInfo
+  })
+}
+
+
+export function rFeatureInfo (url: string, query: {
+  layerName: string,
+  token: string,
+  longitude: number,
+  latitude: number,
+}) {
+  return esriRequest(url, {
+    responseType: 'json',
+    headers: {
+      'token': query.token,
+    },
+    query: {
+      layerName: query.layerName,
+      point: `${query.longitude},${query.latitude}`,
+    },
+  }).then((res) => {
+    return res
   })
 }

@@ -1,6 +1,6 @@
 import { PropType } from 'vue'
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
-import { LoadEvent } from './types'
+import { ClickEvent, LoadEvent } from './types'
 
 export const props = {
   ..._VaLayerCtx.props,
@@ -29,8 +29,19 @@ export const props = {
 
   paint: null,
 
+
+  /**
+   * 可查询的
+   */
+  queryable: {
+    type: Boolean,
+    default: false,
+  },
+
 }
 
 export const emits = {
   load: (e: LoadEvent) => e,
+
+  click: (e: ClickEvent) => e,
 }

@@ -1,5 +1,6 @@
 
 import { ReturnVoid } from '@vunk/core'
+import { __VaView } from '@vuesri-core/components/view'
 
 
 export interface SkzzVectorTileLayer extends __esri.VectorTileLayer {
@@ -16,6 +17,13 @@ export type LoadEvent = {
 export type OnLoad = (e:LoadEvent) => ReturnVoid
 
 
+export type ClickEvent =  __VaView.MitterEvents['click'] & {  
+  requestResponse?: __esri.RequestResponse
+}
+
+export type OnClick = (e:ClickEvent) => ReturnVoid
+
+
 export interface MvtInfoBase {
   id: string
   source: string
@@ -26,7 +34,8 @@ export interface MvtInfoRaw extends MvtInfoBase {
   bbox: string
 }
 export interface MvtInfo extends MvtInfoBase { 
-  bbox: __esri.Extent
+  bbox: __esri.Polygon
+  fullExtent: __esri.Extent
 }
 
 export type RequestCapabilitiesResponse = MvtInfo
