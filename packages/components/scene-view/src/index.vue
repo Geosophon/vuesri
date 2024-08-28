@@ -1,6 +1,6 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { computed, defineComponent, onMounted, provide, ref, StyleValue } from 'vue'
+import { computed, defineComponent, onMounted, provide, ref, StyleValue, onUnmounted } from 'vue'
 
 import { SceneView, Map as EsriMap } from '@vuesri-core/arcgis'
 import { sMitter } from '@vuesri-core/shared/symbol'
@@ -40,6 +40,13 @@ export default defineComponent({
       view.container = viewNode.value as HTMLDivElement
       emit('load', { view })
     })
+    
+
+    onUnmounted(() => {
+      view.destroy()
+    })
+
+    
 
     return {
       viewNode,
