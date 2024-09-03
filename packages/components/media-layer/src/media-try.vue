@@ -101,7 +101,9 @@ function initRetryWatcher (
             })
    
             setTimeout(() => {
-              elements.add(newElement)
+              whenUpdated(() => {
+                elements.add(newElement)
+              })
             }, props.retryInterval)
         
           }
