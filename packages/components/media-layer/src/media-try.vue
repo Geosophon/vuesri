@@ -97,23 +97,36 @@ function initRetryWatcher (
           if (theRetry && (theRetry[retriesSymbol] ?? 0) < props.retryTimes) {
             const newElement = cloneMediaElement(theRetry, {
               [retriesSymbol]: (theRetry[retriesSymbol] ?? 0) + 1,
+              image: typeof item['image'] === 'string' ?
+                item['image'] + '?t=' + Date.now() :
+                item['image'],
               id: theRetry['id'],
             }) as RealMediaElement
    
             setTimeout(() => {
-              elements.add(newElement)
+              whenUpdated(() => {
+                elements.add(newElement)
+              })
             }, props.retryInterval)
 
             reactiveUtils
               .whenOnce(() => newElement.loadStatus === 'loaded')
               .then(() => {
-                elements.remove(newElement)
                 Reflect.deleteProperty(item, retriesSymbol)
                 const new2Element = cloneMediaElement(item, {
                   id: item['id'],
+                  image: typeof item['image'] === 'string' ?
+                    item['image'] + '?t=' + Date.now() :
+                    item['image'],
                 })
+
                 setTimeout(() => {
-                  elements.add(new2Element)
+                  whenUpdated(() => {
+                    elements.add(new2Element)
+                  })
+                  setTimeout(() => {
+                    elements.remove(newElement)
+                  }, 400)
                 }, props.retryInterval)
               })
           }
