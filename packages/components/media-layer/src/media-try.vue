@@ -98,23 +98,31 @@ function initRetryWatcher (
             const newElement = cloneMediaElement(theRetry, {
               [retriesSymbol]: (theRetry[retriesSymbol] ?? 0) + 1,
               id: theRetry['id'],
-            })
+            }) as RealMediaElement
    
             setTimeout(() => {
-              whenUpdated(() => {
-                elements.add(newElement)
-              })
+              elements.add(newElement)
             }, props.retryInterval)
-        
+
+            reactiveUtils
+              .whenOnce(() => newElement.loadStatus === 'loaded')
+              .then(() => {
+                elements.remove(newElement)
+                Reflect.deleteProperty(item, retriesSymbol)
+                const new2Element = cloneMediaElement(item, {
+                  id: item['id'],
+                })
+                setTimeout(() => {
+                  elements.add(new2Element)
+                }, props.retryInterval)
+              })
           }
         })
       })
-
-   
-
     })
 
- 
+
+
 }
 
 
@@ -128,7 +136,7 @@ function cloneMediaElement <T extends __esri.MediaElement> (
     instance = new ImageElement({
       image: item.image,
       georeference: item.georeference,
-      animationOptions: item.animationOptions,
+      // animationOptions: item.animationOptions,
       opacity: item.opacity,
     }) as T
 
