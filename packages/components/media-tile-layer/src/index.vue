@@ -23,7 +23,7 @@ export default defineComponent({
   emits,
   setup (props, { emit }) {
     const view = useView() as __esri.SceneView | __esri.MapView
-    const uuid = Math.random().toString(36).substring(2, 9)
+    // const uuid = Math.random().toString(36).substring(2, 9)
     const layerEmits = _VaMediaLayerCtx.createOnEmits(emit, ['load'])
 
     const source = new LocalMediaElementSource({
@@ -122,10 +122,8 @@ export default defineComponent({
     /* end of cache */
 
     function refresh () {
-      view.when(() => {
-        setCurrentQuery()
-        read()
-      })
+      setCurrentQuery()
+      read()
     }
 
     function read () {
@@ -136,8 +134,8 @@ export default defineComponent({
         props.customParameters,
         {
           queue: {
-            id: uuid,
-            mode: 'abort',
+            id: props.layerName,
+            mode: 'wait',
           },
           setRequestInit,
         })
@@ -192,7 +190,7 @@ export default defineComponent({
             whenUpdated(() => source.elements.removeMany(updateRows))
           }, 400)
         }).catch(err => {
-          if (err.name === 'AbortError') return
+          // if (err.name === 'AbortError') return
           console.error(err)
         
         })

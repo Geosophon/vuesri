@@ -52,7 +52,7 @@ const formdata = reactive({
   url: url,
   // 'http://192.168.110.252:10081/zz-mapServer/proxy/mapServer/layer/media',
   layerName: 'SSTD:D20240902-000008-P0',
-  token: '75cc4bfb6dcc9c8f731566b1b6347276',
+  token: '7588be1241649da47dd52847043e4100',
 })
  
 const formItems: __VkfForm.FormItem[] = [
