@@ -5,19 +5,21 @@ import { VaMediaLayer, __VaMediaLayer, _VaMediaLayerCtx } from '@vuesri-core/com
 import { ExtentAndRotationGeoreference, ImageElement, LocalMediaElementSource } from '@vuesri-core/arcgis/4.24'
 import { reactiveUtils } from '@vuesri-core/arcgis/4.23'
 import { useView } from '@vuesri-core/composables'
-import { Extent, Handles, webMercatorUtils } from '@vuesri-core/arcgis'
+import { Extent, Graphic, Handles, SimpleFillSymbol, SimpleRenderer, TextSymbol, webMercatorUtils } from '@vuesri-core/arcgis'
 import { RequestTileParams, RequestTileResponse, MediaTile, LoadEvent } from './types'
 import { compareArray } from '@vunk/core/shared/utils-array'
 import { fetchMediaTile } from './api'
 import Capabilities from './capabilities.vue'
 import { AnyFunc } from '@vunk/core'
 import { useDeferred } from '@vunk/core/composables'
-
+import { VaGraphicsLayer } from '@vuesri-core/components/graphics-layer'
+import { uniqueId, debounce } from 'lodash-es'
 export default defineComponent({
   name: 'VaMediaTileLayer',
   components: {
     VaMediaLayer,
     Capabilities,
+    VaGraphicsLayer,
   },
   props,
   emits,
@@ -126,75 +128,6 @@ export default defineComponent({
       read()
     }
 
-    function read () {
-      if (!props.url) return
-      return fetchMediaTile(
-        props.url,
-        currentQuery, 
-        props.customParameters,
-        {
-          queue: {
-            id: props.layerName,
-            mode: 'wait',
-          },
-          setRequestInit,
-        })
-        .then(async (data: RequestTileResponse) => {
-    
-          emit('request', data)
-          /* 层级改变了准备删除原有所有的元素 */
-          const oElements = source.elements.toArray()
-          let isZoomChanged = false
-          let delElements: __esri.MediaElement[] = []
-          if (data.zoom !== currentSource.zoom) { 
-            isZoomChanged = true
-            // 层级切换了 清除原有元素
-            delElements = oElements
-          }
-          currentSource.zoom = data.zoom
-          /* end 层级改变了准备删除原有所有的元素 */
-
-          const nElements:__esri.MediaElement[] = []
-
-          if (!data.elements) return
-
-          for (const element of data.elements) {
-            const mediaElement = createMediaElement(
-              element,
-            )
-            if (mediaElement) {
-              nElements.push(mediaElement)
-            }
-          }
-      
-
-          if (isZoomChanged) {
-            addManyWhenUpdated(nElements)
-          } else {
-            const { addRows, deleteRows } = compareArray(oElements, nElements, 'id')
-            addManyWhenUpdated(addRows)
-            delElements = deleteRows
-          }
-
-          return delElements
-        }).then((delElements) => {
-          setTimeout(() => {
-            if (!delElements) return
-            const { updateRows } = compareArray(
-              source.elements.toArray(), 
-              delElements, 
-              'id',
-            )
-            if (updateRows.length === 0) return
-            if (layerViewDef.value?.updating) return
-            whenUpdated(() => source.elements.removeMany(updateRows))
-          }, 400)
-        }).catch(err => {
-          // if (err.name === 'AbortError') return
-          console.error(err)
-        
-        })
-    }
 
     watch(() => [
       props.url,
@@ -236,10 +169,144 @@ export default defineComponent({
       }
       return config
     }
+
+
+    /* show geo slot for dev */
+    const geoslotSource = shallowRef<__esri.Graphic[]>([])
+    const addGeoslotSourceGraphics = (tiles: MediaTile[]) => {
+
+      geoslotSource.value = []
+      const geoslotGraphics: __esri.Graphic[] = []
+          
+      tiles.forEach(element => {
+        geoslotGraphics.push(new Graphic({
+          geometry: new Extent({
+            ...element.extent,
+            spatialReference: {
+              wkid: 4326,
+            },
+          }).center,
+          attributes: {
+            id: uniqueId(),
+          },
+          symbol: new TextSymbol({
+            text: element.id.split('_')[1],
+            color: 'red',
+            font: {
+              size: 12,
+              weight: 'bold',
+            },
+      
+          }),
+        }))
+
+        geoslotGraphics.push(new Graphic({
+          geometry: new Extent({
+            ...element.extent,
+            spatialReference: {
+              wkid: 4326,
+            },
+          }),
+          attributes: {
+            id: uniqueId(),
+          },
+          symbol: new SimpleFillSymbol({
+          // 红色边框, 中间透明
+            color: [255, 0, 0, 0],
+            outline: {
+              color: [255, 0, 0, 1],
+              width: 1,
+            },
+          }),
+        }))
+      })
+
+      geoslotSource.value = geoslotGraphics
+      
+
+    }
+    /* end of show geo slot for dev  */
+
+
+    function read () {
+      if (!props.url) return
+      return fetchMediaTile(
+        props.url,
+        currentQuery, 
+        props.customParameters,
+        {
+          queue: {
+            id: props.layerName,
+            mode: 'wait',
+          },
+          setRequestInit,
+        })
+        .then(async (data: RequestTileResponse) => {
+ 
+    
+          emit('request', data)
+          /* 层级改变了准备删除原有所有的元素 */
+          const oElements = source.elements.toArray()
+          let isZoomChanged = false
+          let delElements: __esri.MediaElement[] = []
+          if (data.zoom !== currentSource.zoom) { 
+            isZoomChanged = true
+            // 层级切换了 清除原有元素
+            delElements = oElements
+          }
+          currentSource.zoom = data.zoom
+          /* end 层级改变了准备删除原有所有的元素 */
+
+          const nElements:__esri.MediaElement[] = []
+
+          if (!data.elements) return
+
+          props.showGeoSlot && addGeoslotSourceGraphics(data.elements)
+
+
+          for (const element of data.elements) {
+            const mediaElement = createMediaElement(
+              element,
+            )
+            if (mediaElement) {
+              nElements.push(mediaElement)
+            }
+          }
+
+          if (isZoomChanged) {
+            addManyWhenUpdated(nElements)
+          } else {
+            const { addRows, deleteRows } = compareArray(oElements, nElements, 'id')
+            addManyWhenUpdated(addRows)
+            delElements = deleteRows
+          }
+
+          return delElements
+        }).then((delElements) => {
+          setTimeout(() => {
+            if (!delElements) return
+            const { updateRows } = compareArray(
+              source.elements.toArray(), 
+              delElements, 
+              'id',
+            )
+            if (updateRows.length === 0) return
+            if (layerViewDef.value?.updating) return
+            whenUpdated(() => source.elements.removeMany(updateRows))
+          }, 400)
+        }).catch(err => {
+          // if (err.name === 'AbortError') return
+          console.error(err)
+        
+        })
+    }
+
+
     return {
       layerLoad,
       source,
       layerEmits,
+      geoslotSource,
     }
   },
 })
@@ -259,5 +326,9 @@ export default defineComponent({
       :custom-parameters="customParameters"
     ></Capabilities>
     <slot></slot>
+    <VaGraphicsLayer
+      v-if="showGeoSlot"
+      :graphics="geoslotSource"
+    ></VaGraphicsLayer>
   </VaMediaLayer>
 </template>

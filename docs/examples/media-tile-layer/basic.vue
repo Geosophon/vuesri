@@ -51,8 +51,8 @@ http://192.168.110.252:10081/zz-mapServer/proxy/mapServer/layer/media/elements?S
 const formdata = reactive({
   url: url,
   // 'http://192.168.110.252:10081/zz-mapServer/proxy/mapServer/layer/media',
-  layerName: 'SSTD:D20240902-000008-P0',
-  token: '7588be1241649da47dd52847043e4100',
+  layerName: 'SSTD:D20240822-000259-P0',
+  token: 'ce6373e184cf2df93f486e03a8189cb7',
 })
  
 const formItems: __VkfForm.FormItem[] = [
@@ -137,6 +137,7 @@ const handleClick: __VaMediaTileLayer.OnClick = (e) => {
       :headers="{
         token: formdata.token
       }"
+      :show-geo-slot="true"
       @load="layerLoad"
       @click="handleClick"
       @request="getRequestInfo"
