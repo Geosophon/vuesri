@@ -109,26 +109,26 @@ function initRetryWatcher (
               })
             }, props.retryInterval)
 
-            reactiveUtils
-              .whenOnce(() => newElement.loadStatus === 'loaded')
-              .then(() => {
-                Reflect.deleteProperty(item, retriesSymbol)
-                const new2Element = cloneMediaElement(item, {
-                  id: item['id'],
-                  image: typeof item['image'] === 'string' ?
-                    item['image'] + '?t=' + Date.now() :
-                    item['image'],
-                })
+            // reactiveUtils
+            //   .whenOnce(() => newElement.loadStatus === 'loaded')
+            //   .then(() => {
+            //     Reflect.deleteProperty(item, retriesSymbol)
+            //     const new2Element = cloneMediaElement(item, {
+            //       id: item['id'],
+            //       image: typeof item['image'] === 'string' ?
+            //         item['image'] + '?t=' + Date.now() :
+            //         item['image'],
+            //     })
 
-                setTimeout(() => {
-                  whenUpdated(() => {
-                    elements.add(new2Element)
-                  })
-                  setTimeout(() => {
-                    elements.remove(newElement)
-                  }, 400)
-                }, props.retryInterval)
-              })
+            //     setTimeout(() => {
+            //       whenUpdated(() => {
+            //         elements.add(new2Element)
+            //       })
+            //       setTimeout(() => {
+            //         elements.remove(newElement)
+            //       }, 400)
+            //     }, props.retryInterval)
+            //   })
           }
         })
       })
