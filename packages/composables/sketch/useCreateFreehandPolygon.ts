@@ -1,4 +1,4 @@
-import { Graphic, Handles, Polygon, SimpleFillSymbol } from '@vuesri-core/arcgis'
+import { geometryEngine, Graphic, Handles, Polygon, SimpleFillSymbol } from '@vuesri-core/arcgis'
 import { useView } from '@vuesri-core/composables'
 import { useViewCursorToggle } from '@vuesri-core/composables/style'
 import { MaybeRef, onBeforeUnmount, ref, unref } from 'vue'
@@ -145,7 +145,10 @@ export function useCreateFreehandPolygon (
       return
     }
     const g = new Graphic({
-      geometry: previewGraphic.geometry,
+      geometry: geometryEngine.generalize(
+        previewGraphic.geometry,
+        0.0001,
+      ),
       symbol: symbol,
     })
     // 5. 添加到图层
