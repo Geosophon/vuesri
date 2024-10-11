@@ -281,6 +281,10 @@
       {
         "link": "/update-circle",
         "text": "UpdateCircle"
+      },
+      {
+        "link": "/create-freehand-polygon",
+        "text": "CreateFreehandPolygon"
       }
     ]
   }

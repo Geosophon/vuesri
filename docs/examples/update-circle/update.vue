@@ -11,7 +11,7 @@ const props = defineProps({
 })
 const graphicRef = computed(() => props.graphic)
 
-const { start, complate } = useUpdateCircle(graphicRef)
+const { start, complete } = useUpdateCircle(graphicRef)
 
 </script>
 <template>
@@ -19,7 +19,7 @@ const { start, complate } = useUpdateCircle(graphicRef)
     Start
   </ElButton>
 
-  <ElButton @click="complate">
+  <ElButton @click="complete">
     Complate
   </ElButton>
 </template>

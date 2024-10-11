@@ -1,6 +1,6 @@
 import { Circle, geometryEngine, Graphic, Handles, Point, SimpleMarkerSymbol } from '@vuesri-core/arcgis'
 import { useView } from '@vuesri/core'
-import { MaybeRef, shallowRef, unref } from 'vue'
+import { MaybeRef, onBeforeUnmount, shallowRef, unref } from 'vue'
 
 export const useUpdateCircle = (
   graphic: MaybeRef<__esri.Graphic | undefined>,
@@ -79,7 +79,7 @@ export const useUpdateCircle = (
 
     
 
-    /* disable rotation on sceneView */
+    /* disable drag */
     const dragHandler =  view.on('drag', (event) => {
       currentDragGraphic.value && event.stopPropagation()
     })
@@ -176,16 +176,19 @@ export const useUpdateCircle = (
   }
 
 
-  function complate () {
+  function complete () {
     handles.removeAll()
     view.graphics.remove(centerControlGraphic)
     view.graphics.remove(radiusControlGraphic)
   }
 
+  onBeforeUnmount(complete)
+
+
 
   return {
     start,
-    complate,
+    complete,
     
   }
 
