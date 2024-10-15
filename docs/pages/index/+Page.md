@@ -12,7 +12,7 @@ const BasicSceneView = defineAsyncComponent(() => import('./basic-scene-view.vue
 
 ```shell
 # pnpm or npm or yarn
-$ pnpm install @vunk/core@alpha @vuesri/core @arcgis/core
+$ pnpm install @vunk/core @vuesri/core @arcgis/core
 ```
 
 `@vuersi/core` 依赖了 [@arcgis/core](https://www.npmjs.com/package/@arcgis/core/v/4.28.10)

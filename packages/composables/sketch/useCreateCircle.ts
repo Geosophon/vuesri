@@ -1,7 +1,7 @@
 import { Circle, Graphic, Handles, SimpleFillSymbol, SimpleMarkerSymbol } from '@vuesri-core/arcgis'
 import { useView } from '@vuesri-core/composables'
 import { useViewCursorToggle } from '@vuesri-core/composables/style'
-import { MaybeRef, unref } from 'vue'
+import { MaybeRef, onBeforeUnmount, unref } from 'vue'
 import { ControlPointType } from './const'
 
 export const useCreateCircle = (
@@ -173,6 +173,8 @@ export const useCreateCircle = (
 
 
   }
+
+  onBeforeUnmount(complete)
 
 
   return  {

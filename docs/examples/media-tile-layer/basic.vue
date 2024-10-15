@@ -38,7 +38,7 @@ const extent = new Extent({
 })
 
 
-const url = '/test-api/layer/media'
+const url = 'http://t1.zjsophon.com:10000/zz/zz-mapServer/proxy/mapServer/layer/media'
 // const url = '/layer/media/elements'
 
 const defaultOptions: __esri.MapViewProperties = {
@@ -51,8 +51,8 @@ http://192.168.110.252:10081/zz-mapServer/proxy/mapServer/layer/media/elements?S
 const formdata = reactive({
   url: url,
   // 'http://192.168.110.252:10081/zz-mapServer/proxy/mapServer/layer/media',
-  layerName: 'SSTD:D20240723-000052-P0',
-  token: '8D626FD08BE249ADACEEF8990C8195F5EL47FBSWL3FAH11I',
+  layerName: 'SSTD:D20240822-000259-P0',
+  token: 'ce6373e184cf2df93f486e03a8189cb7',
 })
  
 const formItems: __VkfForm.FormItem[] = [
@@ -119,12 +119,13 @@ const handleClick: __VaMediaTileLayer.OnClick = (e) => {
       </VkfForm>
     </template>
 
-    <VaTdtBasemap
+    <!-- <VaTdtBasemap
       type="vec_c"
       :spatial-reference="{
         wkid: 4490
       }"
-    ></VaTdtBasemap>
+    ></VaTdtBasemap> -->
+    
     <VaMediaTileLayer
       v-if="!updating"
       :url="formdata.url"
@@ -136,6 +137,7 @@ const handleClick: __VaMediaTileLayer.OnClick = (e) => {
       :headers="{
         token: formdata.token
       }"
+      :show-geo-slot="true"
       @load="layerLoad"
       @click="handleClick"
       @request="getRequestInfo"

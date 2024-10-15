@@ -72,6 +72,14 @@ export const props = {
     default: 1000,
   },
 
+  /**
+   * show geoslot 
+   */
+  showGeoSlot: {
+    type: Boolean,
+    default: false,
+  },
+
 }
 
 export const emits = {

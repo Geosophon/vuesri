@@ -1,5 +1,5 @@
 <script lang="ts">
-import { computed, defineComponent, onMounted, provide, ref, StyleValue } from 'vue'
+import { computed, defineComponent, onMounted, onUnmounted, provide, ref, StyleValue } from 'vue'
 import { Map as AMap, MapView } from '@vuesri-core/arcgis'
 import { ViewEvents, ViewWatchs } from '@vuesri-core/components/view'
 import { sMitter } from '@vuesri-core/shared/symbol'
@@ -39,6 +39,12 @@ export default defineComponent({
       view.container = viewNode.value as HTMLDivElement
       emit('load', { view })
     })
+
+    onUnmounted(() => {
+      view.destroy()
+    })
+
+    
 
     return {
       viewNode,
