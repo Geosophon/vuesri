@@ -3,17 +3,21 @@ import vueJsx from '@vitejs/plugin-vue-jsx'
 import vike from 'vike/plugin'
 
 import { AliasOptions, UserConfig, defineConfig, loadEnv } from 'vite'
-import { unocssPreferences } from '@lib-env/app-utils'
 import { appRoot, srcRoot } from './path.config'
 
 import path from 'path'
 
-// import Inspect from 'vite-plugin-inspect'
+import Inspect from 'vite-plugin-inspect'
 import Icons from 'unplugin-icons/vite'
 import IconsResolver from 'unplugin-icons/resolver'
+
 import Components from 'unplugin-vue-components/vite'
+
 import { createMarkdownPlugin } from '@vunk/shared/vite/markdown'
-import { docRoot, packagesDir } from '@lib-env/path'
+import { fixPath } from '@lib-env/build-utils'
+import { workRoot } from '@lib-env/path'
+import unocss from 'unocss/vite'
+
 
 const alias: AliasOptions = [
   {
@@ -33,13 +37,18 @@ const alias: AliasOptions = [
     replacement: path.resolve(appRoot,'./examples'),
   },
   {
+    find: '#',
+    replacement: path.resolve(appRoot),
+  },
+
+  {
     find: 'esri/',
     replacement: '@arcgis/core/',
   },
 
   {
-    find: '#',
-    replacement: path.resolve(appRoot),
+    find: 'crypto',
+    replacement: 'crypto-browserify',
   },
 ]
 
@@ -50,28 +59,15 @@ export default defineConfig(async ({ mode }) => {
   const base = env.VITE_BASE_URL + '/'
 
   const config: UserConfig = {
+    
     base,
     resolve: {
       alias,
     },
     
+    
     server: {
       port: 9995,
-      proxy: {
-        // ref: https://cn.vitejs.dev/config/server-options#server-proxy
-        '^/sandcastle/.*': {
-          target: 'https://sandcastle.cesium.com',
-          changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/sandcastle/, ''),
-        },
-
-        '^/test-api/.*': {
-          target: 'http://t1.zjsophon.com:10000/zz/zz-mapServer/proxy/mapServer',
-          changeOrigin: true,
-
-          rewrite: (path) => path.replace(/^\/test-api/, ''),
-        },
-      },
     },
     ssr: {
       noExternal: [
@@ -87,33 +83,41 @@ export default defineConfig(async ({ mode }) => {
     build: {
       target: ['esnext'],
     },
+  
+    
+  
     
     plugins: [
+
+
       
       vike({
         prerender: true, 
       }),
 
-      unocssPreferences(),
-      
+
       vue({
         include: [/\.vue$/, /\.md$/],
       }),
       vueJsx({}),
+      
+      unocss(),
+
       await createMarkdownPlugin({
-        base,
+        base: base,
         demoContainerPluginSettings: {
-          root: path.resolve(docRoot, './examples'),
-          globSource: '**/*.vue',
+          root: path.resolve(appRoot, './examples'),
+          codeSourceTransform: fixPath,
+
         },
         sourceContainerPluginSettings: {
-          root: packagesDir,
+          root: path.resolve(workRoot, 'packages'),
         },
+        propsContainerPluginSettings: {
+          root: path.resolve(workRoot, 'packages/components'),
+        },
+   
       }),
-
-
-
-
 
       Components({
         resolvers: [
@@ -122,7 +126,7 @@ export default defineConfig(async ({ mode }) => {
       }),
 
       Icons(),
-      // Inspect(),
+      Inspect(),
     ],
     // We manually add a list of dependencies to be pre-bundled, in order to avoid a page reload at dev start which breaks vike's CI
     optimizeDeps: { 
@@ -130,12 +134,25 @@ export default defineConfig(async ({ mode }) => {
         target: 'esnext',
         define: {
           global: 'globalThis',
+          
         },
         supported: {
           bigint: true, 
+          
         },
+
+      
       },
 
+    },
+
+    
+    css: { // https://www.cnblogs.com/crispyChicken/p/18420010
+      preprocessorOptions: {
+        scss: {
+          api: 'modern',
+        },
+      },
     },
   }
   return config

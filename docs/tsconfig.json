@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
-    "target": "esnext",
-    "module": "esnext",
-    "moduleResolution": "node",
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Node10",
     "strict": true,
     "jsx": "preserve",
     "allowJs": true,
@@ -11,7 +11,6 @@
     "esModuleInterop": true,
     "experimentalDecorators": true,
     "useDefineForClassFields": false,
-    
     "baseUrl": ".",
     "paths": {
       "#/*": [
@@ -33,9 +32,6 @@
     },
     "lib": [
       "ESNext", "DOM", "dom.iterable"
-    ],
-    "types": [
-      "node",
     ],
     "rootDir": "../"
   },
@@ -62,8 +58,10 @@
 
     "typings/**/*.d.ts",
 
+    
     "../typings/**/*.d.ts",
-    "vite.config.mts"
+
+    "vite.config.mts",
   ],
   "exclude": [
     "node_modules"

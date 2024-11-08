@@ -1,14 +1,17 @@
 import ElmentPlus from 'element-plus'
 import { VkClientOnly } from '@vunk/core/components/client-only'
-import type { OnCreateAppSync } from 'vike-vue'
-import VpDemo from '../vitepress/components/vp-demo.vue'
+import type { OnCreateAppSync } from 'vike-vue/types'
 
+import 'uno.css'
+import '#/src/styles'
+
+
+// esriConfig.assetsPath = import.meta.env.VITE_BASE_URL + '/Esri'
 
 
 export const onCreateApp: OnCreateAppSync = (pageContext) => {
   const { app } = pageContext 
   app.use(ElmentPlus)
-  app.component('Demo', VpDemo)
   app.component('ClientOnly', VkClientOnly)
 
 }
