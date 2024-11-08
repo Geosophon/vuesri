@@ -25,7 +25,7 @@ wfs-layer/geoserver
 ## Capabilities
 :::demo 
 wfs-layer/capabilities/index
->>>tabs
+>>>subs
 [wfs-layer/capabilities/rest-wfs-layer]
 >>>
 :::

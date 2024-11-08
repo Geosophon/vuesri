@@ -18,7 +18,7 @@ wms-layer-on-click/basic2/index
 
 :::demo 
 wms-layer-on-click/basic/index
->>>tabs
+>>>subs
 [wms-layer-on-click/basic/request]
 >>>
 ::: -->

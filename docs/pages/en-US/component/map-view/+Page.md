@@ -4,7 +4,7 @@
 
 :::demo 
 map-view/basic
->>>tabs
+>>>subs
 [map-view/test]
 >>>
 :::

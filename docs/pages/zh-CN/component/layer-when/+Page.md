@@ -12,7 +12,7 @@ lang: zh-CN
 
 :::demo 
 layer-when/basic/index
->>>tabs
+>>>subs
 [layer-when/basic/sub-node]
 >>>
 :::

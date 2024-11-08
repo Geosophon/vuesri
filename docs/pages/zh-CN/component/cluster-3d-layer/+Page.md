@@ -12,7 +12,7 @@ Cluster3dLayer
 
 :::demo 
 cluster-3d-layer/basic
->>>tabs
+>>>subs
 [cluster-3d-layer/const]
 >>>
 :::

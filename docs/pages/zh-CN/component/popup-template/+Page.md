@@ -18,7 +18,7 @@ popup-template/basic
 
 :::demo 
 popup-template/popup-open/index
->>>tabs
+>>>subs
 [popup-template/popup-open/core]
 >>>
 :::

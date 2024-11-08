@@ -25,7 +25,7 @@ tdt-basemap/effect/index
 
 :::demo
 tdt-basemap/extends/index
->>>tabs
+>>>subs
 [tdt-basemap/extends/ZjBaseLayer, tdt-basemap/extends/NbBaseLayer]
 >>>
 :::

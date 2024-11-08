@@ -22,7 +22,7 @@ tile-layer/basic/index
 
 :::demo 
 tile-layer/sublayers/index
->>>tabs
+>>>subs
 [tile-layer/sublayers/sublayer-log]
 >>>
 :::
@@ -35,7 +35,7 @@ tile-layer/sublayers/index
 
 :::demo
 tile-layer/local/index
->>>tabs
+>>>subs
 [tile-layer/local/lods]
 >>>
 :::

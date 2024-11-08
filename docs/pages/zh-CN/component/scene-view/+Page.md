@@ -25,7 +25,7 @@ scene-view/view-when
 
 :::demo 
 scene-view/disable-rotation/index
->>>tabs
+>>>subs
 [scene-view/disable-rotation/core]
 >>>
 :::

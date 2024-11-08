@@ -24,7 +24,7 @@ graphics-layer/graphics/index
 
 :::demo 
 graphics-layer/change-symbol/index
->>>tabs
+>>>subs
 [graphics-layer/change-symbol/highlight-graphic]
 >>>
 :::

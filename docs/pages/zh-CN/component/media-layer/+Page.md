@@ -25,7 +25,7 @@ media-layer/basic
 
 :::demo 
 media-layer/layers/index
->>>tabs
+>>>subs
 [media-layer/layers/jpg-layer]
 >>>
 :::
@@ -34,7 +34,7 @@ media-layer/layers/index
 
 :::demo 
 media-layer/elements/index
->>>tabs
+>>>subs
 [media-layer/elements/jpg-layer]
 >>>
 :::

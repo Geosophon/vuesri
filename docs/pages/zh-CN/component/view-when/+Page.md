@@ -12,7 +12,7 @@ lang: zh-CN
 
 :::demo 
 view-when/basic/index
->>>tabs
+>>>subs
 [view-when/basic/sub-node]
 >>>
 :::

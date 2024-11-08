@@ -37,7 +37,7 @@ sketch/without-ui/index
 
 :::demo 
 sketch/dialog/index
->>>tabs
+>>>subs
 [sketch/dialog/dialog-sketch]
 >>>
 :::
