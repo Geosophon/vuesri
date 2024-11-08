@@ -134,13 +134,13 @@ importers:
         version: 2.0.0(sass@1.80.6)(typescript@5.6.3)
       unocss:
         specifier: ^0.58.3
-        version: 0.58.9(postcss@8.4.47)(rollup@3.29.5)(vite@5.0.11(@types/node@18.19.64)(sass@1.80.6))
+        version: 0.58.9(postcss@8.4.47)(rollup@3.29.5)(vite@5.4.10(@types/node@18.19.64)(sass@1.80.6))
       unplugin-vue-jsx:
         specifier: ^0.2.2
         version: 0.2.2(rollup@3.29.5)(vue@3.5.12(typescript@5.6.3))(webpack-sources@3.2.3)
       vite:
-        specifier: 5.0.11
-        version: 5.0.11(@types/node@18.19.64)(sass@1.80.6)
+        specifier: ^5.4.10
+        version: 5.4.10(@types/node@18.19.64)(sass@1.80.6)
       vitest:
         specifier: ^2.0.3
         version: 2.1.4(@types/node@18.19.64)(sass@1.80.6)
@@ -320,7 +320,7 @@ importers:
     devDependencies:
       '@arcgis/core':
         specifier: ^4.28.10
-        version: 4.31.0(@floating-ui/utils@0.2.8)
+        version: 4.29.10(@floating-ui/utils@0.2.8)
       rollup:
         specifier: ^4.9.4
         version: 4.24.4
@@ -436,9 +436,6 @@ packages:
 
   '@arcgis/core@4.29.10':
     resolution: {integrity: sha512-EMJOJkeXG7sYeKLrjEWvF3cKWCFB4CFEjcsfRi0j9UlULv9NV9IarVryG1oLCg17CtEzcKjl7EZXiPnZsX5M2Q==}
-
-  '@arcgis/core@4.31.0':
-    resolution: {integrity: sha512-wA9h5QKPogRbbR33Xjkqj7GRHXW2Pz3oBx1ONNuZxij2IFTDtFmhYxETxJ+nWD8wNUZOfin6ZsuBZzbLITcR6Q==}
 
   '@babel/code-frame@7.26.2':
     resolution: {integrity: sha512-RJlIHRueQgwWitWgF8OdFYGZX328Ax5BCemNGlqHfplnRT9ESi8JkFlvaVYbS+UubVY6dpv87Fs2u5M29iNFVQ==}
@@ -1352,10 +1349,6 @@ packages:
 
   '@esri/arcgis-html-sanitizer@3.0.1':
     resolution: {integrity: sha512-cwZJwsYCJZwtBQU2AmaiIVFg5nZcVwInPYja1/OgC9iKYO+ytZRoc5h+0S9/ygbFNoS8Nd0RX9A85stLX/BgiA==}
-
-  '@esri/arcgis-html-sanitizer@4.1.0-next.4':
-    resolution: {integrity: sha512-CFDBFVgCLLaY6qBS70oozzIPXkTTCVkG/KFkjAZHIPYMgxgFtYPMBETRutELQQWDJa0Tv1QNK1N/7NyaKfsPvQ==}
-    engines: {node: '>=18.0.0'}
 
   '@esri/calcite-colors@6.1.0':
     resolution: {integrity: sha512-wHQYWFtDa6c328EraXEVZvgOiaQyYr0yuaaZ0G3cB4C3lSkWefW34L/e5TLAhtuG3zJ/wR6pl5X1YYNfBc0/4Q==}
@@ -2377,56 +2370,29 @@ packages:
   '@vaadin/a11y-base@24.3.22':
     resolution: {integrity: sha512-QrVsB7R+WGHlwEzVyvhwL6HvAGErF6CHTDBEyvKyt3jmjIqRDiCBGjvq6g/SHYUUNQNH1u892ANXGHLAQGGqLQ==}
 
-  '@vaadin/a11y-base@24.5.2':
-    resolution: {integrity: sha512-pbLYwnt3yoHTShDvGYR9mdcfnx1bO/aqEedVkmF+misvSQmrMF+tiFBJbic0VipAiM8dHHgRSjLimwaFqWhWng==}
-
   '@vaadin/checkbox@24.3.22':
     resolution: {integrity: sha512-x5oHFsvyptS3gmDv60ArHPeziFWUu7w/26NIhKb2UIwK/Xm83Ot2GufX7O15w5v+o4CewZPHV3+HtbCsYXih6Q==}
-
-  '@vaadin/checkbox@24.5.2':
-    resolution: {integrity: sha512-eC4DQ5gyt7oKXRXCSzSVSRxo0YeNAtXWiSinlwVH5z9+ufi7j007VYfleAthAanSMgRvQyhjxyRgKWbzWaozhQ==}
 
   '@vaadin/component-base@24.3.22':
     resolution: {integrity: sha512-7BPgiDw1icpk9Ngw4uhsfIOqWRc6beeJnDpnyIOKoaLZUtoQOwNx1IQdH7mwwyEevbi86585JP/LS6p5k1dSLw==}
 
-  '@vaadin/component-base@24.5.2':
-    resolution: {integrity: sha512-w712CMAOqIJa6YSzHYtVCOFAy6K8CCuH7+bKuEieWd7jcA8BOEj55skruYlMbpA/7o6BUURpw5FqwlyXZS7GcA==}
-
   '@vaadin/field-base@24.3.22':
     resolution: {integrity: sha512-ZY799Clzqt6H7UUsdHuxz0jXhbVP1t5WbxzWest5s5cWBaUw089wBh0H8LBUobFM1LUu5/AYW6II7W3R2Dqi2w==}
-
-  '@vaadin/field-base@24.5.2':
-    resolution: {integrity: sha512-J29LsnlbMfT51HFF2NZpgHxtweQP+lXTNv/GaJWsgdj26n/XMtDNrfQe35WDjTLY4MdM277tqJwik177zkiY6w==}
 
   '@vaadin/grid@24.3.22':
     resolution: {integrity: sha512-m+FtzBkD6Fd15XS/31vW5DkONQDV6T966HuhT+cKyZbmJ40/w+zfFk3F/OvTuT4MW6U2lBwpWQucAD1ucPHMdg==}
 
-  '@vaadin/grid@24.5.2':
-    resolution: {integrity: sha512-+Pphae76Bw0MYmtUM0T5BgPbvR1jw4f3oxVu1ofdZ6sI8/thS3BogL+n3PdqaAJyl0RC+9BNtl42oMG7Nceg6A==}
-
   '@vaadin/icon@24.3.22':
     resolution: {integrity: sha512-zx6hzSBEtJthl4CS9AmOQIlvGeO+0913KebcmvJ/GV9SAF54nZNSo6KGVE5Njp7W32h1lSzPTw89O5Pre2Cjqg==}
-
-  '@vaadin/icon@24.5.2':
-    resolution: {integrity: sha512-4wUqkP0a0drmyi/C82yQAsNBUWRHJjKKHONvomrcsBmUpfKEHbbU08k3eSiFOH3dX5I+xZeCgO2365t0nCIALA==}
 
   '@vaadin/input-container@24.3.22':
     resolution: {integrity: sha512-YUULDjZ96K89ChHsCfta9flWc0ZJTgcDX0HpulnQDkCsZ7EghArZ+fJtjy9jSsDdx69R5R9CnoRQOgMT/cPd7Q==}
 
-  '@vaadin/input-container@24.5.2':
-    resolution: {integrity: sha512-qoRonlIOc901wxWAxmb26XvuHaOk0SpE6Pm7aZJvtwK1taXQH9mq626X1CnbcQZLw0TlkJSyDavyP1FM7IECUQ==}
-
   '@vaadin/lit-renderer@24.3.22':
     resolution: {integrity: sha512-LmbjpL6dGwbCZBpnpIUIOgknNA6LftcdIwyBqiywOS3i8fuEMwzXNuK+oUYPfbe4DZnJn0/51AJZwB5fSzsCRA==}
 
-  '@vaadin/lit-renderer@24.5.2':
-    resolution: {integrity: sha512-4vtB1L/4pGhfaN12jzcX37WTv63mwBEl71l38Q8p7v8hWBqS4aZuZemln9qQ8U/AmpEI6Ez1oEPNLYC5F1VoHA==}
-
   '@vaadin/text-field@24.3.22':
     resolution: {integrity: sha512-opSjQW4fY4fCfklyPtSclpGuugw6u4HdlQEiFVcxrI9wBObNnMuYt+bKTiuqCDZSECox4dh3VEaM8hJusOcc+w==}
-
-  '@vaadin/text-field@24.5.2':
-    resolution: {integrity: sha512-4tHBbfEFvQnYdWuMb33MzDzL7FNS4fLVBNMfDNjxGWY2y4w1U5dUG/d70Fe4+X1M+Yc6rV3ZZ6u6Jh97yfACug==}
 
   '@vaadin/vaadin-development-mode-detector@2.0.7':
     resolution: {integrity: sha512-9FhVhr0ynSR3X2ao+vaIEttcNU5XfzCbxtmYOV8uIRnUCtNgbvMOIcyGBvntsX9I5kvIP2dV3cFAOG9SILJzEA==}
@@ -2434,20 +2400,11 @@ packages:
   '@vaadin/vaadin-lumo-styles@24.3.22':
     resolution: {integrity: sha512-uHEtzfk8u2k5iTknIaOhbIEHH6VcuiLZeFs7p4V9a01E5KkBcBFlOPY3hMgPua3yPVJKDNCmK1lzG8Qt/IrArg==}
 
-  '@vaadin/vaadin-lumo-styles@24.5.2':
-    resolution: {integrity: sha512-qg+EOxN+X5s5V2nY1rKV06M44rPZFfg+9ee+nx9+JhT1oVu/NM+85li8mi4YwedhKbthkbDQp/3UK6iOMgWSBw==}
-
   '@vaadin/vaadin-material-styles@24.3.22':
     resolution: {integrity: sha512-sCoZimM96Rj7i9DWCg3LsJq4EsLkJcj7U8NmbCo+XnRtGykElBb/xc3fJiAC8uuf39Yj6V8BbAahuq3ulwaRig==}
 
-  '@vaadin/vaadin-material-styles@24.5.2':
-    resolution: {integrity: sha512-a/xFOmBRPRu0MpahPdE1sKffOYZS79ofxUS3JQtN5NC38KhA7dxbMdUts3/Ft833/QKirxY+l1jjQ6ljiFDRzg==}
-
   '@vaadin/vaadin-themable-mixin@24.3.22':
     resolution: {integrity: sha512-u+r0UXtCzMoZbR1UKQTPWUZEnkXlxwRuxjpNCAdyumqbFMMHd5yw1/LbXertouzj60CN3SUU1FXLtjCgFOeRXQ==}
-
-  '@vaadin/vaadin-themable-mixin@24.5.2':
-    resolution: {integrity: sha512-XCviPYq3nYg+DAArBpRQPFdRgziT2bQRntvqTXY2BeWImffiwZiZaf3UIy1h4j2hl4u+Kpu2qJ4MXYw8IZ0JCQ==}
 
   '@vaadin/vaadin-usage-statistics@2.1.3':
     resolution: {integrity: sha512-8r4TNknD7OJQADe3VygeofFR7UNAXZ2/jjBFP5dgI8+2uMfnuGYgbuHivasKr9WSQ64sPej6m8rDoM1uSllXjQ==}
@@ -3012,7 +2969,7 @@ packages:
     resolution: {integrity: sha512-E+XQCRwSbaaiChtv6k6Dwgc+bx+Bs6vuKJHHl5kox/BaKbhiXzqQOwK4cO22yElGp2OCmjwVhT3HmxgyPGnJfQ==}
 
   buffer-xor@1.0.3:
-    resolution: {integrity: sha1-JuYe0UIvtw3ULm42cp7VHYVf6Nk=}
+    resolution: {integrity: sha512-571s0T7nZWK6vB67HI5dyUF7wXiNcfaPPPTl6zYCNApANjIvYJTg7hlud/+cJpdAhS7dVzqMLmfhfHR3rAcOjQ==}
 
   buffer@5.7.1:
     resolution: {integrity: sha512-EHcyIPBQ4BSGlvjB16k5KgAJ27CIsHY/2JBmCRReo48y9rQ3MaUzWX3KVlBa4U7MyX02HdVj0K7C3WaB3ju7FQ==}
@@ -3058,8 +3015,8 @@ packages:
   caniuse-api@3.0.0:
     resolution: {integrity: sha512-bsTwuIg/BZZK/vreVTYYbSWoe2F+71P7K5QGEX+pT250DZbfU1MQ5prOKpPR+LL6uWKK3KMwMCAS74QB3Um1uw==}
 
-  caniuse-lite@1.0.30001678:
-    resolution: {integrity: sha512-RR+4U/05gNtps58PEBDZcPWTgEO2MBeoPZ96aQcjmfkBWRIDfN451fW2qyDA9/+HohLLIL5GqiMwA+IB1pWarw==}
+  caniuse-lite@1.0.30001679:
+    resolution: {integrity: sha512-j2YqID/YwpLnKzCmBOS4tlZdWprXm3ZmQLBH9ZBXFOhoxLA46fwyBvx6toCBWBmnuwUY/qB3kEU6gFx8qgCroA==}
 
   ccount@2.0.1:
     resolution: {integrity: sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg==}
@@ -4378,7 +4335,7 @@ packages:
     engines: {node: '>=16'}
 
   isarray@1.0.0:
-    resolution: {integrity: sha1-u5NdSFgsuhaMBoNJV6VKPgcSTxE=}
+    resolution: {integrity: sha512-VLghIWNM6ELQzo7zwmcg0NmTVyWKYjvIeM83yjp0wRDTmUnrM678fQbcKBo6n2CJEF0szoG//ytg+TKla89ALQ==}
 
   isarray@2.0.5:
     resolution: {integrity: sha512-xHjhDr3cNBK0BzdUJSPXZntQUx/mwMS5Rw4A7lPJ90XGAO6ISP/ePDNuo0vhqOZU+UD5JoodwCAAoZQd3FeAKw==}
@@ -4432,7 +4389,7 @@ packages:
     resolution: {integrity: sha512-xbbCH5dCYU5T8LcEhhuh7HJ88HXuW3qsI3Y0zOZFKfZEHcpWiHU/Jxzk629Brsab/mMiHQti9wMP+845RPe3Vg==}
 
   json-stable-stringify-without-jsonify@1.0.1:
-    resolution: {integrity: sha512-Bdboy+l7tA3OGW6FjyFHWkP5LuByj1Tk33Ljyq0axyzdk9//JSi2u3fP1QSmd1KNwq6VOKYGlAu87CisVir6Pw==}
+    resolution: {integrity: sha1-nbe1lJatPzz+8wp1FC0tkwrXJlE=}
 
   json5@1.0.2:
     resolution: {integrity: sha512-g1MWMLBiz8FKi1e4w0UyVL3w+iJceWAFBAaBnnGKOpNa5f8TLktkbre1+s6oICydWAm+HRUGTmI+//xv2hvXYA==}
@@ -4581,10 +4538,6 @@ packages:
     resolution: {integrity: sha512-zobTr7akeGHnv7eBOXcRgMeCP6+uyYsczwmeRCauvpvaAltgNyTbLH/+VaEAPUeWBT+1GuNmz4wC/6jtQzbbVA==}
     engines: {node: '>=12'}
 
-  luxon@3.5.0:
-    resolution: {integrity: sha512-rh+Zjr6DNfUYR3bPwJEnuwDdqMbxZW7LOQfUN4B54+Cl+0o5zaU9RJ6bcidfDtC1cWCZXQ+nvX8bf6bAji37QQ==}
-    engines: {node: '>=12'}
-
   magic-string@0.26.7:
     resolution: {integrity: sha512-hX9XH3ziStPoPhJxLq1syWuZMxbDvGNbVchfrdCtanC7D13888bMFow61x8axrx+GfHLtVeAx2kxL7tTGRl+Ow==}
     engines: {node: '>=12'}
@@ -4625,11 +4578,6 @@ packages:
 
   markdown-it@14.1.0:
     resolution: {integrity: sha512-a54IwgWPaeBCAAsv13YgmALOF1elABB08FxO9i+r4VFk5Vl4pKokRPeX8u5TCgSsPi6ec1otfLjdOpVcgbpshg==}
-    hasBin: true
-
-  marked@14.1.4:
-    resolution: {integrity: sha512-vkVZ8ONmUdPnjCKc5uTRvmkRbx4EAi2OkTOXmfTDhZz3OFqMNBM1oTTWwTr4HY4uAEojhzPf+Fy8F1DWa3Sndg==}
-    engines: {node: '>= 18'}
     hasBin: true
 
   matchdep@2.0.0:
@@ -5435,7 +5383,7 @@ packages:
     engines: {node: '>= 0.10'}
 
   require-directory@2.1.1:
-    resolution: {integrity: sha512-fGxEI7+wsG9xrvdjsrlmL22OMTTiHRwAMroiEeMgq8gzoLC/PQr7RsRDSTLUg/bZAZtF+TVIkHc6/4RIKrui+Q==}
+    resolution: {integrity: sha1-jGStX9MNqxyXbiNE/+f3kqam30I=}
     engines: {node: '>=0.10.0'}
 
   require-main-filename@1.0.1:
@@ -6183,7 +6131,7 @@ packages:
         optional: true
 
   unset-value@1.0.0:
-    resolution: {integrity: sha1-g3aHP30jNRef+x5vw6jtDfyKtVk=}
+    resolution: {integrity: sha512-PcA2tsuGSF9cnySLHTLSh2qrQiJ70mn+r+Glzxv2TWZblxsxCC52BDlZoPCsz7STd9pN7EZetkWZBAvk4cgZdQ==}
     engines: {node: '>=0.10.0'}
 
   untyped@1.5.1:
@@ -6286,34 +6234,6 @@ packages:
     resolution: {integrity: sha512-F+G3LjiGbG8QpbH9bZ//GSBr9i1InSTkaulfUHFa9jkLqVGORFBoqc2A/Yu5Mmh1kNAbiAeKeK+6aaQUf3x0JA==}
     peerDependencies:
       vite: ^2.0.0 || ^3.0.0 || ^4.0.0 || ^5.0.0
-
-  vite@5.0.11:
-    resolution: {integrity: sha512-XBMnDjZcNAw/G1gEiskiM1v6yzM4GE5aMGvhWTlHAYYhxb7S3/V1s3m2LDHa8Vh6yIWYYB0iJwsEaS523c4oYA==}
-    engines: {node: ^18.0.0 || >=20.0.0}
-    hasBin: true
-    peerDependencies:
-      '@types/node': ^18.0.0 || >=20.0.0
-      less: '*'
-      lightningcss: ^1.21.0
-      sass: '*'
-      stylus: '*'
-      sugarss: '*'
-      terser: ^5.4.0
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-      less:
-        optional: true
-      lightningcss:
-        optional: true
-      sass:
-        optional: true
-      stylus:
-        optional: true
-      sugarss:
-        optional: true
-      terser:
-        optional: true
 
   vite@5.4.10:
     resolution: {integrity: sha512-1hvaPshuPUtxeQ0hsVH3Mud0ZanOLwVTneA1EgbAM5LhaZEqyPWGRQ7BtaMvUrTDeEaC8pxtj6a6jku3x4z6SQ==}
@@ -6667,19 +6587,6 @@ snapshots:
       '@vaadin/grid': 24.3.22
       '@zip.js/zip.js': 2.7.53
       luxon: 3.4.4
-      sortablejs: 1.15.3
-    transitivePeerDependencies:
-      - '@floating-ui/utils'
-
-  '@arcgis/core@4.31.0(@floating-ui/utils@0.2.8)':
-    dependencies:
-      '@esri/arcgis-html-sanitizer': 4.1.0-next.4
-      '@esri/calcite-colors': 6.1.0
-      '@esri/calcite-components': 2.13.2(@floating-ui/utils@0.2.8)
-      '@vaadin/grid': 24.5.2
-      '@zip.js/zip.js': 2.7.53
-      luxon: 3.5.0
-      marked: 14.1.4
       sortablejs: 1.15.3
     transitivePeerDependencies:
       - '@floating-ui/utils'
@@ -7308,10 +7215,6 @@ snapshots:
       levn: 0.4.1
 
   '@esri/arcgis-html-sanitizer@3.0.1':
-    dependencies:
-      xss: 1.0.13
-
-  '@esri/arcgis-html-sanitizer@4.1.0-next.4':
     dependencies:
       xss: 1.0.13
 
@@ -9042,13 +8945,13 @@ snapshots:
 
   '@ungap/structured-clone@1.2.0': {}
 
-  '@unocss/astro@0.58.9(rollup@3.29.5)(vite@5.0.11(@types/node@18.19.64)(sass@1.80.6))':
+  '@unocss/astro@0.58.9(rollup@3.29.5)(vite@5.4.10(@types/node@18.19.64)(sass@1.80.6))':
     dependencies:
       '@unocss/core': 0.58.9
       '@unocss/reset': 0.58.9
-      '@unocss/vite': 0.58.9(rollup@3.29.5)(vite@5.0.11(@types/node@18.19.64)(sass@1.80.6))
+      '@unocss/vite': 0.58.9(rollup@3.29.5)(vite@5.4.10(@types/node@18.19.64)(sass@1.80.6))
     optionalDependencies:
-      vite: 5.0.11(@types/node@18.19.64)(sass@1.80.6)
+      vite: 5.4.10(@types/node@18.19.64)(sass@1.80.6)
     transitivePeerDependencies:
       - rollup
 
@@ -9179,7 +9082,7 @@ snapshots:
     dependencies:
       '@unocss/core': 0.58.9
 
-  '@unocss/vite@0.58.9(rollup@3.29.5)(vite@5.0.11(@types/node@18.19.64)(sass@1.80.6))':
+  '@unocss/vite@0.58.9(rollup@3.29.5)(vite@5.4.10(@types/node@18.19.64)(sass@1.80.6))':
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@rollup/pluginutils': 5.1.3(rollup@3.29.5)
@@ -9191,7 +9094,7 @@ snapshots:
       chokidar: 3.6.0
       fast-glob: 3.3.2
       magic-string: 0.30.12
-      vite: 5.0.11(@types/node@18.19.64)(sass@1.80.6)
+      vite: 5.4.10(@types/node@18.19.64)(sass@1.80.6)
     transitivePeerDependencies:
       - rollup
 
@@ -9200,13 +9103,6 @@ snapshots:
       '@open-wc/dedupe-mixin': 1.4.0
       '@polymer/polymer': 3.5.2
       '@vaadin/component-base': 24.3.22
-      lit: 3.2.1
-
-  '@vaadin/a11y-base@24.5.2':
-    dependencies:
-      '@open-wc/dedupe-mixin': 1.4.0
-      '@polymer/polymer': 3.5.2
-      '@vaadin/component-base': 24.5.2
       lit: 3.2.1
 
   '@vaadin/checkbox@24.3.22':
@@ -9221,27 +9117,7 @@ snapshots:
       '@vaadin/vaadin-themable-mixin': 24.3.22
       lit: 3.2.1
 
-  '@vaadin/checkbox@24.5.2':
-    dependencies:
-      '@open-wc/dedupe-mixin': 1.4.0
-      '@polymer/polymer': 3.5.2
-      '@vaadin/a11y-base': 24.5.2
-      '@vaadin/component-base': 24.5.2
-      '@vaadin/field-base': 24.5.2
-      '@vaadin/vaadin-lumo-styles': 24.5.2
-      '@vaadin/vaadin-material-styles': 24.5.2
-      '@vaadin/vaadin-themable-mixin': 24.5.2
-      lit: 3.2.1
-
   '@vaadin/component-base@24.3.22':
-    dependencies:
-      '@open-wc/dedupe-mixin': 1.4.0
-      '@polymer/polymer': 3.5.2
-      '@vaadin/vaadin-development-mode-detector': 2.0.7
-      '@vaadin/vaadin-usage-statistics': 2.1.3
-      lit: 3.2.1
-
-  '@vaadin/component-base@24.5.2':
     dependencies:
       '@open-wc/dedupe-mixin': 1.4.0
       '@polymer/polymer': 3.5.2
@@ -9257,14 +9133,6 @@ snapshots:
       '@vaadin/component-base': 24.3.22
       lit: 3.2.1
 
-  '@vaadin/field-base@24.5.2':
-    dependencies:
-      '@open-wc/dedupe-mixin': 1.4.0
-      '@polymer/polymer': 3.5.2
-      '@vaadin/a11y-base': 24.5.2
-      '@vaadin/component-base': 24.5.2
-      lit: 3.2.1
-
   '@vaadin/grid@24.3.22':
     dependencies:
       '@open-wc/dedupe-mixin': 1.4.0
@@ -9278,20 +9146,6 @@ snapshots:
       '@vaadin/vaadin-material-styles': 24.3.22
       '@vaadin/vaadin-themable-mixin': 24.3.22
 
-  '@vaadin/grid@24.5.2':
-    dependencies:
-      '@open-wc/dedupe-mixin': 1.4.0
-      '@polymer/polymer': 3.5.2
-      '@vaadin/a11y-base': 24.5.2
-      '@vaadin/checkbox': 24.5.2
-      '@vaadin/component-base': 24.5.2
-      '@vaadin/lit-renderer': 24.5.2
-      '@vaadin/text-field': 24.5.2
-      '@vaadin/vaadin-lumo-styles': 24.5.2
-      '@vaadin/vaadin-material-styles': 24.5.2
-      '@vaadin/vaadin-themable-mixin': 24.5.2
-      lit: 3.2.1
-
   '@vaadin/icon@24.3.22':
     dependencies:
       '@open-wc/dedupe-mixin': 1.4.0
@@ -9299,15 +9153,6 @@ snapshots:
       '@vaadin/component-base': 24.3.22
       '@vaadin/vaadin-lumo-styles': 24.3.22
       '@vaadin/vaadin-themable-mixin': 24.3.22
-      lit: 3.2.1
-
-  '@vaadin/icon@24.5.2':
-    dependencies:
-      '@open-wc/dedupe-mixin': 1.4.0
-      '@polymer/polymer': 3.5.2
-      '@vaadin/component-base': 24.5.2
-      '@vaadin/vaadin-lumo-styles': 24.5.2
-      '@vaadin/vaadin-themable-mixin': 24.5.2
       lit: 3.2.1
 
   '@vaadin/input-container@24.3.22':
@@ -9319,20 +9164,7 @@ snapshots:
       '@vaadin/vaadin-themable-mixin': 24.3.22
       lit: 3.2.1
 
-  '@vaadin/input-container@24.5.2':
-    dependencies:
-      '@polymer/polymer': 3.5.2
-      '@vaadin/component-base': 24.5.2
-      '@vaadin/vaadin-lumo-styles': 24.5.2
-      '@vaadin/vaadin-material-styles': 24.5.2
-      '@vaadin/vaadin-themable-mixin': 24.5.2
-      lit: 3.2.1
-
   '@vaadin/lit-renderer@24.3.22':
-    dependencies:
-      lit: 3.2.1
-
-  '@vaadin/lit-renderer@24.5.2':
     dependencies:
       lit: 3.2.1
 
@@ -9349,19 +9181,6 @@ snapshots:
       '@vaadin/vaadin-themable-mixin': 24.3.22
       lit: 3.2.1
 
-  '@vaadin/text-field@24.5.2':
-    dependencies:
-      '@open-wc/dedupe-mixin': 1.4.0
-      '@polymer/polymer': 3.5.2
-      '@vaadin/a11y-base': 24.5.2
-      '@vaadin/component-base': 24.5.2
-      '@vaadin/field-base': 24.5.2
-      '@vaadin/input-container': 24.5.2
-      '@vaadin/vaadin-lumo-styles': 24.5.2
-      '@vaadin/vaadin-material-styles': 24.5.2
-      '@vaadin/vaadin-themable-mixin': 24.5.2
-      lit: 3.2.1
-
   '@vaadin/vaadin-development-mode-detector@2.0.7': {}
 
   '@vaadin/vaadin-lumo-styles@24.3.22':
@@ -9371,31 +9190,13 @@ snapshots:
       '@vaadin/icon': 24.3.22
       '@vaadin/vaadin-themable-mixin': 24.3.22
 
-  '@vaadin/vaadin-lumo-styles@24.5.2':
-    dependencies:
-      '@polymer/polymer': 3.5.2
-      '@vaadin/component-base': 24.5.2
-      '@vaadin/icon': 24.5.2
-      '@vaadin/vaadin-themable-mixin': 24.5.2
-
   '@vaadin/vaadin-material-styles@24.3.22':
     dependencies:
       '@polymer/polymer': 3.5.2
       '@vaadin/component-base': 24.3.22
       '@vaadin/vaadin-themable-mixin': 24.3.22
 
-  '@vaadin/vaadin-material-styles@24.5.2':
-    dependencies:
-      '@polymer/polymer': 3.5.2
-      '@vaadin/component-base': 24.5.2
-      '@vaadin/vaadin-themable-mixin': 24.5.2
-
   '@vaadin/vaadin-themable-mixin@24.3.22':
-    dependencies:
-      '@open-wc/dedupe-mixin': 1.4.0
-      lit: 3.2.1
-
-  '@vaadin/vaadin-themable-mixin@24.5.2':
     dependencies:
       '@open-wc/dedupe-mixin': 1.4.0
       lit: 3.2.1
@@ -9414,11 +9215,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@vitejs/plugin-vue@5.1.4(vite@5.0.11(@types/node@18.19.64)(sass@1.80.6))(vue@3.5.12(typescript@5.6.3))':
-    dependencies:
-      vite: 5.0.11(@types/node@18.19.64)(sass@1.80.6)
-      vue: 3.5.12(typescript@5.6.3)
-
   '@vitejs/plugin-vue@5.1.4(vite@5.4.10(@types/node@18.19.64)(sass@1.80.6))(vue@3.5.12(typescript@5.6.3))':
     dependencies:
       vite: 5.4.10(@types/node@18.19.64)(sass@1.80.6)
@@ -9431,13 +9227,13 @@ snapshots:
       chai: 5.1.2
       tinyrainbow: 1.2.0
 
-  '@vitest/mocker@2.1.4(vite@5.0.11(@types/node@18.19.64)(sass@1.80.6))':
+  '@vitest/mocker@2.1.4(vite@5.4.10(@types/node@18.19.64)(sass@1.80.6))':
     dependencies:
       '@vitest/spy': 2.1.4
       estree-walker: 3.0.3
       magic-string: 0.30.12
     optionalDependencies:
-      vite: 5.0.11(@types/node@18.19.64)(sass@1.80.6)
+      vite: 5.4.10(@types/node@18.19.64)(sass@1.80.6)
 
   '@vitest/pretty-format@2.1.4':
     dependencies:
@@ -9938,7 +9734,7 @@ snapshots:
   autoprefixer@10.4.20(postcss@8.4.47):
     dependencies:
       browserslist: 4.24.2
-      caniuse-lite: 1.0.30001678
+      caniuse-lite: 1.0.30001679
       fraction.js: 4.3.7
       normalize-range: 0.1.2
       picocolors: 1.1.1
@@ -10073,7 +9869,7 @@ snapshots:
 
   browserslist@4.24.2:
     dependencies:
-      caniuse-lite: 1.0.30001678
+      caniuse-lite: 1.0.30001679
       electron-to-chromium: 1.5.55
       node-releases: 2.0.18
       update-browserslist-db: 1.1.1(browserslist@4.24.2)
@@ -10130,11 +9926,11 @@ snapshots:
   caniuse-api@3.0.0:
     dependencies:
       browserslist: 4.24.2
-      caniuse-lite: 1.0.30001678
+      caniuse-lite: 1.0.30001679
       lodash.memoize: 4.1.2
       lodash.uniq: 4.5.0
 
-  caniuse-lite@1.0.30001678: {}
+  caniuse-lite@1.0.30001679: {}
 
   ccount@2.0.1: {}
 
@@ -12017,8 +11813,6 @@ snapshots:
 
   luxon@3.4.4: {}
 
-  luxon@3.5.0: {}
-
   magic-string@0.26.7:
     dependencies:
       sourcemap-codec: 1.4.8
@@ -12064,8 +11858,6 @@ snapshots:
       mdurl: 2.0.0
       punycode.js: 2.3.1
       uc.micro: 2.1.0
-
-  marked@14.1.4: {}
 
   matchdep@2.0.0:
     dependencies:
@@ -13676,9 +13468,9 @@ snapshots:
 
   unocss-preset-vunk@1.0.4: {}
 
-  unocss@0.58.9(postcss@8.4.47)(rollup@3.29.5)(vite@5.0.11(@types/node@18.19.64)(sass@1.80.6)):
+  unocss@0.58.9(postcss@8.4.47)(rollup@3.29.5)(vite@5.4.10(@types/node@18.19.64)(sass@1.80.6)):
     dependencies:
-      '@unocss/astro': 0.58.9(rollup@3.29.5)(vite@5.0.11(@types/node@18.19.64)(sass@1.80.6))
+      '@unocss/astro': 0.58.9(rollup@3.29.5)(vite@5.4.10(@types/node@18.19.64)(sass@1.80.6))
       '@unocss/cli': 0.58.9(rollup@3.29.5)
       '@unocss/core': 0.58.9
       '@unocss/extractor-arbitrary-variants': 0.58.9
@@ -13697,9 +13489,9 @@ snapshots:
       '@unocss/transformer-compile-class': 0.58.9
       '@unocss/transformer-directives': 0.58.9
       '@unocss/transformer-variant-group': 0.58.9
-      '@unocss/vite': 0.58.9(rollup@3.29.5)(vite@5.0.11(@types/node@18.19.64)(sass@1.80.6))
+      '@unocss/vite': 0.58.9(rollup@3.29.5)(vite@5.4.10(@types/node@18.19.64)(sass@1.80.6))
     optionalDependencies:
-      vite: 5.0.11(@types/node@18.19.64)(sass@1.80.6)
+      vite: 5.4.10(@types/node@18.19.64)(sass@1.80.6)
     transitivePeerDependencies:
       - postcss
       - rollup
@@ -13925,12 +13717,13 @@ snapshots:
       cac: 6.7.14
       debug: 4.3.7
       pathe: 1.1.2
-      vite: 5.0.11(@types/node@18.19.64)(sass@1.80.6)
+      vite: 5.4.10(@types/node@18.19.64)(sass@1.80.6)
     transitivePeerDependencies:
       - '@types/node'
       - less
       - lightningcss
       - sass
+      - sass-embedded
       - stylus
       - sugarss
       - supports-color
@@ -13960,16 +13753,6 @@ snapshots:
     transitivePeerDependencies:
       - rollup
 
-  vite@5.0.11(@types/node@18.19.64)(sass@1.80.6):
-    dependencies:
-      esbuild: 0.19.12
-      postcss: 8.4.47
-      rollup: 4.24.4
-    optionalDependencies:
-      '@types/node': 18.19.64
-      fsevents: 2.3.3
-      sass: 1.80.6
-
   vite@5.4.10(@types/node@18.19.64)(sass@1.80.6):
     dependencies:
       esbuild: 0.21.5
@@ -13985,7 +13768,7 @@ snapshots:
       '@docsearch/css': 3.7.0
       '@docsearch/js': 3.7.0(@algolia/client-search@5.13.0)(search-insights@2.17.2)
       '@types/markdown-it': 13.0.9
-      '@vitejs/plugin-vue': 5.1.4(vite@5.0.11(@types/node@18.19.64)(sass@1.80.6))(vue@3.5.12(typescript@5.6.3))
+      '@vitejs/plugin-vue': 5.1.4(vite@5.4.10(@types/node@18.19.64)(sass@1.80.6))(vue@3.5.12(typescript@5.6.3))
       '@vue/devtools-api': 6.6.4
       '@vueuse/core': 10.11.1(vue@3.5.12(typescript@5.6.3))
       '@vueuse/integrations': 10.11.1(async-validator@4.2.5)(focus-trap@7.6.0)(sortablejs@1.15.3)(vue@3.5.12(typescript@5.6.3))
@@ -13995,7 +13778,7 @@ snapshots:
       shikiji: 0.9.19
       shikiji-core: 0.9.19
       shikiji-transformers: 0.9.19
-      vite: 5.0.11(@types/node@18.19.64)(sass@1.80.6)
+      vite: 5.4.10(@types/node@18.19.64)(sass@1.80.6)
       vue: 3.5.12(typescript@5.6.3)
     optionalDependencies:
       postcss: 8.4.47
@@ -14018,6 +13801,7 @@ snapshots:
       - react
       - react-dom
       - sass
+      - sass-embedded
       - search-insights
       - sortablejs
       - stylus
@@ -14079,7 +13863,7 @@ snapshots:
   vitest@2.1.4(@types/node@18.19.64)(sass@1.80.6):
     dependencies:
       '@vitest/expect': 2.1.4
-      '@vitest/mocker': 2.1.4(vite@5.0.11(@types/node@18.19.64)(sass@1.80.6))
+      '@vitest/mocker': 2.1.4(vite@5.4.10(@types/node@18.19.64)(sass@1.80.6))
       '@vitest/pretty-format': 2.1.4
       '@vitest/runner': 2.1.4
       '@vitest/snapshot': 2.1.4
@@ -14095,7 +13879,7 @@ snapshots:
       tinyexec: 0.3.1
       tinypool: 1.0.1
       tinyrainbow: 1.2.0
-      vite: 5.0.11(@types/node@18.19.64)(sass@1.80.6)
+      vite: 5.4.10(@types/node@18.19.64)(sass@1.80.6)
       vite-node: 2.1.4(@types/node@18.19.64)(sass@1.80.6)
       why-is-node-running: 2.3.0
     optionalDependencies:
@@ -14105,6 +13889,7 @@ snapshots:
       - lightningcss
       - msw
       - sass
+      - sass-embedded
       - stylus
       - sugarss
       - supports-color

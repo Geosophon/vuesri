@@ -25,7 +25,7 @@
 		"unbuild": "^2.0.0",
 		"unocss": "^0.58.3",
 		"unplugin-vue-jsx": "^0.2.2",
-		"vite": "5.0.11",
+		"vite": "^5.4.10",
 		"vitest": "^2.0.3"
 	},
 	"dependencies": {
@@ -55,7 +55,7 @@
 		"stub": "pnpm run -r --parallel stub",
 		"postinstall": "pnpm stub",
 		"docs:dev": "pnpm run -C docs dev",
-		"docs:build": "pnpm run -C docs build & gulp -f scripts/docs/build.ts",
+		"docs:build": "pnpm run -C docs build",
 		"docs:init-arcgis": "gulp -f scripts/docs/init-arcgis.ts",
 		"publish": "gulp -f scripts/publish.ts",
 		"docker:publish": "gulp -f scripts/docker/publish.ts",
