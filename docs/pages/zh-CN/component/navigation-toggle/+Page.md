@@ -14,4 +14,14 @@ lang: zh-CN
 navigation-toggle/basic
 :::
 
+## 左键旋转，中键平移
+
+:::demo
+navigation-toggle/rotate-pan/index
+>>>subs
+navigation-toggle/rotate-pan/pan-event.vue
+>>>
+:::
+
+
 ## NavigationToggle 其他

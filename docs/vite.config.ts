@@ -18,6 +18,7 @@ import Components from 'unplugin-vue-components/vite'
 import { MarkdownTransform } from './vitepress/plugins/markdown-transform'
 import { linkPlugin } from './vitepress/plugins/link'
 import { anchorPlugin } from './vitepress/plugins/anchor'
+import {} from '@'
 
 
 
