@@ -23,11 +23,12 @@ jobs:
       env:
         NODE_OPTIONS: --max-old-space-size=8192
     
+
     - name: copy readme
-      run: cp README.md docs/dist/client/
+      run: cp ./README.md ./docs/dist/client
 
     - name: copy LICENSE
-      run: cp LICENSE docs/dist/client/
+      run: cp ./LICENSE ./docs/dist/client
 
 
     - name: Deploy
