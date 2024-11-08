@@ -93,6 +93,8 @@ import Circle from 'esri/geometry/Circle'
 import * as geometryEngine from 'esri/geometry/geometryEngine'
 import NavigationToggleViewModel from 'esri/widgets/NavigationToggle/NavigationToggleViewModel'
 
+import NavigationToggle from 'esri/widgets/NavigationToggle'
+
 
 
 
@@ -172,5 +174,6 @@ export {
   Circle,
   geometryEngine,
   NavigationToggleViewModel,
+  NavigationToggle,
 }
 
