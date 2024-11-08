@@ -1,5 +1,4 @@
 <script setup>
-import { defineAsyncComponent } from 'vue'
 const BasicSceneView = defineAsyncComponent(() => import('./basic-scene-view.vue'))
 </script>
 

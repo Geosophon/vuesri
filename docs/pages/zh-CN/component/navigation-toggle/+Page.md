@@ -19,7 +19,7 @@ navigation-toggle/basic
 :::demo
 navigation-toggle/rotate-pan/index
 >>>subs
-navigation-toggle/rotate-pan/pan-event.vue
+[navigation-toggle/rotate-pan/pan-event]
 >>>
 :::
 

@@ -1,3 +1,8 @@
 .h-page{
   height: var(--zz-page-height);
 }
+
+
+.vunk-shared-demo-example-showcase .va-view-x{
+  height: 450px;
+}

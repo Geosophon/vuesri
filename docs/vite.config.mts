@@ -1,10 +1,9 @@
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
-import markdown from 'unplugin-vue-markdown/vite'
 import vike from 'vike/plugin'
 
 import { AliasOptions, UserConfig, defineConfig, loadEnv } from 'vite'
-import { unocssPreferences , containerPlugin, getDefaultHighlight, preWrapperPlugin } from '@lib-env/app-utils'
+import { unocssPreferences } from '@lib-env/app-utils'
 import { appRoot, srcRoot } from './path.config'
 
 import path from 'path'
@@ -12,15 +11,9 @@ import path from 'path'
 // import Inspect from 'vite-plugin-inspect'
 import Icons from 'unplugin-icons/vite'
 import IconsResolver from 'unplugin-icons/resolver'
-
 import Components from 'unplugin-vue-components/vite'
-
-import { MarkdownTransform } from './vitepress/plugins/markdown-transform'
-import { linkPlugin } from './vitepress/plugins/link'
-import { anchorPlugin } from './vitepress/plugins/anchor'
-import {} from '@'
-
-
+import { createMarkdownPlugin } from '@vunk/shared/vite/markdown'
+import { docRoot, packagesDir } from '@lib-env/path'
 
 const alias: AliasOptions = [
   {
@@ -97,7 +90,6 @@ export default defineConfig(async ({ mode }) => {
     
     plugins: [
       
-      MarkdownTransform(),
       vike({
         prerender: true, 
       }),
@@ -108,42 +100,18 @@ export default defineConfig(async ({ mode }) => {
         include: [/\.vue$/, /\.md$/],
       }),
       vueJsx({}),
-
- 
-
-      markdown({
-        
-        markdownItOptions: {
-          html: true,
-          linkify: true,
-          highlight: (await getDefaultHighlight()),
+      await createMarkdownPlugin({
+        base,
+        demoContainerPluginSettings: {
+          root: path.resolve(docRoot, './examples'),
+          globSource: '**/*.vue',
         },
-        
-        markdownItSetup (md) {
-          md
-            .use(preWrapperPlugin)
-            .use(containerPlugin)
-            .use(linkPlugin,
-              { 
-                target: '_blank', 
-                rel: 'noreferrer', 
-              },
-              {
-                base,
-                cleanUrls: true,
-              },
-            )
-            .use(anchorPlugin)
-  
+        sourceContainerPluginSettings: {
+          root: packagesDir,
         },
-        wrapperClasses: [
-          'vp-doc',
-          'VPDoc',
-          'doc-content',
-        ],
-        
       }),
-      
+
+
 
 
 
