@@ -9,10 +9,14 @@ const dragState = reactive({
   isPanning: false,
 })
 
+sceneView.when(() => {
 // 鼠标中键事件 不传播到其他事件
-sceneView.container.addEventListener('mousedown', (event) => {
-  event.button === 1 && event.preventDefault()
+  sceneView.container?.addEventListener('mousedown', (event) => {
+    event.button === 1 && event.preventDefault()
+  })
+
 })
+
 
 
 
