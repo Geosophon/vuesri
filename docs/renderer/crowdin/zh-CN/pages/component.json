@@ -244,9 +244,10 @@
         "link": "/sketch-view-model",
         "text": "SketchViewModel"
       },
+ 
       {
-        "link": "/navigation-toggle-view-model",
-        "text": "NavigationToggleViewModel"
+        "link": "/navigation-toggle",
+        "text": "NavigationToggle"
       }
     ]
   },
