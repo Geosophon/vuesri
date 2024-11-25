@@ -11,7 +11,7 @@
 		"@types/mapbox-gl": "^2.7.19",
 		"@types/node": "^18.0.4",
 		"@vue/compiler-sfc": "^3.4.14",
-		"arcgis-js-api": "^4.29.10",
+		"arcgis-js-api": "^4.31.6",
 		"consola": "^3.2.3",
 		"fast-glob": "^3.3.2",
 		"gulp": "^4.0.2",
@@ -29,7 +29,7 @@
 		"vitest": "^2.0.3"
 	},
 	"dependencies": {
-		"@arcgis/core": "4.29.10",
+		"@arcgis/core": "4.31.6",
 		"@element-plus/icons-vue": "^2.3.1",
 		"@skzz/platform": "0.0.0-alpha.69",
 		"@vuesri-core/arcgis": "workspace:^",
@@ -61,8 +61,6 @@
 		"docker:publish": "gulp -f scripts/docker/publish.ts",
 		"cc": "gulp -f scripts/create/component/index.ts",
 		"ccd": "gulp -f scripts/create/component-docs/index.ts",
-		"app:preview": "gulp -f scripts/app/preview.ts",
-		"app:init-arcgis": "gulp -f scripts/app/init-arcgis.ts",
 		"run:task": "gulp -f scripts/task.ts",
 		"rm:nm": "find . -name \"node_modules\" -type d -prune -exec rm -rf '{}' +"
 	}

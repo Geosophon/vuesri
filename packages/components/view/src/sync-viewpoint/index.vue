@@ -31,6 +31,10 @@ if (!pView[syncInitSymbol]) {
 const cView = useView() as AllowedView
 const pViewWatcher = new ViewpointSyncHandler(pView, cView)
 const cViewWatcher = new ViewpointSyncHandler(cView, pView)
+onBeforeUnmount(() => {
+  pViewWatcher.remove()
+  cViewWatcher.remove()
+})
 
 const isTwoWay = computed(() => props.synchronization === 'two-way')
 
@@ -51,6 +55,7 @@ function initPViewToCView () {
   if (!isTwoWay.value) {
     return
   }
+
   const cInteractHandlers = cView.watch('interacting, animation', (v) => {
     if (v) {
       pViewWatcher.remove()
@@ -63,6 +68,9 @@ function initPViewToCView () {
 }
 
 pView[syncInitSymbol].set(cView, () => initPViewToCView())
+onBeforeUnmount(() => {
+  pView[syncInitSymbol].delete(cView)
+})
 
 
 const pHandler = pView.watch('interacting, animation', (newValue) => {
