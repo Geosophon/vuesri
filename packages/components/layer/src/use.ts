@@ -128,9 +128,7 @@ export function useSetLayerOptions (
     layer.minScale = props.minScale
   })
   watchEffect(() => {
-    if (layer.opacity !== undefined) {
-      layer.opacity = props.opacity
-    }
+    layer.opacity = props.opacity
   })
 
 }
