@@ -24,7 +24,7 @@ export const props = {
 
   opacity: {
     type: Number,
-    default: 1,
+    default: undefined,
   },
 
   index: {

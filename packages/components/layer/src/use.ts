@@ -5,8 +5,6 @@ import { useSetVisible } from '@vuesri-core/composables/attrs'
 import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
 import { isWithinScale } from '@vuesri-core/shared'
 
-
-
 export function useAddLayer (map: 
     __esri.Map
   |__esri.Collection<__esri.Layer>,
@@ -130,7 +128,9 @@ export function useSetLayerOptions (
     layer.minScale = props.minScale
   })
   watchEffect(() => {
-    layer.opacity = props.opacity
+    if (layer.opacity !== undefined) {
+      layer.opacity = props.opacity
+    }
   })
 
 }
