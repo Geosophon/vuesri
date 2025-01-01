@@ -48,7 +48,7 @@ export const props = {
   keepAlive: {
     type: Boolean,
     default: false,
-  }
+  },
 }
 
 export const emits = {
