@@ -16,7 +16,7 @@ const formData = reactive({
       <VkfForm 
         :form-items="formItems"
         :data="formData"
-        @setData="setData(formData, $event)"
+        @set-data="setData(formData, $event)"
       ></VkfForm>
     </template>
     <VaTdtBasemap 

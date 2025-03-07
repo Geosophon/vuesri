@@ -57,6 +57,7 @@ export default defineComponent({
       :min-scale="minScale"
       :token="token"
       :title="'tdt_web_tile_layer'"
+      :base-url-template="baseUrlTemplate"
     >
       <VaBasemapBaseLayers 
         :keep-alive="keepAlive"
@@ -73,6 +74,7 @@ export default defineComponent({
       :min-scale="minScale"
       :token="token"
       :default-options="webTileLayerOptions"
+      :base-url-template="baseUrlTemplate"
       :title="'tdt_web_tile_layer_anno'"
     >
       <VaBasemapBaseLayers

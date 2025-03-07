@@ -43,6 +43,7 @@ tdt-basemap/extends/index
 |:[maxScale](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-TileLayer.html#maxScale)|Number|18|图层最大比例尺|
 |:[minScale](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-TileLayer.html#minScale)|Number|1|图层最小比例尺|
 |[token](http://lbs.tianditu.gov.cn)|String|-|请求使用的token|
+|baseUrlTemplate|String|`https://{subDomain}.tianditu.gov.cn`|天地图服务地址|
 
 
 ## TdtBasemap Emits
