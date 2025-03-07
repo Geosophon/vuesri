@@ -48,7 +48,12 @@ export const props = {
   keepAlive: {
     type: Boolean,
     default: false,
-  }
+  },
+
+  baseUrlTemplate: {
+    type: String,
+    default: 'https://{subDomain}.tianditu.gov.cn',
+  },
 }
 
 export const emits = {

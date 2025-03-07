@@ -62,7 +62,7 @@ export default defineComponent({
 
       const data = {
         subDomains,
-        urlTemplate: `https://{subDomain}.tianditu.gov.cn`
+        urlTemplate: props.baseUrlTemplate  
           + `/${props.type}/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0`
           + `&LAYER=${urlParams.value.baseLayer}&STYLE=default`
           + `&TILEMATRIXSET=${urlParams.value.typeSR}&FORMAT=tiles&TILEMATRIX={level}&TILEROW={row}&TILECOL={col}`
@@ -71,6 +71,8 @@ export default defineComponent({
         spatialReference: props.spatialReference,
         ...props.defaultOptions,
       } as __VaWebTileLayer.DefaultOptions
+
+      console.log('defaultOptions', data)
 
       if (info.fullExtent) {
         data.fullExtent = new Extent({

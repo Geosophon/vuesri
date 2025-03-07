@@ -33,6 +33,11 @@ export const props = {
     type: Number,
     default: 2,
   },
+
+  baseUrlTemplate: {
+    type: String,
+    default: 'https://{subDomain}.tianditu.gov.cn',
+  },
 }
 
 export const emits = {

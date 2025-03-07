@@ -26,11 +26,13 @@ export default defineComponent({
     })
 
 
-    _VaLayerUse.useAddLayer(view.map.ground.layers, layer, props)
+   
     _VaLayerUse.useSetLayerBasicOptions(layer, props)
     _VaLayerUse.useScaleVisibleHandler(view, props, (v) => {
       layer.visible = v
     })
+    
+    _VaLayerUse.useAddLayer(view.map.ground.layers, layer, props)
 
     provide('vaLayer', layer)
 
