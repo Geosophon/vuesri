@@ -4,6 +4,16 @@ import { NormalObject } from '@vunk/core'
 import { Extent } from '@vuesri-core/arcgis'
 import { _VaMediaLayerCtx } from '@vuesri-core/components/media-layer'
 
+const fullExtent = new Extent({
+  xmin: -180,
+  ymin: -90,
+  xmax: 180,
+  ymax: 90,
+  spatialReference: {
+    wkid: 4326,
+  },
+})
+
 export const props = {
   /**
    * @description
@@ -48,15 +58,7 @@ export const props = {
    */
   fullExtent: {
     type: Object as PropType<__esri.Extent>,
-    default: () => new Extent({
-      xmin: -180,
-      ymin: -90,
-      xmax: 180,
-      ymax: 90,
-      spatialReference: {
-        wkid: 4326,
-      },
-    }),
+    default: () => fullExtent,
   },
 
   /* 尝试次数 */

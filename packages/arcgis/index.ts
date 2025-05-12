@@ -55,7 +55,6 @@ import SceneView from 'esri/views/SceneView'
 import Sketch from 'esri/widgets/Sketch'
 import Slice from 'esri/widgets/Slice'
 import Sublayer from 'esri/layers/support/Sublayer'
-import  * as externalRenderers from 'esri/views/3d/externalRenderers'
 
 import SpatialReference from 'esri/geometry/SpatialReference'
 
@@ -144,7 +143,6 @@ export {
   Sketch,
   Slice,
   Sublayer,
-  externalRenderers,
   SpatialReference,
   WebTileLayer,
   WFSLayer,
