@@ -11,8 +11,8 @@ export default defineComponent({
   components: {
     VaLayerHitEvents,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView()
     const map = view.map
@@ -23,7 +23,7 @@ export default defineComponent({
     ) : new WFSLayer({
       ...props.defaultOptions,
     })
-    
+
     _VaFeatureLayerUse.useSetLayerOptions(layer, props)
     watchEffect(() => {
       props.url && (layer.url = props.url)

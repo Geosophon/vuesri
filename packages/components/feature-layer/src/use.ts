@@ -13,7 +13,7 @@ export function useSetLayerOptions (layer:
   minScale: number
   title: string
   cursor: string
-  opacity: number
+  opacity?: number
 }) {
   
   _VaLayerUse.useSetLayerOptions(layer, props)

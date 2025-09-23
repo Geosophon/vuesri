@@ -1,9 +1,12 @@
 <script lang="ts" setup>
 import { VaMapView } from '@vuesri-core/components/map-view'
-import { VaWmtsLayer } from '@vuesri-core/components/wmts-layer'
+import { __VaWmtsLayer, VaWmtsLayer } from '@vuesri-core/components/wmts-layer'
 import { VaBasemap } from '@vuesri-core/components/basemap'
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 
+const layerLoad = ({ layer }: __VaWmtsLayer.LoadEvent) => {
+  console.log('WMTS layer loaded:', layer)
+}
 
 </script>
 <template>
@@ -17,6 +20,7 @@ import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers
         :active-layer="{
           id: 'IGNBase-gris',
         }"
+        @load="layerLoad"
       >
         <VaBasemapBaseLayers></VaBasemapBaseLayers>
       </VaWmtsLayer>

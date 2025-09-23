@@ -42,6 +42,7 @@ wfs-layer/capabilities/index
 |namespaceUri| string | - | The namespace URI for the layer name.|
 |geometryType| __esri.WFSLayer['geometryType'] |- |  The geometry type of features in the layer. |
 |wfsLayerInfo| __esri.WFSLayerInfo | - | 可通过 [layerInfo](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-WFSLayer.html#fromWFSLayerInfo) 实例化图层 |
+|customParameters| Object | - | An object containing key/value pairs of custom parameters to pass to the WFS service.|
 
 ## GeoServer 
 

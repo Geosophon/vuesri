@@ -22,7 +22,9 @@ export function useAddLayer (map: __esri.Collection<__esri.Sublayer>, layer: __e
 }): void
 export function useAddLayer (map, layer, props) {
   const getLayers = ():__esri.Layer[] => {
-    return map instanceof EsriMap ? map.layers : map 
+    return map instanceof EsriMap 
+      ? map.layers as unknown as __esri.Layer[] 
+      : map 
   }
   if (props.orphan) return // 如果当前组件被标记为孤儿，则不添加该节点
   layer[sIndex] = props.index // 记录期望顺序
@@ -73,7 +75,7 @@ export function useSetLayerBasicOptions (
     visible: boolean
     title: string
     cursor: string
-    opacity: number
+    opacity?: number
   },
 ) {
   useSetVisible(layer, props)
@@ -84,6 +86,7 @@ export function useSetLayerBasicOptions (
     layer[sCursor] = props.cursor
   })
   watchEffect(() => {
+    if (props.opacity === undefined) return
     layer.opacity = props.opacity
   })
 }
@@ -112,7 +115,7 @@ export function useSetLayerOptions (
   minScale: number
   title: string
   cursor: string
-  opacity: number
+  opacity?: number
 }) {
   useSetLayerBasicOptions(layer, props)
   watchEffect(() => {
