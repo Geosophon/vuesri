@@ -5,6 +5,7 @@ import { sMitter } from '@vuesri-core/shared/symbol'
 import { ToggleHandler } from '@vunk/core/shared/utils-class'
 import { AnyFunc } from '@vunk/core'
 import { throttle } from 'lodash-es'
+import { reactiveUtils } from '@vuesri-core/arcgis/4.23'
 export default defineComponent({
   setup () {
     const view = useView()
@@ -18,7 +19,8 @@ export default defineComponent({
         this.handler = handler
       }
       add () {
-        const hr = view.watch(this.propertyName, this.handler)
+        // const hr = view.watch(this.propertyName, this.handler)
+        const hr = reactiveUtils.watch(() => view[this.propertyName], this.handler)
         this.removeHandler = hr.remove
       }
     }

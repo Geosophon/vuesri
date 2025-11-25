@@ -5,7 +5,7 @@ import { VaGeojsonLayer, __VaGeojsonLayer } from '@vuesri-core/components/geojso
 import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { SimpleMarkerSymbol, SimpleRenderer, PointSymbol3D } from '@vuesri-core/arcgis'
-import { ObjectSymbol3DLayer } from 'esri/symbols'
+import { ObjectSymbol3DLayer } from '@arcgis/core/symbols'
 
 const base = import.meta.env.VITE_BASE_URL
 const url = base + '/data/geojson/point1w.json'

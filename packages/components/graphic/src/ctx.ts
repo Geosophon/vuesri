@@ -13,7 +13,7 @@ export const props = {
     default: null,
   },
   symbol: {
-    type: Object as PropType<__esri.Symbol>,
+    type: Object as PropType<__esri.Graphic['symbol']>,
     default: () => ({
       type: 'simple-marker', // autocasts as new SimpleMarkerSymbol()
       color: [226, 119, 40],

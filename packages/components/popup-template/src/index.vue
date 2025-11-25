@@ -6,13 +6,13 @@ import { PopupTemplate } from '@vuesri-core/arcgis'
 import { useView } from '@vuesri-core/shared/use'
 import { reactiveUtils } from '@vuesri-core/arcgis/4.23'
 type MapValue<T> = T extends Map<any, infer V> ? V : never
-
+type View = __esri.MapView | __esri.SceneView
 export default defineComponent({
   name: 'VaPopupTemplate',
   props,
   emits,
-  setup (props, { emit }) {
-    const view = useView()
+  setup (props, { emit }) { 
+    const view = useView() as View
     const instance = inject<{ popupTemplate: __esri.PopupTemplate } | null>('vaSublayer', null) 
     || inject<{ popupTemplate: __esri.PopupTemplate } | null>('vaLayer', null)
     
@@ -48,7 +48,7 @@ export default defineComponent({
 
 
     /* 弹窗关闭时，清除缓存 */
-    const handler = reactiveUtils.when(() => view.popup.visible, (v) => {
+    const handler = reactiveUtils.when(() => view.popup?.visible, (v) => {
       if (!v) graphicToNode.value.clear()
     })
 

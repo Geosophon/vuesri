@@ -6,10 +6,10 @@ import { Print } from '@vuesri-core/arcgis'
 import { useAddUi } from '@vuesri-core/components/view-ui/src/use'
 export default defineComponent({
   name: 'VaPrint',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
-    const view = useView()
+    const view = useView() as __esri.MapView
 
     const uiNode = ref()
     const ready = ref(false)

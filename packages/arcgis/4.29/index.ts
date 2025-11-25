@@ -1,4 +1,4 @@
-import IntegratedMesh3DTilesLayer from 'esri/layers/IntegratedMesh3DTilesLayer'
+import IntegratedMesh3DTilesLayer from '@arcgis/core/layers/IntegratedMesh3DTilesLayer'
 
 export {
   IntegratedMesh3DTilesLayer,

@@ -62,7 +62,7 @@ export const MaskingLayerView2D = BaseLayerView2D.createSubclass<{
 
           // 转坐标系
           layerView.projectedGeometry = projection.project(
-            layer.geometry,
+            layer.geometry as never,
             layer.tileInfo.spatialReference,
             projection.getTransformation(
               layer.geometry.spatialReference,

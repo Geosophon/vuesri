@@ -9,9 +9,9 @@ export function useCreateFreehandPolygon (
   options: {
     
     // 预览
-    previewSymbol?: __esri.Symbol
+    previewSymbol?: __esri.Graphic['symbol']
     // 确认
-    symbol?: __esri.Symbol
+    symbol?: __esri.Graphic['symbol']
 
   } = {},
 ) {
@@ -87,13 +87,16 @@ export function useCreateFreehandPolygon (
     if (!view.graphics.includes(previewGraphic)) {
       const { x, y } = event
       const point = view.toMap({ x, y })
+      if (!point) {
+        return
+      }
 
       const polygon = new Polygon({
         spatialReference: view.spatialReference,
         rings: [[
-          [point.x, point.y, point.z],
-          [point.x, point.y, point.z],
-          [point.x, point.y, point.z],
+          [point.x, point.y, point.z as never],
+          [point.x, point.y, point.z as never],
+          [point.x, point.y, point.z as never],
         ]],
       })
 
@@ -114,7 +117,7 @@ export function useCreateFreehandPolygon (
     polygon.insertPoint(
       0, 
       polygon.rings[0].length, 
-      point,
+      point!,
     )
 
     previewGraphic.geometry = polygon.clone()
@@ -146,7 +149,7 @@ export function useCreateFreehandPolygon (
     }
     const g = new Graphic({
       geometry: geometryEngine.generalize(
-        previewGraphic.geometry,
+        previewGraphic.geometry!,
         0.0001,
       ),
       symbol: symbol,
