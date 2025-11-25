@@ -8,14 +8,14 @@ export const useCreateCircle = (
   layer: MaybeRef<__esri.GraphicsLayer | undefined>,
   options?: {
     // 浮动的点
-    floatingPointSymbol?: __esri.Symbol
+    floatingPointSymbol?: __esri.Graphic['symbol']
     // 圆心控制点
-    centerControlPointSymbol?: __esri.Symbol
+    centerControlPointSymbol?: __esri.Graphic['symbol']
 
     // 预览圆形
-    previewSymbol?: __esri.Symbol
+    previewSymbol?: __esri.Graphic['symbol']
     // 圆形
-    symbol?: __esri.Symbol
+    symbol?: __esri.Graphic['symbol']
 
 
   },

@@ -1,4 +1,4 @@
-import  * as externalRenderers from 'esri/views/3d/externalRenderers'
+import  * as externalRenderers from '@arcgis/core/views/3d/externalRenderers'
 
 
 export {

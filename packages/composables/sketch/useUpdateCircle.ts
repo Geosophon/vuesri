@@ -6,9 +6,9 @@ export const useUpdateCircle = (
   graphic: MaybeRef<__esri.Graphic | undefined>,
   options?: {
     // 圆心控制点
-    centerControlPointSymbol?: __esri.Symbol
+    centerControlPointSymbol?: __esri.Graphic['symbol']
     // 半径控制点
-    radiusControlPointSymbol?: __esri.Symbol
+    radiusControlPointSymbol?: __esri.Graphic['symbol']
   },
 ) => {
 
@@ -126,8 +126,8 @@ export const useUpdateCircle = (
             spatialReference: view.spatialReference,
           }),
           new Point({
-            longitude: newRadiusPoint.longitude,
-            latitude: newRadiusPoint.latitude,
+            longitude: newRadiusPoint!.longitude,
+            latitude: newRadiusPoint!.latitude,
             spatialReference: view.spatialReference,
           }),
           'meters',

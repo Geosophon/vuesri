@@ -38,22 +38,23 @@ export default defineComponent({
 
     /* create */
     const createHandle = sketchViewModel.on('create', (e) => {
+      const layer = sketchViewModel.layer as __esri.GraphicsLayer
       if (e.state === 'start') {
 
         if (!props.multiple) { // 仅绘制单面
-          sketchViewModel.layer.removeAll()
+          layer.removeAll()
         }
 
       } else if (e.state === 'complete') {
 
         if (!props.multiple
-            && sketchViewModel.layer.graphics.length > 1
-            && e.graphic.geometry.type === 'point'
+            && layer.graphics.length > 1
+            && e.graphic.geometry?.type === 'point'
         ) { // 绘制点 没有start事件
-          sketchViewModel.layer.remove(sketchViewModel.layer.graphics.getItemAt(0))
+          layer.remove(layer.graphics.getItemAt(0)!)
         }
         
-        emit('update:modelValue', [...sketchViewModel.layer.graphics])
+        emit('update:modelValue', [...layer.graphics])
       }
     })
     onUnmounted(() => {
@@ -63,8 +64,9 @@ export default defineComponent({
 
     /* update */
     const updateHandle = sketchViewModel.on('update', (e) => {
+      const layer = sketchViewModel.layer as __esri.GraphicsLayer
       if (e.state === 'complete') {
-        emit('update:modelValue', [...sketchViewModel.layer.graphics])
+        emit('update:modelValue', [...layer.graphics])
       }
     })
     onUnmounted(() => {

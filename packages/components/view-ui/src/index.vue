@@ -8,7 +8,7 @@ export default defineComponent({
   props,
   emits,
   setup (props, { emit }) {
-    const view = useView()
+    const view = useView() as __esri.MapView | __esri.SceneView
     const viewUiNode = ref<HTMLDivElement>()
 
     // core

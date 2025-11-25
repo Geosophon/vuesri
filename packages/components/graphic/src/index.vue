@@ -11,8 +11,8 @@ export default defineComponent({
   components: {
     VaGraphicHitEvents,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView()
     const layer = inject<__esri.GraphicsLayer|null>('vaGraphicsLayer', null)
@@ -33,6 +33,7 @@ export default defineComponent({
       graphic.geometry = props.geometry as __esri.Geometry
 
       !hasSpatial && graphic.geometry && view.when(() => {
+        if (!graphic.geometry) return
         graphic.geometry.spatialReference = (props.spatialReference || view.spatialReference) as __esri.SpatialReference
       })
 

@@ -1,13 +1,13 @@
 <script lang="ts" setup>
 import { VaGeojsonLayer, __VaGeojsonLayer } from '@vuesri-core/components/geojson-layer'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
-import { PolygonSymbol3D, ExtrudeSymbol3DLayer, SimpleRenderer } from '@vuesri-core/arcgis'
+import { PolygonSymbol3D, ExtrudeSymbol3DLayer, SimpleRenderer, ClassBreaksRenderer } from '@vuesri-core/arcgis'
 import { VaSceneView } from '@vuesri/core'
 import { VkfForm, __VkfForm } from '@vunk/form'
 import { reactive } from 'vue'
 import { setData } from '@vunk/core'
 import { useReloaded } from '@vunk/core/composables'
-import { ClassBreaksRenderer } from 'esri/renderers'
+
 
 const base = import.meta.env.VITE_BASE_URL
 const formdata = reactive({

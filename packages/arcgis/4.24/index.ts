@@ -1,10 +1,10 @@
-import LocalMediaElementSource from 'esri/layers/support/LocalMediaElementSource'
+import LocalMediaElementSource from '@arcgis/core/layers/support/LocalMediaElementSource'
 
-import VideoElement from 'esri/layers/support/VideoElement'
+import VideoElement from '@arcgis/core/layers/support/VideoElement'
 import ExtentAndRotationGeoreference from '@arcgis/core/layers/support/ExtentAndRotationGeoreference'
 
-import ImageElement from 'esri/layers/support/ImageElement'
-import MediaLayer from 'esri/layers/MediaLayer'
+import ImageElement from '@arcgis/core/layers/support/ImageElement'
+import MediaLayer from '@arcgis/core/layers/MediaLayer'
 
 
 export {

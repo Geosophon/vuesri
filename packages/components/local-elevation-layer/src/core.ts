@@ -75,7 +75,7 @@ class LocalElevationLayer extends BaseElevationLayer {
    
   }
 
-  async load (signal?: AbortSignal) {
+  async load (signal) {
     const res = await super.load(signal)
     return res
   }
@@ -113,7 +113,7 @@ class LocalElevationLayer extends BaseElevationLayer {
     const values = new Float32Array(size_1 * size_1).fill(0.0) as unknown as number[]
 
     const data = {
-      values,
+      values: values as unknown as Float32Array,
       width: size_1,
       height: size_1,
       maxZError: -1000,
