@@ -1,7 +1,7 @@
 <script lang="ts">
 import { props, emits } from './ctx'
 import { defineComponent, watchEffect } from 'vue'
-import { BuildingSceneLayer } from '@vuesri-core/arcgis'
+import { BuildingSceneLayer, Map } from '@vuesri-core/arcgis'
 import { _VaLayerUse } from '@vuesri-core/components/layer'
 import { useSceneView } from '@vuesri-core/composables'
 export default defineComponent({
@@ -10,7 +10,7 @@ export default defineComponent({
   emits,
   setup (props, { emit }) {
     const view = useSceneView()
-    const map = view.map
+    const map = view.map as Map
     const layer = new BuildingSceneLayer({
       ...props.defaultOptions,
     })

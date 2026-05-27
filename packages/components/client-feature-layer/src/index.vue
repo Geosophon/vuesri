@@ -6,7 +6,7 @@ import { _VaLayerUse } from '@vuesri-core/components/layer'
 
 import { _VaFeatureLayerUse } from '@vuesri-core/components/feature-layer'
 import { VaLayerHitEvents, _VaLayerHitEventsCtx } from '@vuesri-core/components/layer-hit-events'
-import { FeatureLayer, Graphic } from '@vuesri-core/arcgis'
+import { FeatureLayer, Graphic, Map } from '@vuesri-core/arcgis'
 import mitt from 'mitt'
 import { sMitter } from '@vuesri-core/shared/symbol'
 import type Field from '@arcgis/core/layers/support/Field'
@@ -20,7 +20,7 @@ export default defineComponent({
   emits,
   setup (props, { emit }) {
     const view = useView()
-    const map = view.map
+    const map = view.map as Map
     const hitEmits = _VaLayerHitEventsCtx.createOnEmits(emit)
     // core
     const layer = new FeatureLayer({

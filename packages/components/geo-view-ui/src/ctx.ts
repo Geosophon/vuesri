@@ -4,7 +4,7 @@ import type Geometry from '@arcgis/core/geometry/Geometry'
 
 export const props = {
   geometry: {
-    type: Object as PropType<Geometry>,
+    type: Object as PropType<Geometry | null>,
     default: undefined,
   },
   visible: {

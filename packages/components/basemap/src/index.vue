@@ -2,7 +2,7 @@
 import { props, emits } from './ctx'
 import { defineComponent, onUnmounted, provide, watchEffect } from 'vue'
 import { useView } from '@vuesri-core/shared/use'
-import { Basemap } from '@vuesri-core/arcgis'
+import { Basemap, Map } from '@vuesri-core/arcgis'
 import type SpatialReference from '@arcgis/core/geometry/SpatialReference'
 import type Layer from '@arcgis/core/layers/Layer'
 import type Collection from '@arcgis/core/core/Collection'
@@ -13,7 +13,7 @@ export default defineComponent({
   emits,
   setup (props, { emit, slots }) {
     const view = useView()
-    const map = view.map
+    const map = view.map as Map
     const originBasemap = map.basemap
 
     const basemap = new Basemap({
