@@ -4,8 +4,9 @@ import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaDerivedMapView } from '@vuesri-core/components/derived-map-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { ref } from 'vue'
+import type { SceneViewProperties } from "@arcgis/core/views/SceneView";
 
-const viewOptions:__esri.SceneViewProperties = {
+const viewOptions:SceneViewProperties = {
   zoom: 10,
   center: [116.46, 39.92],
 }

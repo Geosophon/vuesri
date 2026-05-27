@@ -1,12 +1,13 @@
 <script lang="ts" setup>
 import { VaMapView } from '@vuesri-core/components/map-view'
 import { Map } from '@vuesri-core/arcgis'
+import type { MapViewProperties } from "@arcgis/core/views/MapView";
+import type arcgisCoreMap from "@arcgis/core/Map";
 
-
-const map:__esri.Map = new Map({
+const map:arcgisCoreMap = new Map({
   basemap: 'arcgis-imagery',
 })
-const defaultOptions: __esri.MapViewProperties = {
+const defaultOptions: MapViewProperties = {
   map,
   center: [-109.254161, 44.920980],
   zoom: 18,

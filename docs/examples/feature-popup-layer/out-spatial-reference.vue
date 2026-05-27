@@ -4,10 +4,12 @@ import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { VaServerFeatureLayer, __VaServerFeatureLayer } from '@vuesri-core/components/server-feature-layer'
 import { VaFeaturePopupLayer } from '@vuesri-core/components/feature-popup-layer'
 import { VaViewWhen } from '@vuesri-core/components/view-when'
+import type SceneView from "@arcgis/core/views/SceneView";
+
 const url = 'https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/US_National_Parks_Annual_Visitation/FeatureServer/0'
 
 const layerLoad:__VaServerFeatureLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
   await e.layer.when()
   view.goTo(e.layer.fullExtent)
 }

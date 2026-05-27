@@ -4,6 +4,7 @@ import { SimpleRenderer, CIMSymbol } from '@vuesri-core/arcgis'
 import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { VaServerFeatureLayer } from '@vuesri-core/components/server-feature-layer'
+import type { CIMTextSymbol } from "@arcgis/core/symbols/cim/types";
 
 const renderer = new SimpleRenderer({
   symbol: new CIMSymbol({
@@ -65,7 +66,7 @@ const renderer = new SimpleRenderer({
                     ],
                   },
                   verticalAlignment: 'Center',
-                } as __esri.CIMTextSymbol,
+                } as CIMTextSymbol,
                 primitiveName: 'textStringTest',
                 textString: '10',
               },

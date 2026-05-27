@@ -1,11 +1,13 @@
 import { levelToScale } from '@vuesri-core/shared/config/tile-info/4490'
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
+import type { WebTileLayerProperties } from '@arcgis/core/layers/WebTileLayer'
+import type { SpatialReferenceProperties } from '@arcgis/core/geometry/SpatialReference'
 
 export const props = {
   
   spatialReference: {
-    type: Object as PropType<__esri.SpatialReferenceProperties>,
+    type: Object as PropType<SpatialReferenceProperties>,
     default: () => ({ wkid: 4326 }),
   },
   type: {
@@ -37,8 +39,8 @@ export const props = {
     default: undefined,
   },
   webTileLayerOptions: {
-    type: Object as PropType<__esri.WebTileLayerProperties>,
-    default: () => ({} as __esri.WebTileLayerProperties),
+    type: Object as PropType<WebTileLayerProperties>,
+    default: () => ({} as WebTileLayerProperties),
   },
 
   /**

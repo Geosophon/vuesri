@@ -1,13 +1,16 @@
 import { ReturnVoid } from '@vunk/core'
+import type Extent from '@arcgis/core/geometry/Extent'
+import type WMSLayer from '@arcgis/core/layers/WMSLayer'
+import type View from '@arcgis/core/views/View'
 
 export interface LoadEvent {
-  view: __esri.View
-  layer: __esri.WMSLayer
+  view: View
+  layer: WMSLayer
 }
 
 export type OnLoad = (event: LoadEvent) => ReturnVoid
 
-export interface Layer extends __esri.WMSLayer {
+export interface Layer extends WMSLayer {
   resourceInfo: {
     layers: ResourceInfoLayer[],
   }
@@ -15,8 +18,8 @@ export interface Layer extends __esri.WMSLayer {
 
 export interface ResourceInfoLayer {
 
-  extent: __esri.Extent,
-  fullExtents: __esri.Extent[],
+  extent: Extent,
+  fullExtents: Extent[],
   id: number,
   maxScale: number,
   minScale: number,

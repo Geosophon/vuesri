@@ -5,9 +5,10 @@ import { ref, shallowReactive } from 'vue'
 import { rLayers as rLayersApi, geoserver } from './request'
 import { VaPopupTemplate, VaSceneView, VaTdtBasemap, VaWmsLayer, __VaWmsLayer } from '@vuesri/core'
 import { VaWmsLayerPopupTemplate } from '@vuesri-core/components/wms-layer-popup-template'
+import type SceneView from "@arcgis/core/views/SceneView";
 
 const layerLoad: __VaWmsLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
   await e.layer.when()
   view.goTo(e.layer.fullExtent)
 }

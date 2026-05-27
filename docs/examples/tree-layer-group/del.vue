@@ -11,6 +11,8 @@ import { VaMapImageLayer } from '@vuesri-core/components/map-image-layer'
 import { VaSublayer } from '@vuesri-core/components/sublayer'
 import { lods } from '@vuesri-core/shared/config/tile-info/3857'
 import { ref } from 'vue'
+import type LOD from "@arcgis/core/layers/support/LOD";
+import type { MapViewProperties } from "@arcgis/core/views/MapView";
 
 interface TreeNode extends __VaTreeLayerGroup.TreeNode {
   layer?: {
@@ -38,9 +40,9 @@ const fullExtent = {
     wkid: 4326,
   },
 }
-const mapViewOptions: __esri.MapViewProperties = {
+const mapViewOptions: MapViewProperties = {
   constraints: {
-    lods: lods.slice(2, 19) as unknown as __esri.LOD[],
+    lods: lods.slice(2, 19) as unknown as LOD[],
   },
   extent: fullExtent,
 

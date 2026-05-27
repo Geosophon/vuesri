@@ -1,6 +1,7 @@
 import { PropType } from 'vue'
 import { ClickEvent, Cluster3DLayerProperties, LoadEvent, PointerMoveEvent } from './types'
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
+import type Graphic from '@arcgis/core/Graphic'
 
 export const props = {
   ..._VaLayerCtx.props,
@@ -10,7 +11,7 @@ export const props = {
   },
 
   source: {
-    type: Array as PropType<__esri.Graphic[]>,
+    type: Array as PropType<Graphic[]>,
     default: () => [],
   },
 }

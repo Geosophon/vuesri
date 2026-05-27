@@ -8,6 +8,7 @@ import { reactive, shallowRef, watchEffect } from 'vue'
 import { setData } from '@vunk/core'
 import { VaSketch } from '@vuesri-core/components/sketch'
 import { VaGraphicsLayer } from '@vuesri-core/components/graphics-layer'
+import type Graphic from "@arcgis/core/Graphic";
 
 const formdata = reactive({
   type: 'default',
@@ -40,7 +41,7 @@ const fromItems:__VkfForm.FormItem[] = [
   },
 
 ]
-const sketchValue = shallowRef<__esri.Graphic[]>([])
+const sketchValue = shallowRef<Graphic[]>([])
 
 
 // 默认

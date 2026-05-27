@@ -1,5 +1,7 @@
 import { ReturnVoid } from '@vunk/core'
+import type MapView from '@arcgis/core/views/MapView'
+
 export type LoadEvent = {
-  view: __esri.MapView
+  view: MapView
 }
 export type OnLoad = (e:LoadEvent) => ReturnVoid

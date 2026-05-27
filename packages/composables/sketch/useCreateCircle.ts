@@ -3,19 +3,25 @@ import { useView } from '@vuesri-core/composables'
 import { useViewCursorToggle } from '@vuesri-core/composables/style'
 import { MaybeRef, onBeforeUnmount, unref } from 'vue'
 import { ControlPointType } from './const'
+import type Point from '@arcgis/core/geometry/Point'
+import type { PointerMoveEvent, ClickEvent } from '@arcgis/core/views/input/types'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
+import type arcgisCoreGraphic from '@arcgis/core/Graphic'
+import type GraphicsLayer from '@arcgis/core/layers/GraphicsLayer'
 
 export const useCreateCircle = (
-  layer: MaybeRef<__esri.GraphicsLayer | undefined>,
+  layer: MaybeRef<GraphicsLayer | undefined>,
   options?: {
     // 浮动的点
-    floatingPointSymbol?: __esri.Graphic['symbol']
+    floatingPointSymbol?: arcgisCoreGraphic['symbol']
     // 圆心控制点
-    centerControlPointSymbol?: __esri.Graphic['symbol']
+    centerControlPointSymbol?: arcgisCoreGraphic['symbol']
 
     // 预览圆形
-    previewSymbol?: __esri.Graphic['symbol']
+    previewSymbol?: arcgisCoreGraphic['symbol']
     // 圆形
-    symbol?: __esri.Graphic['symbol']
+    symbol?: arcgisCoreGraphic['symbol']
 
 
   },
@@ -51,7 +57,7 @@ export const useCreateCircle = (
 
 
 
-  const view = useView() as __esri.MapView | __esri.SceneView
+  const view = useView() as MapView | SceneView
   const { viewCursorAdd, viewCursorRemove } = useViewCursorToggle('crosshair')
 
   const handles = new Handles()
@@ -104,7 +110,7 @@ export const useCreateCircle = (
  
   }
 
-  function clickHandler (event: __esri.ViewClickEvent) {
+  function clickHandler (event: ClickEvent) {
 
     // 若无圆心则创建圆心
     if (!view.graphics.includes(centerControlGraphic)) { 
@@ -118,15 +124,15 @@ export const useCreateCircle = (
   }
 
   function pointerMoveHandler (
-    event: __esri.ViewPointerMoveEvent,
+    event: PointerMoveEvent,
   ) {
     const { x, y } = event
     floatingGraphic.geometry = view.toMap({ x, y })
     view.graphics.add(floatingGraphic)
 
     if (view.graphics.includes(previewGraphic)) {
-      const center = centerControlGraphic.geometry as __esri.Point
-      const radius = center.distance(floatingGraphic.geometry as __esri.Point)
+      const center = centerControlGraphic.geometry as Point
+      const radius = center.distance(floatingGraphic.geometry as Point)
 
       previewGraphic.geometry = new Circle({
         center: centerControlGraphic.geometry,

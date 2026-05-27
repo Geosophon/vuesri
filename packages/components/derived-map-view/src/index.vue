@@ -4,6 +4,8 @@ import { defineComponent, provide } from 'vue'
 import { VaMapView, _VaMapViewCtx } from '@vuesri-core/components/map-view'
 import { useView } from '@vuesri-core/composables'
 import { ViewSyncViewpoint } from '@vuesri-core/components/view'
+import type MapView from '@arcgis/core/views/MapView'
+import type SceneView from '@arcgis/core/views/SceneView'
 
 export default defineComponent({
   name: 'VaDerivedMapView',
@@ -15,7 +17,7 @@ export default defineComponent({
   emits,
   setup (props) {
     const coreProps = _VaMapViewCtx.createBindProps(props)
-    const pView = useView() as __esri.SceneView | __esri.MapView
+    const pView = useView() as SceneView | MapView
     provide('vaParentView', pView)
     return {
       coreProps,

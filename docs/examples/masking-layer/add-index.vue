@@ -8,6 +8,9 @@ import { shallowRef } from 'vue'
 import { VaGraphicsLayer } from '@vuesri-core/components/graphics-layer'
 import { VaGraphic } from '@vuesri-core/components/graphic'
 import { VaGeojsonLayer, __VaGeojsonLayer } from '@vuesri-core/components/geojson-layer'
+import type MapView from "@arcgis/core/views/MapView";
+import type geometryPolygon from "@arcgis/core/geometry/Polygon";
+
 const geojsonUrl = import.meta.env.VITE_BASE_URL + '/data/cell.json'
 const geometry2 = new Polygon({
   rings: [
@@ -30,7 +33,7 @@ const geometry1 = new Polygon({
     ],
   ],
 })
-const geometry = shallowRef<__esri.Polygon>(geometry2) 
+const geometry = shallowRef<geometryPolygon>(geometry2) 
 
 const show = shallowRef(false)
 const maskingIndex = shallowRef(99)
@@ -50,7 +53,7 @@ const renderer = new SimpleRenderer({
   },
 })
 const layerLoad: __VaGeojsonLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.MapView
+  const view = e.view as MapView
   await e.layer.when()
   view.goTo(e.layer.fullExtent)
 }

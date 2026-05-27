@@ -4,7 +4,10 @@ import { reactiveUtils } from '@vuesri-core/arcgis/4.23'
 import { useMediaLayer } from '@vuesri-core/composables'
 import { AnyFunc, NormalObject } from '@vunk/core'
 import { onUnmounted, shallowRef } from 'vue'
-
+import type { MediaElement } from '@arcgis/core/layers/media/types'
+import type Collection from '@arcgis/core/core/Collection'
+import type { ResourceHandle } from '@arcgis/core/core/Handles'
+import type LayerView from '@arcgis/core/views/layers/LayerView'
 
 const props = defineProps({
   /* 尝试次数 */
@@ -26,10 +29,10 @@ const layer = useMediaLayer()
 const source = layer.source
 const retriesSymbol = '__va_media_layer_retries'
 
-const layerViewRef = shallowRef<__esri.LayerView>()
-const handles:__esri.Handle[] = []
+const layerViewRef = shallowRef<LayerView>()
+const handles:ResourceHandle[] = []
 const retryMap = new WeakMap<
-  __esri.MediaElement,
+  MediaElement,
   Promise<boolean>
 >()
 
@@ -55,7 +58,7 @@ const whenUpdated = (cb: AnyFunc) => {
 
 
 
-type RealMediaElement = __esri.MediaElement & {
+type RealMediaElement = MediaElement & {
   [retriesSymbol]?: number
   loadStatus: 'failed' | 'loaded'
 }
@@ -70,8 +73,8 @@ if (source instanceof LocalMediaElementSource) {
 
 
 function initRetryWatcher (
-  elements: __esri.Collection<
-    __esri.MediaElement
+  elements: Collection<
+    MediaElement
 >) {
   elements
     .filter((item: RealMediaElement) => {
@@ -139,7 +142,7 @@ function initRetryWatcher (
 }
 
 
-function cloneMediaElement <T extends __esri.MediaElement> (
+function cloneMediaElement <T extends MediaElement> (
   item: T,
   customOptions:NormalObject = {},
 ) {

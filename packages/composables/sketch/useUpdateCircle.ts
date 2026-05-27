@@ -1,14 +1,20 @@
 import { Circle, geometryEngine, Graphic, Handles, Point, SimpleMarkerSymbol } from '@vuesri-core/arcgis'
 import { useView } from '@vuesri/core'
 import { MaybeRef, onBeforeUnmount, shallowRef, unref } from 'vue'
+import type geometryPoint from '@arcgis/core/geometry/Point'
+import type geometryCircle from '@arcgis/core/geometry/Circle'
+import type Polygon from '@arcgis/core/geometry/Polygon'
+import type arcgisCoreGraphic from '@arcgis/core/Graphic'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
 
 export const useUpdateCircle = (
-  graphic: MaybeRef<__esri.Graphic | undefined>,
+  graphic: MaybeRef<arcgisCoreGraphic | undefined>,
   options?: {
     // 圆心控制点
-    centerControlPointSymbol?: __esri.Graphic['symbol']
+    centerControlPointSymbol?: arcgisCoreGraphic['symbol']
     // 半径控制点
-    radiusControlPointSymbol?: __esri.Graphic['symbol']
+    radiusControlPointSymbol?: arcgisCoreGraphic['symbol']
   },
 ) => {
 
@@ -34,7 +40,7 @@ export const useUpdateCircle = (
   })
 
 
-  const view = useView() as __esri.MapView | __esri.SceneView
+  const view = useView() as MapView | SceneView
   const handles = new Handles()
 
 
@@ -46,7 +52,7 @@ export const useUpdateCircle = (
     symbol: radiusControlPointSymbol,
   })
 
-  const currentDragGraphic = shallowRef<__esri.Graphic>()
+  const currentDragGraphic = shallowRef<arcgisCoreGraphic>()
 
 
   function start () {
@@ -60,7 +66,7 @@ export const useUpdateCircle = (
     // view.graphics.add(highlightExtent)
 
     // 2.添加中心控制点  
-    const geometry = g.geometry as __esri.Circle | __esri.Polygon
+    const geometry = g.geometry as geometryCircle | Polygon
     const center = geometry.centroid
   
     centerControlGraphic.geometry = center
@@ -98,15 +104,15 @@ export const useUpdateCircle = (
         g.geometry = new Circle({
           ...g.geometry,
           center: newCenter,
-          radius: (g.geometry as __esri.Circle).radius,
-          radiusUnit: (g.geometry as __esri.Circle).radiusUnit,
+          radius: (g.geometry as geometryCircle).radius,
+          radiusUnit: (g.geometry as geometryCircle).radiusUnit,
         })
 
         // 更新半径控制点
-        const radiusPoint = (g.geometry as __esri.Circle).getPoint(
+        const radiusPoint = (g.geometry as geometryCircle).getPoint(
           0, 
           Math.floor(
-            (g.geometry as __esri.Circle).rings[0].length  / 12, 
+            (g.geometry as geometryCircle).rings[0].length  / 12, 
           ),
         )
         radiusControlGraphic.geometry = radiusPoint
@@ -116,7 +122,7 @@ export const useUpdateCircle = (
       if (currentDragGraphic.value === radiusControlGraphic) {
         const newRadiusPoint = view.toMap({ x: event.x, y: event.y })
         radiusControlGraphic.geometry = newRadiusPoint
-        const centerRaw = centerControlGraphic.geometry as __esri.Point
+        const centerRaw = centerControlGraphic.geometry as geometryPoint
 
         const d2 = geometryEngine.distance(
           // center

@@ -8,17 +8,21 @@ import { Deferred } from '@vunk/core/shared/utils-promise'
 import { VkAsyncTeleport } from '@vunk/core'
 import { DocumentChecked } from '@element-plus/icons-vue'
 import { VaGraphicsLayer } from '@vuesri-core/components/graphics-layer'
+import type MapView from "@arcgis/core/views/MapView";
+import type SceneView from "@arcgis/core/views/SceneView";
+import type Graphic from "@arcgis/core/Graphic";
+
 const props = defineProps({
   modelValue: {
-    type: Array<__esri.Graphic>,
+    type: Array<Graphic>,
     default: () => [],
   },
 })
 const emit = defineEmits(['update:modelValue'])
 
 const dialogShow = ref(false)
-const pView = useView() as __esri.SceneView
-const viewDef = new Deferred<__esri.MapView>()
+const pView = useView() as SceneView
+const viewDef = new Deferred<MapView>()
 
 /* 同步 pView 和 viewDef 中 view 的extent */
 pView.watch('extent', async (e) => {

@@ -1,7 +1,7 @@
 import { PropType } from 'vue'
 import { ClickEvent } from './types'
 import { NormalObject } from '@vunk/core'
-
+import type { ClickEvent as ViewClickEvent } from '@arcgis/core/views/input/types'
 
 export const props = {
   extras: {
@@ -11,7 +11,7 @@ export const props = {
 
   createQueryParameters: {
     type: Function as PropType<
-      (e: __esri.ViewClickEvent) => NormalObject
+      (e: ViewClickEvent) => NormalObject
     >,
     default: undefined,
   },

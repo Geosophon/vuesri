@@ -3,8 +3,9 @@ import { VaMediaLayer } from '@vuesri-core/components/media-layer'
 import { Extent } from '@vuesri-core/arcgis'
 import { LocalMediaElementSource, ImageElement, ExtentAndRotationGeoreference } from '@vuesri-core/arcgis/4.24'
 import cloudImg from './img.png'
+import type supportLocalMediaElementSource from "@arcgis/core/layers/support/LocalMediaElementSource";
 
-const source: __esri.LocalMediaElementSource = new LocalMediaElementSource({
+const source: supportLocalMediaElementSource = new LocalMediaElementSource({
   elements: [
     new ImageElement({
       image: cloudImg,

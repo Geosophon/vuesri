@@ -8,6 +8,8 @@ import { VaServerFeatureLayer, __VaServerFeatureLayer } from '@vuesri-core/compo
 import { VaGeojsonLayer, __VaGeojsonLayer } from '@vuesri-core/components/geojson-layer'
 import { useRequestInterceptor } from '@vuesri-core/composables/config'
 import { VaTdtWebTileLayer } from '@vuesri-core/components/tdt-web-tile-layer'
+import type MapView from "@arcgis/core/views/MapView";
+
 const base = import.meta.env.BASE_URL
 // { code: 200, data: GeoJSON }
 const url = window.origin + base + 'data/cellwrap.json'
@@ -31,7 +33,7 @@ interceptorToggle.add()
 
 const layerLoad:__VaGeojsonLayer.OnLoad = async  (e) => {
   await e.layer.when()
-  const view = e.view as __esri.MapView
+  const view = e.view as MapView
   view.goTo(e.layer.fullExtent)
 
 }

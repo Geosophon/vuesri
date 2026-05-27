@@ -6,9 +6,11 @@ import { Media, setData } from '@vunk/core'
 import { __VkfForm, VkfForm } from '@vunk/form'
 import { ref, shallowReactive } from 'vue'
 import { rLayers as rLayersApi, geoserver } from './request'
+import type { WFSCapabilities } from "@arcgis/core/layers/ogc/wfsUtils";
+import type SceneView from "@arcgis/core/views/SceneView";
 
 const layerLoad: __VaWmsLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
   await e.layer.when()
   view.goTo(e.layer.fullExtent)
  
@@ -25,7 +27,7 @@ const formItems = ref<__VkfForm.FormItem[]>([
   },
 ])
 const capabilitiesState = shallowReactive({
-  data: undefined as __esri.WFSCapabilities | undefined ,
+  data: undefined as WFSCapabilities | undefined ,
   name: '',
 }) 
 rLayers()

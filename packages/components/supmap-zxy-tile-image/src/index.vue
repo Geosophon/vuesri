@@ -3,6 +3,9 @@ import { props, emits } from './ctx'
 import { computed, defineComponent, shallowRef, watch } from 'vue'
 import { VaWebTileLayer, __VaWebTileLayer } from '@vuesri-core/components/web-tile-layer'
 import { useView } from '@vuesri-core/composables'
+import type TileLayer from '@arcgis/core/layers/TileLayer'
+import type WebTileLayer from '@arcgis/core/layers/WebTileLayer'
+
 export default defineComponent({
   name: 'VaSupmapZxyTileImage',
   components: {
@@ -12,8 +15,8 @@ export default defineComponent({
   emits,
   setup (props, { emit }) {
     const view = useView()
-    const layerRef = shallowRef<__esri.WebTileLayer>()
-    const baseLayer = view.map.basemap.baseLayers.getItemAt(0) as __esri.TileLayer
+    const layerRef = shallowRef<WebTileLayer>()
+    const baseLayer = view.map.basemap.baseLayers.getItemAt(0) as TileLayer
 
     const urlTemplate = computed(() => {
       const url = new URL(props.url)

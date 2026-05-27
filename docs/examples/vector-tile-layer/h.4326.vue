@@ -12,8 +12,7 @@ import {
 } from '@vuesri-core/shared/config/tile-info/4490v2'
 
 import { createMaptilerStyle } from './maptiler'
-
-
+import type { SceneViewProperties } from "@arcgis/core/views/SceneView";
 
 /* Reference in memory geojson data by a blob url */
 const geojson = {
@@ -40,7 +39,7 @@ const url = URL.createObjectURL(blob)
 
 
 // const url = 'https://api.maptiler.com/maps/basic-4326/style.json?key=pSHUA9sSkNny3iqoWG4P'
-const defaultOptions:__esri.SceneViewProperties = {
+const defaultOptions:SceneViewProperties = {
   viewingMode: 'local',
   spatialReference: {
     wkid: 4326,

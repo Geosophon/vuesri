@@ -1,7 +1,12 @@
 import { ReturnVoid } from '@vunk/core'
-export type DefaultOptions = __esri.WebTileLayerProperties & { spatialReference?: __esri.SpatialReferenceProperties }
+import type WebTileLayer from '@arcgis/core/layers/WebTileLayer'
+import type { WebTileLayerProperties } from '@arcgis/core/layers/WebTileLayer'
+import type View from '@arcgis/core/views/View'
+import type { SpatialReferenceProperties } from '@arcgis/core/geometry/SpatialReference'
+
+export type DefaultOptions = WebTileLayerProperties & { spatialReference?: SpatialReferenceProperties }
 export type LoadEvent = {
-  view: __esri.View,
-  layer: __esri.WebTileLayer
+  view: View,
+  layer: WebTileLayer
 }
 export type OnLoad = (e:LoadEvent) => ReturnVoid

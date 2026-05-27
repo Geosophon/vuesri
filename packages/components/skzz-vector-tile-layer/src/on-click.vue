@@ -3,6 +3,8 @@ import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
 import { sMitter, useView } from '@vuesri/core'
 import { onActivated, onDeactivated, onUnmounted } from 'vue'
 import { rFeatureInfo } from './api'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
 
 const props = defineProps({
   token: {
@@ -23,7 +25,7 @@ const emit = defineEmits({
 })
 
 
-const view =  useView() as __esri.MapView | __esri.SceneView
+const view =  useView() as MapView | SceneView
 
 const mitter = view[sMitter]
 const MitterToggleHandler = createMitterToggleHandler(mitter)

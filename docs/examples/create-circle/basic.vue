@@ -4,19 +4,22 @@ import { Map } from '@vuesri-core/arcgis'
 import { __VaGraphicsLayer, VaGraphicsLayer } from '@vuesri-core/components/graphics-layer'
 import { shallowRef } from 'vue'
 import createVue from './create.vue'
+import type Graphic from "@arcgis/core/Graphic";
+import type GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
+import type { SceneViewProperties } from "@arcgis/core/views/SceneView";
+import type arcgisCoreMap from "@arcgis/core/Map";
 
-
-const map:__esri.Map = new Map({
+const map:arcgisCoreMap = new Map({
   basemap: 'arcgis-imagery',
 })
-const defaultOptions: __esri.SceneViewProperties = {
+const defaultOptions: SceneViewProperties = {
   map,
 }
 
 
-const currentLayer = shallowRef<__esri.GraphicsLayer>()
-const layer1 = shallowRef<__esri.GraphicsLayer>()
-const layer2 = shallowRef<__esri.GraphicsLayer>()
+const currentLayer = shallowRef<GraphicsLayer>()
+const layer1 = shallowRef<GraphicsLayer>()
+const layer2 = shallowRef<GraphicsLayer>()
 const layer1Load:__VaGraphicsLayer.OnLoad = ({ layer }) => {
   layer1.value = layer
 }
@@ -24,7 +27,7 @@ const layer2Load:__VaGraphicsLayer.OnLoad = ({ layer }) => {
   layer2.value = layer
 }
 
-const drawingGraphics = shallowRef<__esri.Graphic[]>([])
+const drawingGraphics = shallowRef<Graphic[]>([])
 
 
 

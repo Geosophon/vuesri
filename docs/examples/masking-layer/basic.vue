@@ -7,6 +7,7 @@ import { Polygon } from '@vuesri-core/arcgis'
 import { shallowRef } from 'vue'
 import { VaGraphicsLayer } from '@vuesri-core/components/graphics-layer'
 import { VaGraphic } from '@vuesri-core/components/graphic'
+import type geometryPolygon from "@arcgis/core/geometry/Polygon";
 
 const geometry2 = new Polygon({
   rings: [
@@ -28,7 +29,7 @@ const geometry1 = new Polygon({
     ],
   ],
 })
-const geometry = shallowRef<__esri.Polygon>() 
+const geometry = shallowRef<geometryPolygon>() 
 setTimeout(() => {
   geometry.value = geometry1
 }, 3000)

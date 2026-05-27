@@ -1,9 +1,12 @@
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import { PropType } from 'vue'
+import type { CreateEvent, UpdateEvent } from '@arcgis/core/widgets/Sketch/types'
+import type Graphic from '@arcgis/core/Graphic'
+import type Collection from '@arcgis/core/core/Collection'
 
 export const props = {
   modelValue: {
-    type: [Array, Object] as PropType<__esri.Graphic[]|__esri.Collection<__esri.Graphic>>,
+    type: [Array, Object] as PropType<Graphic[]|Collection<Graphic>>,
     default: () => [],
   },
   multiple: {
@@ -15,13 +18,13 @@ export const props = {
 export const createBindProps = bindPropsFactory(props)
 
 export const emits = {
-  'update:modelValue': (e: __esri.Collection<__esri.Graphic> | __esri.Graphic[]) => e,
-  'complete': (e:  __esri.SketchCreateEvent | __esri.SketchUpdateEvent) => e,
-  'update': (e: __esri.SketchUpdateEvent) => {
+  'update:modelValue': (e: Collection<Graphic> | Graphic[]) => e,
+  'complete': (e:  CreateEvent | UpdateEvent) => e,
+  'update': (e: UpdateEvent) => {
     e
     return true
   },
-  'create': (e: __esri.SketchCreateEvent) => {
+  'create': (e: CreateEvent) => {
     e
     return true
   },

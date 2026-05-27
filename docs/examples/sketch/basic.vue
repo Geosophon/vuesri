@@ -3,8 +3,9 @@ import { VaSketch } from '@vuesri-core/components/sketch'
 import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { shallowRef } from 'vue'
+import type Graphic from "@arcgis/core/Graphic";
 
-const graphics = shallowRef<__esri.Graphic[]>([])
+const graphics = shallowRef<Graphic[]>([])
 
 </script>
 <template>

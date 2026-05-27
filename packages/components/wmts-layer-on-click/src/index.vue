@@ -5,13 +5,16 @@ import { useView, useWmtsLayer } from '@vuesri-core/composables'
 import { sMitter } from '@vuesri-core/shared'
 import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
 import { esriRequest } from '@vuesri-core/arcgis'
+import type { RequestResponse } from '@arcgis/core/request/types'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
 
 export default defineComponent({
   name: 'VaWmtsLayerOnClick',
   props,
   emits,
   setup (props, { emit }) {
-    const view =  useView() as __esri.MapView | __esri.SceneView
+    const view =  useView() as MapView | SceneView
     const layer = useWmtsLayer()
 
     
@@ -55,7 +58,7 @@ export default defineComponent({
 
 
    
-      let requestResponse: __esri.RequestResponse|undefined
+      let requestResponse: RequestResponse<any>|undefined
       if (layerId) {
 
         requestResponse = await esriRequest(layer.url, {

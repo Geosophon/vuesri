@@ -3,13 +3,15 @@ import { PropType } from 'vue'
 import { LoadEvent } from './types'
 import { NormalObject } from '@vunk/core'
 import { onEmitsFactory } from '@vunk/core/shared/utils-vue'
+import type { VectorTileLayerProperties } from '@arcgis/core/layers/VectorTileLayer'
+
 export const props = {
   ..._VaLayerCtx.props,
   /**
    * @link https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-VectorTileLayer.html#url
    */
   defaultOptions: {
-    type: Object as PropType<__esri.VectorTileLayerProperties>,
+    type: Object as PropType<VectorTileLayerProperties>,
     default: () => ({}),
   },
 

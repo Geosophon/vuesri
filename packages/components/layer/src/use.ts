@@ -4,26 +4,46 @@ import { sCursor, sIndex, sIndexTopping, sMitter } from '@vuesri-core/shared/sym
 import { useSetVisible } from '@vuesri-core/composables/attrs'
 import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
 import { isWithinScale } from '@vuesri-core/shared'
+import type Layer from '@arcgis/core/layers/Layer'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
+import type WFSLayer from '@arcgis/core/layers/WFSLayer'
+import type WMSLayer from '@arcgis/core/layers/WMSLayer'
+import type BuildingSceneLayer from '@arcgis/core/layers/BuildingSceneLayer'
+import type WMTSLayer from '@arcgis/core/layers/WMTSLayer'
+import type MediaLayer from '@arcgis/core/layers/MediaLayer'
+import type ImageryLayer from '@arcgis/core/layers/ImageryLayer'
+import type SceneLayer from '@arcgis/core/layers/SceneLayer'
+import type Sublayer from '@arcgis/core/layers/support/Sublayer'
+import type TileLayer from '@arcgis/core/layers/TileLayer'
+import type VectorTileLayer from '@arcgis/core/layers/VectorTileLayer'
+import type GeoJSONLayer from '@arcgis/core/layers/GeoJSONLayer'
+import type GraphicsLayer from '@arcgis/core/layers/GraphicsLayer'
+import type MapImageLayer from '@arcgis/core/layers/MapImageLayer'
+import type FeatureLayer from '@arcgis/core/layers/FeatureLayer'
+import type WebTileLayer from '@arcgis/core/layers/WebTileLayer'
+import type Collection from '@arcgis/core/core/Collection'
+import type arcgisCoreMap from '@arcgis/core/Map'
 
 export function useAddLayer (map: 
-    __esri.Map
-  |__esri.Collection<__esri.Layer>,
-   layer: __esri.Layer, props: {
+    arcgisCoreMap
+  | Collection<Layer>,
+   layer: Layer, props: {
     index?: number
     orphan?: boolean
     indexTopping?: boolean
     keepAlive?: boolean
 }): void
-export function useAddLayer (map: __esri.Collection<__esri.Sublayer>, layer: __esri.Sublayer, props: {
+export function useAddLayer (map: Collection<Sublayer>, layer: Sublayer, props: {
   index?: number
   orphan?: boolean
   indexTopping?: boolean
   keepAlive?: boolean
 }): void
 export function useAddLayer (map, layer, props) {
-  const getLayers = ():__esri.Layer[] => {
+  const getLayers = ():Layer[] => {
     return map instanceof EsriMap 
-      ? map.layers as unknown as __esri.Layer[] 
+      ? map.layers as unknown as Layer[] 
       : map 
   }
   if (props.orphan) return // 如果当前组件被标记为孤儿，则不添加该节点
@@ -70,7 +90,7 @@ export function useAddLayer (map, layer, props) {
 
 
 export function useSetLayerBasicOptions (
-  layer: __esri.Layer | __esri.Sublayer,
+  layer: Layer | Sublayer,
   props: {
     visible: boolean
     title: string
@@ -86,28 +106,29 @@ export function useSetLayerBasicOptions (
     layer[sCursor] = props.cursor
   })
   watchEffect(() => {
-    if (props.opacity === undefined) return
-    layer.opacity = props.opacity
+    if (props.opacity !== undefined) {
+      ;(layer as { opacity: number }).opacity = props.opacity as number
+    }
   })
 }
 export function useSetLayerOptions (
   layer:
-    __esri.WebTileLayer
-  | __esri.FeatureLayer
-  | __esri.MapImageLayer
-  | __esri.GraphicsLayer
-  | __esri.GeoJSONLayer
-  | __esri.VectorTileLayer
-  | __esri.TileLayer
-  | __esri.MaskingLayer
-  | __esri.Sublayer
-  | __esri.SceneLayer
-  | __esri.ImageryLayer
-  | __esri.MediaLayer
-  | __esri.WMTSLayer
-  | __esri.BuildingSceneLayer
-  | __esri.WMSLayer
-  | __esri.WFSLayer
+    WebTileLayer
+  | FeatureLayer
+  | MapImageLayer
+  | GraphicsLayer
+  | GeoJSONLayer
+  | VectorTileLayer
+  | TileLayer
+  | VAEsri.MaskingLayer
+  | Sublayer
+  | SceneLayer
+  | ImageryLayer
+  | MediaLayer
+  | WMTSLayer
+  | BuildingSceneLayer
+  | WMSLayer
+  | WFSLayer
   ,
   props: {
   visible: boolean
@@ -131,7 +152,9 @@ export function useSetLayerOptions (
     layer.minScale = props.minScale
   })
   watchEffect(() => {
-    layer.opacity = props.opacity
+    if (props.opacity !== undefined) {
+      ;(layer as { opacity: number }).opacity = props.opacity as number
+    }
   })
 
 }
@@ -144,7 +167,7 @@ export function useSetLayerOptions (
  * @param cb 
  */
 export function useScaleVisibleHandler (
-  view: __esri.MapView | __esri.SceneView,
+  view: MapView | SceneView,
   props: {
     maxScale: number
     minScale: number
@@ -170,7 +193,7 @@ export function useScaleVisibleHandler (
 
 
 // reoderLayers
-function genOderLayers (layers: __esri.Layer[]) {
+function genOderLayers (layers: Layer[]) {
   const oderedLayers = new OderRecord()
 
   const toppingLayers = new OderRecord()
@@ -192,8 +215,8 @@ function genOderLayers (layers: __esri.Layer[]) {
 
 
 class OderRecord {
-  record: Record<number, __esri.Layer> = {}
-  add (layer: __esri.Layer, instert?: number) {
+  record: Record<number, Layer> = {}
+  add (layer: Layer, instert?: number) {
     if (typeof instert === 'number') {
       let current = this.record[instert] 
       while (current) {

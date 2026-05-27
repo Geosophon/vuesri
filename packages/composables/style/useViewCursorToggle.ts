@@ -1,13 +1,12 @@
 import { useView } from '@vuesri-core/composables'
 import { ToggleHandler } from '@vunk/core/shared/utils-class'
-
-
-
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
 
 export const useViewCursorToggle = (
   cursor: string = 'crosshair',
 ) => {
-  const view = useView() as __esri.MapView | __esri.SceneView
+  const view = useView() as MapView | SceneView
 
   class ToggleCursorHandler extends ToggleHandler {
     cursor: string  = cursor

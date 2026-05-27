@@ -5,7 +5,7 @@ import { VaMediaLayer, __VaMediaLayer, _VaMediaLayerCtx } from '@vuesri-core/com
 import { ExtentAndRotationGeoreference, ImageElement, LocalMediaElementSource } from '@vuesri-core/arcgis/4.24'
 import { reactiveUtils } from '@vuesri-core/arcgis/4.23'
 import { useView } from '@vuesri-core/composables'
-import { Extent, Graphic, Handles, SimpleFillSymbol, SimpleRenderer, TextSymbol, webMercatorUtils } from '@vuesri-core/arcgis'
+import { Extent, Graphic, Handles, SimpleFillSymbol, TextSymbol, webMercatorUtils } from '@vuesri-core/arcgis'
 import { RequestTileParams, RequestTileResponse, MediaTile, LoadEvent } from './types'
 import { compareArray } from '@vunk/core/shared/utils-array'
 import { fetchMediaTile } from './api'
@@ -13,7 +13,15 @@ import Capabilities from './capabilities.vue'
 import { AnyFunc } from '@vunk/core'
 import { useDeferred } from '@vunk/core/composables'
 import { VaGraphicsLayer } from '@vuesri-core/components/graphics-layer'
-import { uniqueId, debounce } from 'lodash-es'
+import { uniqueId } from 'lodash-es'
+import type { MediaElement } from '@arcgis/core/layers/media/types'
+import type arcgisCoreGraphic from '@arcgis/core/Graphic'
+import type geometryExtent from '@arcgis/core/geometry/Extent'
+import type LayerView from '@arcgis/core/views/layers/LayerView'
+import type MediaLayer from '@arcgis/core/layers/MediaLayer'
+import type MapView from '@arcgis/core/views/MapView'
+import type SceneView from '@arcgis/core/views/SceneView'
+
 export default defineComponent({
   name: 'VaMediaTileLayer',
   components: {
@@ -24,15 +32,15 @@ export default defineComponent({
   props,
   emits,
   setup (props, { emit }) {
-    const view = useView() as __esri.SceneView | __esri.MapView
+    const view = useView() as SceneView | MapView
     // const uuid = Math.random().toString(36).substring(2, 9)
     const layerEmits = _VaMediaLayerCtx.createOnEmits(emit, ['load'])
 
     const source = new LocalMediaElementSource({
       elements: [],
     })
-    const layerRef = shallowRef<__esri.MediaLayer>()
-    const layerViewDef = useDeferred<__esri.LayerView>()
+    const layerRef = shallowRef<MediaLayer>()
+    const layerViewDef = useDeferred<LayerView>()
     const layerLoad: __VaMediaLayer.OnLoad = (e) => {
       e.layer.when(() => {
         layerRef.value = e.layer
@@ -66,7 +74,7 @@ export default defineComponent({
         (view.extent.spatialReference.wkid === 102100
         || view.extent.spatialReference.wkid === 3857)
       ) {
-        extent4326 = webMercatorUtils.webMercatorToGeographic(view.extent) as __esri.Extent
+        extent4326 = webMercatorUtils.webMercatorToGeographic(view.extent) as geometryExtent
       }
       const extent = extent4326
 
@@ -115,7 +123,7 @@ export default defineComponent({
       zoom: 0,
     })
     function addManyWhenUpdated (
-      elements: __esri.MediaElement[],
+      elements: MediaElement[],
     ) {
       if (elements.length === 0) return
       whenUpdated(() => source.elements.addMany(elements))
@@ -172,11 +180,11 @@ export default defineComponent({
 
 
     /* show geo slot for dev */
-    const geoslotSource = shallowRef<__esri.Graphic[]>([])
+    const geoslotSource = shallowRef<arcgisCoreGraphic[]>([])
     const addGeoslotSourceGraphics = (tiles: MediaTile[]) => {
 
       geoslotSource.value = []
-      const geoslotGraphics: __esri.Graphic[] = []
+      const geoslotGraphics: arcgisCoreGraphic[] = []
           
       tiles.forEach(element => {
         geoslotGraphics.push(new Graphic({
@@ -248,7 +256,7 @@ export default defineComponent({
           /* 层级改变了准备删除原有所有的元素 */
           const oElements = source.elements.toArray()
           let isZoomChanged = false
-          let delElements: __esri.MediaElement[] = []
+          let delElements: MediaElement[] = []
           if (data.zoom !== currentSource.zoom) { 
             isZoomChanged = true
             // 层级切换了 清除原有元素
@@ -257,7 +265,7 @@ export default defineComponent({
           currentSource.zoom = data.zoom
           /* end 层级改变了准备删除原有所有的元素 */
 
-          const nElements:__esri.MediaElement[] = []
+          const nElements:MediaElement[] = []
 
           if (!data.elements) return
 

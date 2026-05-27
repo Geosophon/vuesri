@@ -3,6 +3,7 @@ import { LoadEvent, RequestTileResponse } from './types'
 import { NormalObject } from '@vunk/core'
 import { Extent } from '@vuesri-core/arcgis'
 import { _VaMediaLayerCtx } from '@vuesri-core/components/media-layer'
+import type geometryExtent from '@arcgis/core/geometry/Extent'
 
 const fullExtent = new Extent({
   xmin: -180,
@@ -57,7 +58,7 @@ export const props = {
    * fullextent
    */
   fullExtent: {
-    type: Object as PropType<__esri.Extent>,
+    type: Object as PropType<geometryExtent>,
     default: () => fullExtent,
   },
 

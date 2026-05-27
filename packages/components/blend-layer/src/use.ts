@@ -1,8 +1,10 @@
 import { watchEffect } from 'vue'
+import type { BlendLayer } from '@arcgis/core/layers/mixins/BlendLayer'
+import type { Effect } from '@arcgis/core/layers/support/FeatureEffect'
 
-export function useSetBlendLayerOptions (layer: __esri.BlendLayer, props: {
-  effect?: __esri.Effect
-  blendMode?: __esri.BlendLayer['blendMode']
+export function useSetBlendLayerOptions (layer: BlendLayer, props: {
+  effect?: Effect
+  blendMode?: BlendLayer['blendMode']
 }) {
   watchEffect(() => {
     if (props.effect === undefined) return

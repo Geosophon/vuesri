@@ -2,9 +2,11 @@
 import { VaSceneView, __VaSceneView } from '@vuesri-core/components/scene-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { VaSceneLayer, __VaSceneLayer } from '@vuesri-core/components/scene-layer'
+import type SceneView from "@arcgis/core/views/SceneView";
+
 const layerLoad:__VaSceneLayer.OnLoad = async (e) => {
   await e.layer.when()
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
 
   view.goTo(
     e.layer.fullExtent,

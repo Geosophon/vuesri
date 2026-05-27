@@ -6,6 +6,7 @@ import { VaPopupTemplate } from '@vuesri-core/components/popup-template'
 import { VkfForm, __VkfForm } from '@vunk/form'
 import { ref } from 'vue'
 import { setData } from '@vunk/core'
+import type MapView from "@arcgis/core/views/MapView";
 
 const url = import.meta.env.VITE_BASE_URL + '/data/cell.json'
 
@@ -36,7 +37,7 @@ const formItems: __VkfForm.FormItem[] = [
 
 
 const layerLoad:__VaGeojsonLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.MapView
+  const view = e.view as MapView
   await e.layer.when()
   console.log(e.layer)
 

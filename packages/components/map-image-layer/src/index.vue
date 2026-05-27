@@ -6,14 +6,17 @@ import { MapImageLayer } from '@vuesri-core/arcgis'
 import { _VaLayerUse } from '@vuesri-core/components/layer'
 import { VaLayerWhen } from '@vuesri-core/components/layer-when'
 import { VaSublayersProvider } from '@vuesri-core/components/sublayers-provider'
+import type Sublayer from '@arcgis/core/layers/support/Sublayer'
+import type Collection from '@arcgis/core/core/Collection'
+
 export default defineComponent({
   name: 'VaMapImageLayer',
   components: {
     VaLayerWhen,
     VaSublayersProvider,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView()
     const map = view.map
@@ -24,7 +27,7 @@ export default defineComponent({
     })
     watchEffect(() => {
       if (!props.sublayers) return
-      layer.sublayers = props.sublayers as unknown as __esri.Collection<__esri.Sublayer>
+      layer.sublayers = props.sublayers as unknown as Collection<Sublayer>
     })
 
     _VaLayerUse.useSetLayerOptions(layer, props)
@@ -43,11 +46,10 @@ export default defineComponent({
   <slot></slot>
 
   <VaLayerWhen>
-    <template v-slot="e">
+    <template #default="e">
       <VaSublayersProvider>
         <slot name="when" v-bind="e"></slot>
       </VaSublayersProvider>
     </template>
   </VaLayerWhen>
-  
 </template>

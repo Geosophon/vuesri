@@ -1,5 +1,7 @@
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
+import type { SpatialReferenceProperties } from '@arcgis/core/geometry/SpatialReference'
+import type { TileInfoProperties } from '@arcgis/core/layers/support/TileInfo'
 
 export const props = {
   url: {
@@ -15,11 +17,11 @@ export const props = {
     default: true,
   },
   tileInfo: {
-    type: Object as PropType<__esri.TileInfoProperties>,
+    type: Object as PropType<TileInfoProperties>,
     default: undefined,
   },
   spatialReference: {
-    type: Object as PropType<__esri.SpatialReferenceProperties>,
+    type: Object as PropType<SpatialReferenceProperties>,
     default: undefined,
   },
 }

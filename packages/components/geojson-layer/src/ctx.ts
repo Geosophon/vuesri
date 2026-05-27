@@ -1,6 +1,8 @@
 import { PropType } from 'vue'
 import { ClickEvent, LoadEvent, PointerMoveEvent } from './types'
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
+import type Renderer from '@arcgis/core/renderers/Renderer'
+import type { GeoJSONLayerProperties } from '@arcgis/core/layers/GeoJSONLayer'
 
 export const props = {
   ..._VaLayerCtx.props,
@@ -12,7 +14,7 @@ export const props = {
    * GeoJSONLayer Constructor
    */
   defaultOptions: {
-    type: Object as PropType<__esri.GeoJSONLayerProperties>,
+    type: Object as PropType<GeoJSONLayerProperties>,
     default: () => ({}),
   },
   url: {
@@ -30,7 +32,7 @@ export const props = {
     default: '1=1',
   },
   renderer: {
-    type: Object as PropType<__esri.Renderer>,
+    type: Object as PropType<Renderer>,
     default: undefined,
   },
 }

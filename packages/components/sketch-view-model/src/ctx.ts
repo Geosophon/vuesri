@@ -1,5 +1,7 @@
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
+import type Graphic from '@arcgis/core/Graphic'
+import type GraphicsLayer from '@arcgis/core/layers/GraphicsLayer'
 
 export const props = {
   /**
@@ -8,7 +10,7 @@ export const props = {
    * sketchViewModel.layer 当前操作图层
    */
   layer: {
-    type: Object as PropType<__esri.GraphicsLayer>,
+    type: Object as PropType<GraphicsLayer>,
     default: undefined,
   },
 
@@ -17,7 +19,7 @@ export const props = {
    * 图层要素 sketchViewModel.layer.graphics
    */
   modelValue: {
-    type: Array as PropType<__esri.Graphic[]>,
+    type: Array as PropType<Graphic[]>,
     default: () => ([]),
   },
 
@@ -37,5 +39,5 @@ export const props = {
 
 export const emits = {
   load: (e: LoadEvent) => e,
-  'update:modelValue': (e: __esri.Graphic[]) => e,
+  'update:modelValue': (e: Graphic[]) => e,
 } 

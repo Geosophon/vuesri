@@ -1,8 +1,11 @@
 import { ReturnVoid } from '@vunk/core'
+import type Extent from '@arcgis/core/geometry/Extent'
+import type WMTSLayer from '@arcgis/core/layers/WMTSLayer'
+import type View from '@arcgis/core/views/View'
 
 export type LoadEvent = {
-  view: __esri.View,
-  layer: __esri.WMTSLayer
+  view: View,
+  layer: WMTSLayer
 }
 
 
@@ -16,7 +19,7 @@ export interface OverwriteCapabilities {
     find: string,
     replacement: 'PM'
   }[]
-  extend?: __esri.Extent
+  extend?: Extent
 }
 export type OnLoad = (e:LoadEvent) => ReturnVoid
 

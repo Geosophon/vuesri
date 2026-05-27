@@ -14,6 +14,8 @@ import { VaGraphicsLayer, __VaGraphicsLayer } from '@vuesri-core/components/grap
 import { VaSceneView } from '@vuesri-core/components/scene-view'
 import VaTdtBasemap from '@vuesri-core/components/tdt-basemap'
 import PointVue from './point.vue'
+import type SceneView from "@arcgis/core/views/SceneView";
+import type arcgisCoreGraphic from "@arcgis/core/Graphic";
 
 interface Props {
   rings?: number[][][],
@@ -46,7 +48,7 @@ const getHeightPolylineGeometry = (rings:number[][][],height?: number) => {
       : rings,
   })
 }
-const graphics3D = shallowRef<__esri.Graphic[]>([])
+const graphics3D = shallowRef<arcgisCoreGraphic[]>([])
 
 const getNormalGraphic = (rings:number[][][], height?: number) => {
   /* 以 height 构建 有 z 的rings */
@@ -126,7 +128,7 @@ watch(() => props.rings,(rings) => {
 
 
 const handleLoad = async (e: __VaGraphicsLayer.LoadEvent) => {
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
   await view.when()
   view.goTo({
     target: getNormalGraphic(unref(props.rings)).geometry,

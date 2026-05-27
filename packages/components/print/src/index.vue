@@ -4,12 +4,14 @@ import { defineComponent, onMounted, onUnmounted, provide, ref } from 'vue'
 import { useView } from '@vuesri-core/shared/use'
 import { Print } from '@vuesri-core/arcgis'
 import { useAddUi } from '@vuesri-core/components/view-ui/src/use'
+import type MapView from '@arcgis/core/views/MapView'
+
 export default defineComponent({
   name: 'VaPrint',
   props,
   emits,
   setup (props, { emit }) {
-    const view = useView() as __esri.MapView
+    const view = useView() as MapView
 
     const uiNode = ref()
     const ready = ref(false)

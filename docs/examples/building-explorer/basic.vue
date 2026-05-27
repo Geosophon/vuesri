@@ -9,6 +9,7 @@ import { setData } from '@vunk/core'
 import { VaViewWhen } from '@vuesri-core/components/view-when'
 import { VaBuildingExplorer } from '@vuesri-core/components/building-explorer'
 import { Deferred } from '@vunk/core/shared/utils-promise'
+import type BuildingSceneLayer from "@arcgis/core/layers/BuildingSceneLayer";
 
 const url = 'https://tiles.arcgis.com/tiles/V6ZHFr6zdgNZuVG0/arcgis/rest/services/BSL__4326__US_Redlands__EsriAdminBldg_PublicDemo/SceneServer'
 
@@ -23,7 +24,7 @@ const formItems: FormItemRendererSource[] = [
     label: '倾斜启用',
   },
 ]
-const layerDef = new Deferred<__esri.BuildingSceneLayer>()
+const layerDef = new Deferred<BuildingSceneLayer>()
 const layerLoad:__VaBuildingSceneLayer.OnLoad = async ({
   view, layer,
 }) => {

@@ -5,7 +5,7 @@ export * as __VaIntegratedMesh3dTilesLayer from './src/types'
 VaIntegratedMesh3dTilesLayer.install = (app: App): void => {
   app.component(
     VaIntegratedMesh3dTilesLayer.name || 'VaIntegratedMesh3dTilesLayer',
-    VaIntegratedMesh3dTilesLayer
+    VaIntegratedMesh3dTilesLayer,
   )
 }
 export {

@@ -1,5 +1,6 @@
+import type Extent from '@arcgis/core/geometry/Extent'
 
 export type MitterEvents = {
-  'watch:extent': [__esri.Extent, __esri.Extent]
+  'watch:extent': [Extent, Extent]
   'watch:scale': [number, number]
 }

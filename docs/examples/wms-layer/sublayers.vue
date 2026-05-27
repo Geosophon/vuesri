@@ -2,6 +2,7 @@
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { VaWmsLayer, __VaWmsLayer } from '@vuesri-core/components/wms-layer'
 import { VaMapView } from '@vuesri/core'
+import type SceneView from "@arcgis/core/views/SceneView";
 
 /* 
 
@@ -14,7 +15,7 @@ const url = 'http://192.168.110.10:36800/zzserver/dev/ows'
 
 
 const layerLoad: __VaWmsLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
   await e.layer.when()
   console.log(e.layer)
   console.log(

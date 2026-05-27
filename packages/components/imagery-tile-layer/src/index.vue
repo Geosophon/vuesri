@@ -7,8 +7,8 @@ import { _VaBlendLayerUse } from '@vuesri-core/components/blend-layer'
 import { useView } from '@vuesri-core/shared/use'
 export default defineComponent({
   name: 'VaImageryTileLayer',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView()
     const map = view.map

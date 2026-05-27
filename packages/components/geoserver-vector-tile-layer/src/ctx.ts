@@ -2,6 +2,8 @@ import { _VaLayerCtx } from '@vuesri-core/components/layer'
 import { NormalObject } from '@vunk/core'
 import type { AnyLayer } from 'mapbox-gl'
 import { PropType } from 'vue'
+import type Extent from '@arcgis/core/geometry/Extent'
+import type TileInfo from '@arcgis/core/layers/support/TileInfo'
 
 export const props = {
   ..._VaLayerCtx.props,
@@ -40,7 +42,7 @@ export const props = {
    * 边界情况下，可以自定义 tileInfo
    */
   tileInfo: {
-    type: Object as PropType<__esri.TileInfo>,
+    type: Object as PropType<TileInfo>,
     default: undefined,
   },
 
@@ -50,7 +52,7 @@ export const props = {
    * 边界情况下，可以自定义 fullExtent
    */
   fullExtent: {
-    type: Object as PropType<__esri.Extent>,
+    type: Object as PropType<Extent>,
     default: undefined,
   },
 

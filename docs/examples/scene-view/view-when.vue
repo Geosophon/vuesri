@@ -3,10 +3,13 @@ import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { Map } from '@vuesri-core/arcgis'
 import { VaViewWhen } from '@vuesri-core/components/view-when'
 import { VaSketch } from '@vuesri-core/components/sketch'
-const map:__esri.Map = new Map({
+import type { SceneViewProperties } from "@arcgis/core/views/SceneView";
+import type arcgisCoreMap from "@arcgis/core/Map";
+
+const map:arcgisCoreMap = new Map({
   basemap: 'arcgis-imagery',
 })
-const defaultOptions: __esri.SceneViewProperties = {
+const defaultOptions: SceneViewProperties = {
   map,
 }
 

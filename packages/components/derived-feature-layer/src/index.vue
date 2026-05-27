@@ -1,25 +1,26 @@
 <script lang="ts">
 import { props, emits } from './ctx'
 import { defineComponent, Ref, shallowRef, watch } from 'vue'
-import { VaClientFeatureLayer } from '@vuesri-core/components/client-feature-layer'
+import { VaClientFeatureLayer , _VaClientFeatureLayerCtx } from '@vuesri-core/components/client-feature-layer'
 import { VaLayerWhen } from '@vuesri-core/components/layer-when'
 import { useFeatureLayer } from '@vuesri-core/shared/use'
 import { _VaFeatureLayerCtx } from '@vuesri-core/components/feature-layer'
-import { _VaClientFeatureLayerCtx } from '@vuesri-core/components/client-feature-layer'
+import type Graphic from '@arcgis/core/Graphic'
+
 export default defineComponent({
   name: 'VaDerivedFeatureLayer',
   components: {
     VaClientFeatureLayer,
     VaLayerWhen,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const layer = useFeatureLayer() 
     const featureLayerProps = _VaFeatureLayerCtx.createBindProps(props, ['renderer'])
     const clientFeatureLayerOnEmit = _VaClientFeatureLayerCtx.createOnEmits(emit)
     
-    const source = shallowRef([]) as Ref<__esri.Graphic[]>
+    const source = shallowRef([]) as Ref<Graphic[]>
     watch(() => {
       return props.query && {...props.query}
     }, v => {

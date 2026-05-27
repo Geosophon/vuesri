@@ -3,9 +3,10 @@ import { useParentView, useView } from '@vuesri-core/composables'
 import { computed, onBeforeUnmount, onMounted, PropType } from 'vue'
 import { AnyFunc } from '@vunk/core'
 import { ViewpointSyncHandler } from './utils'
+import type MapView from '@arcgis/core/views/MapView'
+import type SceneView from '@arcgis/core/views/SceneView'
 
-
-type AllowedView = __esri.SceneView | __esri.MapView
+type AllowedView = SceneView | MapView
 
 const props = defineProps({
   syncKey: {

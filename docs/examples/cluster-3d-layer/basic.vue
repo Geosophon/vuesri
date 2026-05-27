@@ -4,16 +4,21 @@ import { Map, PointSymbol3D, Query, query } from '@vuesri-core/arcgis'
 import { VaCluster3dLayer, __VaCluster3dLayer } from '@vuesri-core/components/cluster-3d-layer'
 import { shallowRef } from 'vue'
 import { defaultClusterRenderer } from './const'
+import type SceneView from "@arcgis/core/views/SceneView";
+import type { SceneViewProperties } from "@arcgis/core/views/SceneView";
+import type Field from "@arcgis/core/layers/support/Field";
+import type Graphic from "@arcgis/core/Graphic";
+import type arcgisCoreMap from "@arcgis/core/Map";
 
-const map:__esri.Map = new Map({
+const map:arcgisCoreMap = new Map({
   basemap: 'arcgis-imagery',
 })
-const defaultOptions: __esri.SceneViewProperties = {
+const defaultOptions: SceneViewProperties = {
   map,
 }
 
-const source = shallowRef<__esri.Graphic[]>([])
-const fields = shallowRef<__esri.Field[]>([])
+const source = shallowRef<Graphic[]>([])
+const fields = shallowRef<Field[]>([])
 
 const queryUrl =  'https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/US_National_Parks_Annual_Visitation/FeatureServer/0'
 // const queryUrl = 'https://gs3d.geosceneonline.cn/server/rest/services/Hosted/Custer3DPoints/FeatureServer/0'
@@ -48,7 +53,7 @@ const clusterOptions:__VaCluster3dLayer.Cluster3DLayerProperties = {
 }
 
 const layerLoad:__VaCluster3dLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
   console.log('layer loaded', e.layer)
   await e.layer.when()
   view.goTo(e.layer.fullExtent)

@@ -2,6 +2,8 @@ import { PropType } from 'vue'
 import { LoadEvent } from './types'
 import { _ViewEventsCtx } from '@vuesri-core/components/view'
 import { bindPropsFactory } from '@vunk/core/shared/utils-vue'
+import type { MapViewProperties } from '@arcgis/core/views/MapView'
+
 export const props = {
   ..._ViewEventsCtx.props,
   /**
@@ -11,7 +13,7 @@ export const props = {
    * MapView Constructor
    */
   defaultOptions: {
-    type: Object as PropType< __esri.MapViewProperties>,
+    type: Object as PropType< MapViewProperties>,
     default: () => ({}),
   },
   cursor: {

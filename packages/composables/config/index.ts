@@ -1,11 +1,11 @@
 import { esriConfig } from '@vuesri-core/arcgis'
 import { ToggleHandler } from '@vunk/core/shared/utils-class'
 import { onBeforeUnmount } from 'vue'
-
+import type { RequestInterceptor } from '@arcgis/core/request/types'
 
 class InterceptorToggleHandler extends ToggleHandler {
-  interceptor: __esri.RequestInterceptor
-  constructor (interceptor: __esri.RequestInterceptor) {
+  interceptor: RequestInterceptor
+  constructor (interceptor: RequestInterceptor) {
     super()
     this.interceptor = interceptor
   }
@@ -25,7 +25,7 @@ class InterceptorToggleHandler extends ToggleHandler {
 }
 
 export const useRequestInterceptor = (
-  interceptor: __esri.RequestInterceptor,
+  interceptor: RequestInterceptor,
 ) => {
   const interceptorToggle = new InterceptorToggleHandler(interceptor)
   onBeforeUnmount(() => {

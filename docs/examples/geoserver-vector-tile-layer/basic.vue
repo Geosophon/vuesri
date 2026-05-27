@@ -6,19 +6,21 @@ import { shallowRef } from 'vue'
 import { VaBasemap } from '@vuesri-core/components/basemap'
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 import { VaTdtWebTileLayer } from '@vuesri-core/components/tdt-web-tile-layer'
+import type MapView from "@arcgis/core/views/MapView";
+import type Extent from "@arcgis/core/geometry/Extent";
 
 const baseUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
 const baseUrl2 = 'http://192.168.110.249:8080/geowebcache/service/wmts'
 
 // http://192.168.110.249:8080/geowebcache/demo/dev:D20240201-000012?gridSet=EPSG:4326&format=application/vnd.mapbox-vector-tile
-const fullExtent = shallowRef<__esri.Extent>()
+const fullExtent = shallowRef<Extent>()
 
 const tileMatrixSetId = 'EPSG:4326'
 const layerId = 'dev:D20240201-000012'
 const layerId2 = 'cite:cx4326'
 
 const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.MapView
+  const view = e.view as MapView
   await view.when()
   await e.layer.when()
   view.goTo(e.layer.activeLayer.fullExtent)

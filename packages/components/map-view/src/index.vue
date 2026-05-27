@@ -5,6 +5,8 @@ import { ViewEvents, ViewWatchs } from '@vuesri-core/components/view'
 import { sMitter } from '@vuesri-core/shared/symbol'
 import mitt from 'mitt'
 import { props, emits } from './ctx'
+import type viewsMapView from '@arcgis/core/views/MapView'
+
 export default defineComponent({
   name: 'VaMapView',
   components: {
@@ -17,7 +19,7 @@ export default defineComponent({
     const viewNode = ref<HTMLDivElement>()
     // init
     const map = new AMap()
-    const view:__esri.MapView = new MapView({
+    const view:viewsMapView = new MapView({
       map: map,
       ...props.defaultOptions,
     })

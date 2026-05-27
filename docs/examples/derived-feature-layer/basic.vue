@@ -6,9 +6,10 @@ import { VaServerFeatureLayer, __VaServerFeatureLayer } from '@vuesri-core/compo
 import { VaDerivedFeatureLayer } from '@vuesri-core/components/derived-feature-layer'
 
 import { SimpleRenderer, SimpleMarkerSymbol } from '@vuesri-core/arcgis'
+import type SceneView from "@arcgis/core/views/SceneView";
 
 const layerLoad:__VaServerFeatureLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
   await e.layer.when()
   view.goTo(e.layer.fullExtent)
 }

@@ -1,4 +1,7 @@
 import { fullExtent as fullExtent4490 } from '@vuesri-core/shared/config/tile-info/4490'
+import type Extent from '@arcgis/core/geometry/Extent'
+import type TileInfo from '@arcgis/core/layers/support/TileInfo'
+
 export const geoserverStaticParams = {
   REQUEST: 'GetTile',
   SERVICE: 'WMTS',
@@ -26,9 +29,9 @@ export const createVectorTileJson = (
     layerId: string
     tileMatrixSetId: string
   }, 
-  tileInfo?: __esri.TileInfo,  
-  fullExtent?: __esri.Extent,
-  initialExtent?: __esri.Extent,
+  tileInfo?: TileInfo,  
+  fullExtent?: Extent,
+  initialExtent?: Extent,
 ) => {
   const fullExtentDTO = fullExtent ? {
     xmin: fullExtent.xmin,

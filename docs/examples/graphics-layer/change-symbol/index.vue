@@ -7,6 +7,8 @@ import HighlightGraphic from './highlight-graphic.vue'
 import { FormItemRendererSource, VkfForm } from '@vunk/form'
 import { ref } from 'vue'
 import { setData } from '@vunk/core'
+import type MapView from "@arcgis/core/views/MapView";
+
 const graphics = [
   new Graphic({
     geometry: new Polygon({
@@ -50,7 +52,7 @@ const highlightSymbol = new SimpleFillSymbol({
   color: 'blue',
 })
 const layerload:__VaGraphicsLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.MapView
+  const view = e.view as MapView
   await e.layer.when()
   view.goTo(e.layer.graphics)
 }

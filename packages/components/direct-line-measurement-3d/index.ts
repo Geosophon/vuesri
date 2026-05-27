@@ -5,7 +5,7 @@ export * as __VaDirectLineMeasurement3d from './src/types'
 VaDirectLineMeasurement3d.install = (app: App): void => {
   app.component(
     VaDirectLineMeasurement3d.name || 'VaDirectLineMeasurement3d',
-    VaDirectLineMeasurement3d
+    VaDirectLineMeasurement3d,
   )
 }
 export {

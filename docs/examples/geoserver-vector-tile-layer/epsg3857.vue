@@ -11,22 +11,27 @@ import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers
 import { VaTdtWmtsLayer } from '@vuesri-core/components/tdt-wmts-layer'
 import { TileInfo } from '@vuesri-core/arcgis'
 import { tileInfo as tileInfo3857, fullExtent as fullExtent3857 } from '@vuesri-core/shared/config/tile-info/3857'
+import type MapView from "@arcgis/core/views/MapView";
+import type supportTileInfo from "@arcgis/core/layers/support/TileInfo";
+import type Extent from "@arcgis/core/geometry/Extent";
+import type TileMatrixSet from "@arcgis/core/layers/support/TileMatrixSet";
+
 const baseUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
 
 
 const tileMatrixSetReflect = shallowReactive(
-  {} as Record<string, __esri.TileMatrixSet>,
+  {} as Record<string, TileMatrixSet>,
 )
 
 
-const fullExtent = shallowRef<__esri.Extent>()
+const fullExtent = shallowRef<Extent>()
 
-const tileInfoN = shallowRef<__esri.TileInfo>()
+const tileInfoN = shallowRef<supportTileInfo>()
 
 const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
   console.log('e: ',e)
   await e.layer.when()
-  const view = e.view as __esri.MapView
+  const view = e.view as MapView
   await view.when()
 
   view.goTo(e.layer.activeLayer.fullExtent)

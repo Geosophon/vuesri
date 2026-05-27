@@ -3,10 +3,12 @@ import { VaSceneView, __VaSceneView } from '@vuesri-core/components/scene-view'
 import { Map } from '@vuesri-core/arcgis'
 import { VaIntegratedMesh3dTilesLayer, __VaIntegratedMesh3dTilesLayer } from '@vuesri-core/components/integrated-mesh-3d-tiles-layer'
 import { VaAreaMeasurement3d } from '@vuesri-core/components/area-measurement-3d'
+import type { SceneViewProperties } from "@arcgis/core/views/SceneView";
+
 const map = new Map({
   basemap: 'arcgis-imagery',
 })
-const defaultOptions: __esri.SceneViewProperties = {
+const defaultOptions: SceneViewProperties = {
   map,
 }
 

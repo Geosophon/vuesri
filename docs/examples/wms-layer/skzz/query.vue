@@ -7,9 +7,10 @@ import { __VkfForm, VkfForm } from '@vunk/form'
 import { ref, shallowReactive } from 'vue'
 import { rLayers as rLayersApi, geoserver } from './request'
 import { VaWmsLayerOnClick, __VaWmsLayerOnClick } from '@vuesri-core/components/wms-layer-on-click'
+import type SceneView from "@arcgis/core/views/SceneView";
 
 const layerLoad: __VaWmsLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
   await e.layer.when()
   view.goTo(e.layer.fullExtent)
  

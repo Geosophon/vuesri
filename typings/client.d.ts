@@ -4,9 +4,17 @@ import { __VaView } from '@vuesri-core/components/view'
 import { __VaFeatureLayer } from '@vuesri-core/components/feature-layer'
 import { Emitter } from 'mitt'
 import type { AnyFunc, NormalObject } from '@vunk/core'
+import type layersLayer from '@arcgis/core/layers/Layer'
+import type { LayerProperties } from '@arcgis/core/layers/Layer'
+import type BaseLayerView2D from '@arcgis/core/views/2d/layers/BaseLayerView2D'
+import type Geometry from '@arcgis/core/geometry/Geometry'
+import type { ScaleRangeLayerProperties, ScaleRangeLayer } from '@arcgis/core/layers/mixins/ScaleRangeLayer'
+import type TileInfo from '@arcgis/core/layers/support/TileInfo'
+import type { LayerViewProperties } from '@arcgis/core/views/layers/LayerView'
+import type viewsView from '@arcgis/core/views/View'
 
 declare global {
-  namespace __esri {
+  namespace VAEsri {
 
     interface View {
       [sMitter]: Emitter<__VaView.MitterEvents>
@@ -22,26 +30,26 @@ declare global {
     }
     /* MaskingLayerView2D */
     interface MaskingLayerView2D  {
-      view: __esri.View
+      view: viewsView
     }
-    interface MaskingLayerView2DProperties extends __esri.LayerViewProperties {
-      view: __esri.View,
-      layer: __esri.Layer
+    interface MaskingLayerView2DProperties extends LayerViewProperties {
+      view: viewsView,
+      layer: layersLayer
     }
-    interface MaskingLayerView2DConstructor extends __esri.LayerViewProperties {
+    interface MaskingLayerView2DConstructor extends LayerViewProperties {
       new(options: MaskingLayerView2DProperties): MaskingLayerView2D
     }
     /* MaskingLayerView2D end */
 
     /* MaskingLayer */
-    interface MaskingLayer extends __esri.Layer, __esri.ScaleRangeLayer  {
-      tileInfo: __esri.TileInfo
-      geometry: __esri.Geometry,
+    interface MaskingLayer extends layersLayer, ScaleRangeLayer  {
+      tileInfo: TileInfo
+      geometry: Geometry,
       color: number[],
       distance: number
     }
-    interface MaskingLayerProperties extends __esri.LayerProperties, __esri.ScaleRangeLayerProperties {
-      geometry?: __esri.Geometry,
+    interface MaskingLayerProperties extends LayerProperties, ScaleRangeLayerProperties {
+      geometry?: Geometry,
       color?: number[],
       distance?: number
     }
@@ -55,20 +63,20 @@ declare global {
     interface BaseLayerView2DClassDefinition<T extends NormalObject>  {
 
       /* Called when the layer is added to the map. */
-      attach: (this: T & __esri.BaseLayerView2D &{ layer: __esri.Layer } & BaseLayerView2DClassDefinition<T>) => void
+      attach: (this: T & BaseLayerView2D &{ layer: layersLayer } & BaseLayerView2DClassDefinition<T>) => void
 
       // Called to regenerate a tile.
       drawGeometry: (this: T, ctx: CanvasRenderingContext2D, bounds: number[]) => void
 
       // Creates the images for new tiles that don't have a texture yet, and destroys the images
       // of tiles that are not on screen anymore.
-      manageTileImages: (this: T & __esri.BaseLayerView2D &{ context: CanvasRenderingContext2D, layer: __esri.Layer  } & BaseLayerView2DClassDefinition<T>) => void
+      manageTileImages: (this: T & BaseLayerView2D &{ context: CanvasRenderingContext2D, layer: layersLayer  } & BaseLayerView2DClassDefinition<T>) => void
 
       // Destroy the shader program, the buffers and all the tile images.
       detach: (this: T) => void
 
 
-      render: (this: T & __esri.BaseLayerView2D &{ context: CanvasRenderingContext2D, layer: __esri.Layer } & BaseLayerView2DClassDefinition<T>,
+      render: (this: T & BaseLayerView2D &{ context: CanvasRenderingContext2D, layer: layersLayer } & BaseLayerView2DClassDefinition<T>,
         renderParameters: {
           context: CanvasRenderingContext2D,
           globalOpacity: number,

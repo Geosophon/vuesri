@@ -4,6 +4,9 @@ import { defineComponent, provide, watchEffect } from 'vue'
 import { Sublayer, esriRequest } from '@vuesri-core/arcgis'
 import { useLayer, useSublayers, useView } from '@vuesri-core/composables'
 import { _VaLayerUse } from '@vuesri-core/components/layer'
+import type Extent from '@arcgis/core/geometry/Extent'
+import type TileLayer from '@arcgis/core/layers/TileLayer'
+import type MapImageLayer from '@arcgis/core/layers/MapImageLayer'
 
 export default defineComponent({
   name: 'VaSublayer',
@@ -12,7 +15,7 @@ export default defineComponent({
   setup (props, { emit }) {
     const view = useView()
     const sublayers = useSublayers()
-    const layer = useLayer() as __esri.MapImageLayer | __esri.TileLayer
+    const layer = useLayer() as MapImageLayer | TileLayer
    
     const sublayer = new Sublayer({
       ...props.defaultOptions,
@@ -71,7 +74,7 @@ export default defineComponent({
         })
 
       return res.data as {
-        extent: __esri.Extent
+        extent: Extent
       }
     }
     return {}

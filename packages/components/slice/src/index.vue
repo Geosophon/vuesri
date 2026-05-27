@@ -9,7 +9,7 @@ export default defineComponent({
   name: 'VaSlice',
   props,
   emits,
-  setup (props, { emit }) {
+  setup (props) {
     const view = useSceneView()
     const slice = new Slice({
       view,

@@ -2,12 +2,14 @@ import { PropType } from 'vue'
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import { ClickEvent, PointerMoveEvent } from './types'
-
+import type { SpatialReferenceProperties } from '@arcgis/core/geometry/SpatialReference'
+import type { FeatureLayerProperties } from '@arcgis/core/layers/FeatureLayer'
+import type Renderer from '@arcgis/core/renderers/Renderer'
 
 export const props = {
   ..._VaLayerCtx.props,
   renderer: {
-    type: Object as PropType<__esri.Renderer>,
+    type: Object as PropType<Renderer>,
     default: undefined,
   },
   definitionExpression: {
@@ -19,11 +21,11 @@ export const props = {
     default: true,
   },
   defaultOptions: {
-    type: Object as PropType<__esri.FeatureLayerProperties>,
+    type: Object as PropType<FeatureLayerProperties>,
     default: () => ({}),
   },
   spatialReference: {
-    type: Object as PropType<__esri.SpatialReferenceProperties>,
+    type: Object as PropType<SpatialReferenceProperties>,
     default: undefined,
   },
 

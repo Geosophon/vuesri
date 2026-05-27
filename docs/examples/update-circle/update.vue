@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 import { useUpdateCircle } from '@vuesri-core/composables/sketch'
 import { computed, PropType } from 'vue'
-
+import type Graphic from "@arcgis/core/Graphic";
 
 const props = defineProps({
   graphic: {
-    type: Object as PropType<__esri.Graphic>,
+    type: Object as PropType<Graphic>,
     default: undefined,
   },
 })

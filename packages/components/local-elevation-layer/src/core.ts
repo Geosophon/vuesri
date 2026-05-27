@@ -3,6 +3,10 @@ import { BaseElevationLayer, property, subclass } from '@vuesri-core/arcgis'
 import { LocalElevationProperties, LocalElevationGeometryRendererProperties, LocalElevationRendererProperties} from './types'
 import { debounce } from 'lodash-es'
 import { extentFromGraphics, pathsFromGeometry } from '@vuesri-core/shared'
+import type Polygon from '@arcgis/core/geometry/Polygon'
+import type Graphic from '@arcgis/core/Graphic'
+import type { ElevationTileData } from '@arcgis/core/layers/support/types'
+import type { AbortOptions } from '@arcgis/core/core/promiseUtils'
 
 export {
   LocalElevationLayer,
@@ -12,13 +16,13 @@ export {
 class LocalElevationLayer extends BaseElevationLayer {
 
   @property() 
-  public source: __esri.Graphic[] = []
+  public source: Graphic[] = []
 
   @property()
   public renderer: LocalElevationRenderer = new LocalElevationGeometryRenderer({})
 
 
-  private elevationMap: Map<__esri.Graphic, number> = new Map()
+  private elevationMap: Map<Graphic, number> = new Map()
 
   private initElevationMap () {
     this.elevationMap.clear()
@@ -101,10 +105,10 @@ class LocalElevationLayer extends BaseElevationLayer {
 
 
 
-  async fetchTile (level: number, row: number, column: number, options?: __esri.BaseElevationLayerFetchTileOptions): Promise<__esri.ElevationTileData> {
+  async fetchTile (level: number, row: number, column: number, options?: AbortOptions): Promise<ElevationTileData> {
 
     if (!this.source?.length) {
-      return null as unknown as __esri.ElevationTileData
+      return null as unknown as ElevationTileData
     }
 
     const [ xmin,  ymin ] = this.getTileBounds(level, row, column)
@@ -118,21 +122,21 @@ class LocalElevationLayer extends BaseElevationLayer {
       height: size_1,
       maxZError: -1000,
       noDataValue: options?.noDataValue,
-    } as __esri.ElevationTileData
+    } as ElevationTileData
 
     const step = this.tileInfo?.lods[level].resolution
 
     if (!step) {
-      return null as unknown as __esri.ElevationTileData
+      return null as unknown as ElevationTileData
     }
 
     for (let i = 0; i < size_1; i++) {
       for (let j = 0; j < size_1; j++) {
         let flag = false
-        let currentGraphic: __esri.Graphic = null as unknown as __esri.Graphic
+        let currentGraphic: Graphic = null as unknown as Graphic
 
         this.source.some((graphic) => {
-          const geometry = graphic.geometry as __esri.Polygon
+          const geometry = graphic.geometry as Polygon
           if (geometry.type !== 'polygon') {
             return false
           }
@@ -244,8 +248,8 @@ export class LocalElevationGeometryRenderer extends LocalElevationRenderer {
   // maxValue?: number
 
 
-  expression = (g: __esri.Graphic) => {
-    const geo = g.geometry as __esri.Polygon
+  expression = (g: Graphic) => {
+    const geo = g.geometry as Polygon
     if (geo.type !== 'polygon') {
       return this.defaultElevation
     }
@@ -257,7 +261,7 @@ export class LocalElevationGeometryRenderer extends LocalElevationRenderer {
     e.expression && (this.expression = e.expression)
   }
 
-  private getPolygonMinz (polygon: __esri.Polygon)  {
+  private getPolygonMinz (polygon: Polygon)  {
     const paths = pathsFromGeometry(polygon)
     const points = paths.flat()
     // 获取points中最小的z值

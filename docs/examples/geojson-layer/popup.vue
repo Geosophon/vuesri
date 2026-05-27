@@ -4,9 +4,11 @@ import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { VaPopupTemplate } from '@vuesri-core/components/popup-template'
 import { VaFeaturePopupLayer } from '@vuesri-core/components/feature-popup-layer'
+import type MapView from "@arcgis/core/views/MapView";
+
 const url = import.meta.env.VITE_BASE_URL + '/data/cell.json'
 const layerLoad:__VaGeojsonLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.MapView
+  const view = e.view as MapView
   await e.layer.when()
   console.log(e.layer)
   view.goTo(e.layer.fullExtent)

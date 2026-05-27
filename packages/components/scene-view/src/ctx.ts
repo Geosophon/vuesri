@@ -1,10 +1,11 @@
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
 import { bindPropsFactory } from '@vunk/core/shared/utils-vue'
+import type { SceneViewProperties } from '@arcgis/core/views/SceneView'
 
 export const props = {
   defaultOptions: {
-    type: Object as PropType<__esri.SceneViewProperties>,
+    type: Object as PropType<SceneViewProperties>,
     default: () => ({}),
   },
   cursor: {

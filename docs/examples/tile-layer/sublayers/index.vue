@@ -2,8 +2,10 @@
 import { VaTileLayer, __VaTileLayer } from '@vuesri-core/components/tile-layer'
 import { VaSceneView } from '@vuesri-core/components/scene-view'
 import SublayerLog from './sublayer-log.vue'
+import type SceneView from "@arcgis/core/views/SceneView";
+
 const layerLoad:__VaTileLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
   const layer = e.layer
   await layer.when()
   view.goTo(layer.fullExtent)

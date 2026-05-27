@@ -1,10 +1,11 @@
 import { UiAddPosition } from '@vuesri-core/shared/types'
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
+import type { BasemapToggleProperties } from '@arcgis/core/widgets/BasemapToggle'
 
 export const props = {
   defaultOptions: {
-    type: Object as PropType<__esri.BasemapToggleProperties>,
+    type: Object as PropType<BasemapToggleProperties>,
     default: () => ({}),
   },
   position: {

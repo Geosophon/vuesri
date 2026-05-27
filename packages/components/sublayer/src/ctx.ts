@@ -1,10 +1,13 @@
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
+import type Renderer from '@arcgis/core/renderers/Renderer'
+import type { SublayerProperties } from '@arcgis/core/layers/support/Sublayer'
+
 export const props = {
   ..._VaLayerCtx.props,
   defaultOptions: {
-    type: Object as PropType<__esri.SublayerProperties>,
+    type: Object as PropType<SublayerProperties>,
     default: () => ({}),
   },
   id: {
@@ -12,7 +15,7 @@ export const props = {
     default: 0,
   },
   renderer: {
-    type: Object as PropType<__esri.Renderer>,
+    type: Object as PropType<Renderer>,
     default: undefined,
   },
   definitionExpression: {

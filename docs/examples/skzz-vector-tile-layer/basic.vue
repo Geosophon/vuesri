@@ -6,6 +6,7 @@ import { setData } from '@vunk/core'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { CirclePaint } from 'mapbox-gl'
 import { reactive } from 'vue'
+import type SceneView from "@arcgis/core/views/SceneView";
 
 const formData = reactive({
   url: 'http://192.168.110.151:33334/zz-mapServer/mapServer/layer',
@@ -37,7 +38,7 @@ const paint: CirclePaint = {
 
 const layerLoad: __VaSkzzVectorTileLayer.OnLoad = async (e) => {
 
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
   await view.when()
   await e.layer.when()
 

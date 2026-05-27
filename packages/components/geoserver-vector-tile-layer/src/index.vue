@@ -10,6 +10,9 @@ import { VectorSource } from 'mapbox-gl'
 import WMTSCapabilities from 'ol/format/WMTSCapabilities'
 import { optionsFromCapabilities } from 'ol/source/WMTS'
 import { VaVectorTileLayer } from '@vuesri-core/components/vector-tile-layer'
+import type { RequestOptions } from '@arcgis/core/request/types'
+import type geometryExtent from '@arcgis/core/geometry/Extent'
+import type supportTileInfo from '@arcgis/core/layers/support/TileInfo'
 
 const parser = new WMTSCapabilities()
 
@@ -24,8 +27,8 @@ export default defineComponent({
   setup (props) {
 
     const originOptions = shallowReactive({} as {
-      tileInfo: __esri.TileInfo
-      extent: __esri.Extent
+      tileInfo: supportTileInfo
+      extent: geometryExtent
     })
 
     const ready = ref(true)
@@ -48,7 +51,7 @@ export default defineComponent({
       ],
       before: (e) => {
         const params = qs.parse(e.url)
-        const requestOptions  = e.requestOptions as __esri.RequestOptions
+        const requestOptions  = e.requestOptions as RequestOptions
         if (!requestOptions.query) {
           requestOptions.query = {}
         }

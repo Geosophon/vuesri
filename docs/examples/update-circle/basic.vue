@@ -4,12 +4,15 @@ import { Circle, Graphic, Map, Point } from '@vuesri-core/arcgis'
 import { __VaGraphicsLayer, VaGraphicsLayer } from '@vuesri-core/components/graphics-layer'
 import { shallowRef } from 'vue'
 import updateVue from './update.vue'
+import type arcgisCoreGraphic from "@arcgis/core/Graphic";
+import type GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
+import type { SceneViewProperties } from "@arcgis/core/views/SceneView";
+import type arcgisCoreMap from "@arcgis/core/Map";
 
-
-const map:__esri.Map = new Map({
+const map:arcgisCoreMap = new Map({
   basemap: 'arcgis-imagery',
 })
-const defaultOptions: __esri.SceneViewProperties = {
+const defaultOptions: SceneViewProperties = {
   map,
   center: new Point({
     latitude: 30,
@@ -36,8 +39,8 @@ const graphics = [
   }),
 ]
 
-const layer1 = shallowRef<__esri.GraphicsLayer>()
-const currrentGraphic = shallowRef<__esri.Graphic>()
+const layer1 = shallowRef<GraphicsLayer>()
+const currrentGraphic = shallowRef<arcgisCoreGraphic>()
 const layer1Load:__VaGraphicsLayer.OnLoad = ({ layer }) => {
   layer1.value = layer
 }

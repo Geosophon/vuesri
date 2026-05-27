@@ -1,7 +1,8 @@
 import { inject } from 'vue'
+import type View from '@arcgis/core/views/View'
 
 export function useParentView () {
-  const view = inject<__esri.View>('vaParentView')
+  const view = inject<View>('vaParentView')
   if (!view) {
     throw new Error('No parent view provided')
   }

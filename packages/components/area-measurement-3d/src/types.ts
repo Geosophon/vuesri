@@ -1,5 +1,8 @@
+import type SceneView from '@arcgis/core/views/SceneView'
+import type AreaMeasurement3D from '@arcgis/core/widgets/AreaMeasurement3D'
+
 export interface LoadEvent {
-  ui: __esri.AreaMeasurement3D,
-  view:  __esri.SceneView
+  ui: AreaMeasurement3D,
+  view:  SceneView
 }
 export {}

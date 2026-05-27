@@ -4,13 +4,14 @@ import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { VaWmtsLayer, __VaWmtsLayer } from '@vuesri-core/components/wmts-layer'
 import { VkDuplex } from '@vunk/core'
+import type MapView from "@arcgis/core/views/MapView";
 
 const baseUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
 
 
 const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
   await e.layer.when()
-  const view = e.view as __esri.MapView
+  const view = e.view as MapView
   view.goTo(e.layer.activeLayer.fullExtent)
 }
 

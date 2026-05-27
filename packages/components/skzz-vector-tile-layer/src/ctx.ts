@@ -1,6 +1,7 @@
 import { PropType } from 'vue'
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
 import { ClickEvent, LoadEvent } from './types'
+import type { SpatialReferenceProperties } from '@arcgis/core/geometry/SpatialReference'
 
 export const props = {
   ..._VaLayerCtx.props,
@@ -11,7 +12,7 @@ export const props = {
   },
 
   spatialReference: {
-    type: Object as PropType<__esri.SpatialReferenceProperties>,
+    type: Object as PropType<SpatialReferenceProperties>,
     default: () => ({ wkid: 3857 }),
   },
 

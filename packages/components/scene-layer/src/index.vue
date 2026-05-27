@@ -11,8 +11,8 @@ export default defineComponent({
   components: {
     VaLayerHitEvents,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const hitEmits = _VaLayerHitEventsCtx.createOnEmits(emit)
 

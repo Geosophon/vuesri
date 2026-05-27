@@ -4,6 +4,8 @@ import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { shallowRef } from 'vue'
 import { lods } from './lods'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
+import type SceneView from "@arcgis/core/views/SceneView";
+import type { TileInfoProperties } from "@arcgis/core/layers/support/TileInfo";
 
 const tileInfo = shallowRef({
   lods: lods,
@@ -17,10 +19,10 @@ const tileInfo = shallowRef({
   size: [256, 256],
   dpi: 96,
   
-} as __esri.TileInfoProperties)
+} as TileInfoProperties)
 
 const layerLoad:__VaTileLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
   const layer = e.layer
   await layer.when()
   view.goTo(layer.fullExtent)

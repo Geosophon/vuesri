@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 import { VaWebTileLayer, __VaWebTileLayer } from '@vuesri-core/components/web-tile-layer'
 import { useView } from '@vuesri/core'
-
+import type TileLayer from "@arcgis/core/layers/TileLayer";
 
 const view = useView()
-const baseLayer = view.map.basemap.baseLayers.getItemAt(0) as __esri.TileLayer
+const baseLayer = view.map.basemap.baseLayers.getItemAt(0) as TileLayer
 
 // https://www.nbmap.gov.cn/wmts/nbemapyzsHB 
 const nbOptions: __VaWebTileLayer.DefaultOptions = {

@@ -1,11 +1,19 @@
 import { PropType } from 'vue'
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
 import { LoadEvent } from './types'
+import type FlowRenderer from '@arcgis/core/renderers/FlowRenderer'
+import type VectorFieldRenderer from '@arcgis/core/renderers/VectorFieldRenderer'
+import type RasterColormapRenderer from '@arcgis/core/renderers/RasterColormapRenderer'
+import type RasterShadedReliefRenderer from '@arcgis/core/renderers/RasterShadedReliefRenderer'
+import type RasterStretchRenderer from '@arcgis/core/renderers/RasterStretchRenderer'
+import type UniqueValueRenderer from '@arcgis/core/renderers/UniqueValueRenderer'
+import type ClassBreaksRenderer from '@arcgis/core/renderers/ClassBreaksRenderer'
+import type { ImageryLayerProperties } from '@arcgis/core/layers/ImageryLayer'
 
 export const props = {
   ..._VaLayerCtx.props,
   defaultOptions: {
-    type: Object as PropType<__esri.ImageryLayerProperties>,
+    type: Object as PropType<ImageryLayerProperties>,
     default: () => ({}),
   },
   url: {
@@ -14,7 +22,7 @@ export const props = {
   },
   renderer: {
     type: Object as PropType<
-      __esri.ClassBreaksRenderer | __esri.UniqueValueRenderer | __esri.RasterStretchRenderer | __esri.RasterShadedReliefRenderer | __esri.RasterColormapRenderer | __esri.VectorFieldRenderer | __esri.FlowRenderer
+      ClassBreaksRenderer | UniqueValueRenderer | RasterStretchRenderer | RasterShadedReliefRenderer | RasterColormapRenderer | VectorFieldRenderer | FlowRenderer
     >,
     default: undefined,
   },

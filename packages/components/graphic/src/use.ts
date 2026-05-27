@@ -1,8 +1,10 @@
 
 import { sIndex } from '@vuesri-core/shared/symbol'
 import { onUnmounted, watch } from 'vue'
+import type Graphic from '@arcgis/core/Graphic'
+import type Collection from '@arcgis/core/core/Collection'
 
-export function useAddGraphic (graphics:__esri.Collection<__esri.Graphic>, g:__esri.Graphic, props: {
+export function useAddGraphic (graphics:Collection<Graphic>, g:Graphic, props: {
   index?: number
   orphan?: boolean
 }) {

@@ -2,21 +2,25 @@ import { PropType } from 'vue'
 import { ChangeEvent, LoadEvent } from './types'
 import { _VaFeatureLayerCtx } from '@vuesri-core/components/feature-layer'
 import { onEmitsFactory } from '@vunk/core/shared/utils-vue'
+import type FeatureLayer from '@arcgis/core/layers/FeatureLayer'
+import type { FieldProperties } from '@arcgis/core/layers/support/Field'
+import type Graphic from '@arcgis/core/Graphic'
+import type Collection from '@arcgis/core/core/Collection'
 
 export const props = {
   ..._VaFeatureLayerCtx.props,
   source: {
-    type: [Object, Array] as PropType<__esri.Collection<__esri.Graphic>|__esri.Graphic[]>,
+    type: [Object, Array] as PropType<Collection<Graphic>|Graphic[]>,
     required: true,
     default: () => [],
   },
   fields: {
-    type: Array as PropType<__esri.FieldProperties[]>,
+    type: Array as PropType<FieldProperties[]>,
     required: true,
     default: () => [],
   },
   geometryType: {
-    type: String as PropType<__esri.FeatureLayer['geometryType']>,
+    type: String as PropType<FeatureLayer['geometryType']>,
     default: 'point',
     required: true,
   },

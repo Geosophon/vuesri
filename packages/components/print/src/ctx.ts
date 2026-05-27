@@ -1,6 +1,7 @@
 import { UiAddPosition } from '@vuesri-core/shared/types'
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
+import type { PrintProperties } from '@arcgis/core/widgets/Print'
 
 export const props = {
   /**
@@ -9,7 +10,7 @@ export const props = {
    * 
    */
   defaultOptions: {
-    type: Object as PropType<__esri.PrintProperties>,
+    type: Object as PropType<PrintProperties>,
     default: () => ({}),
   },
   position: {

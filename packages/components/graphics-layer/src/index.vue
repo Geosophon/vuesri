@@ -5,6 +5,8 @@ import { useView } from '@vuesri-core/shared/use'
 import { GraphicsLayer } from '@vuesri-core/arcgis'
 import { _VaLayerUse } from '@vuesri-core/components/layer'
 import { VaLayerHitEvents, _VaLayerHitEventsCtx } from '@vuesri-core/components/layer-hit-events'
+import type Graphic from '@arcgis/core/Graphic'
+import type Collection from '@arcgis/core/core/Collection'
 
 export default defineComponent({
   name: 'VaGraphicsLayer',
@@ -22,7 +24,7 @@ export default defineComponent({
       ...props.defaultOptions,
     })
     watchEffect(() => {
-      layer.graphics = props.graphics as unknown as __esri.Collection<__esri.Graphic>
+      layer.graphics = props.graphics as unknown as Collection<Graphic>
     })
     _VaLayerUse.useSetLayerOptions(layer, props)
     _VaLayerUse.useAddLayer(map, layer, props)

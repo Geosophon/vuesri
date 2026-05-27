@@ -4,10 +4,13 @@ import { defineComponent, watchEffect } from 'vue'
 import { BuildingExplorer } from '@vuesri-core/arcgis'
 import { useSceneView } from '@vuesri-core/composables'
 import { _VaViewUiUse } from '@vuesri-core/components/view-ui'
+import type BuildingSceneLayer from '@arcgis/core/layers/BuildingSceneLayer'
+import type Collection from '@arcgis/core/core/Collection'
+
 export default defineComponent({
   name: 'VaBuildingExplorer',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useSceneView()
     const buildingExplorer = new BuildingExplorer({
@@ -15,7 +18,7 @@ export default defineComponent({
       ...props.defaultOptions,
     })
     watchEffect(() => {
-      buildingExplorer.layers = props.layers as unknown as __esri.Collection<__esri.BuildingSceneLayer>
+      buildingExplorer.layers = props.layers as unknown as Collection<BuildingSceneLayer>
     })
     _VaViewUiUse.useAddUi(view.ui, buildingExplorer, props)
     emit('load', {

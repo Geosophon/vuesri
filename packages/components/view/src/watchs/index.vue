@@ -6,6 +6,8 @@ import { ToggleHandler } from '@vunk/core/shared/utils-class'
 import { AnyFunc } from '@vunk/core'
 import { throttle } from 'lodash-es'
 import { reactiveUtils } from '@vuesri-core/arcgis/4.23'
+import type Extent from '@arcgis/core/geometry/Extent'
+
 export default defineComponent({
   setup () {
     const view = useView()
@@ -27,7 +29,7 @@ export default defineComponent({
     const mitter = view[sMitter]  
 
     /* extentWatch */
-    const extentWatch = new ViewWatchToggleHandler('extent', throttle((v: __esri.Extent, ov: __esri.Extent) => {
+    const extentWatch = new ViewWatchToggleHandler('extent', throttle((v: Extent, ov: Extent) => {
       mitter.emit('watch:extent', [v, ov])
     }, 50))
     extentWatch.add()

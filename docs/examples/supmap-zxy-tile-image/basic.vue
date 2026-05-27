@@ -7,8 +7,7 @@ import { Point } from '@vuesri-core/arcgis'
 import { VkfForm, __VkfForm } from '@vunk/form'
 import { setData } from '@vunk/core'
 import { VaTdtWebTileLayer } from '@vuesri-core/components/tdt-web-tile-layer'
-
-
+import type { SceneViewProperties } from "@arcgis/core/views/SceneView";
 
 const url = 'https://iserver.supermap.io' + '/iserver/services/map-china400/rest/maps/China/zxyTileImage'
 
@@ -38,7 +37,7 @@ const formItems:__VkfForm.FormItem[] = [
   },
 ]
 
-const viewOptions:__esri.SceneViewProperties = {
+const viewOptions:SceneViewProperties = {
   center: new Point({
     // 	( 12130197.55 , 4759755.03 )
     x: 12130197.55,

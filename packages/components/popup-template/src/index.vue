@@ -5,23 +5,28 @@ import { GraphicToNode } from './types'
 import { PopupTemplate } from '@vuesri-core/arcgis'
 import { useView } from '@vuesri-core/shared/use'
 import { reactiveUtils } from '@vuesri-core/arcgis/4.23'
+import type arcgisCorePopupTemplate from '@arcgis/core/PopupTemplate'
+import type Graphic from '@arcgis/core/Graphic'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
+
 type MapValue<T> = T extends Map<any, infer V> ? V : never
-type View = __esri.MapView | __esri.SceneView
+type View = MapView | SceneView
 export default defineComponent({
   name: 'VaPopupTemplate',
   props,
   emits,
   setup (props, { emit }) { 
     const view = useView() as View
-    const instance = inject<{ popupTemplate: __esri.PopupTemplate } | null>('vaSublayer', null) 
-    || inject<{ popupTemplate: __esri.PopupTemplate } | null>('vaLayer', null)
+    const instance = inject<{ popupTemplate: arcgisCorePopupTemplate } | null>('vaSublayer', null) 
+    || inject<{ popupTemplate: arcgisCorePopupTemplate } | null>('vaLayer', null)
     
     const o = instance?.popupTemplate
     // core
     const graphicToNode = ref<GraphicToNode>(new Map())
     const popupTemplate = new PopupTemplate({
       outFields: ['*'],
-      async content (e:{graphic:__esri.Graphic;}) {
+      async content (e:{graphic:Graphic;}) {
         const attributes = e.graphic.attributes
         markRaw(e.graphic)
         /*
@@ -43,7 +48,7 @@ export default defineComponent({
       instance.popupTemplate = popupTemplate
     }
     onUnmounted(() => {
-      instance && (instance.popupTemplate = o as __esri.PopupTemplate)
+      instance && (instance.popupTemplate = o as arcgisCorePopupTemplate)
     })
 
 

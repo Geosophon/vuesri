@@ -8,8 +8,10 @@ import { VaPopupTemplate } from '@vuesri-core/components/popup-template'
 import FormVue from './form.vue'
 import CoreVue from './core.vue'
 import { ref } from 'vue'
+import type SceneView from "@arcgis/core/views/SceneView";
+
 const layerLoad:__VaServerFeatureLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
   await e.layer.when()
   view.goTo(e.layer.fullExtent)
 }

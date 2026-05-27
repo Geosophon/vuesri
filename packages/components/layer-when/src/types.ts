@@ -1,6 +1,9 @@
 import { ReturnVoid } from '@vunk/core'
+import type Layer from '@arcgis/core/layers/Layer'
+import type View from '@arcgis/core/views/View'
+
 export type LoadEvent = {
-  view: __esri.View,
-  layer: __esri.Layer
+  view: View,
+  layer: Layer
 }
 export type OnLoad = (e:LoadEvent) => ReturnVoid

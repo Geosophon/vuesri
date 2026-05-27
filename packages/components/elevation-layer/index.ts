@@ -5,7 +5,7 @@ export * as __VaElevationLayer from './src/types'
 VaElevationLayer.install = (app: App): void => {
   app.component(
     VaElevationLayer.name || 'VaElevationLayer',
-    VaElevationLayer
+    VaElevationLayer,
   )
 }
 export {

@@ -1,15 +1,19 @@
+import type { PointerMoveEvent as ViewPointerMoveEvent, ClickEvent as ViewClickEvent } from '@arcgis/core/views/input/types'
+import type { ViewHitTestResult } from '@arcgis/core/views/types'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
 
 export interface BaseViewMouseEvent {
-  view: __esri.MapView | __esri.SceneView
-  hitTestResult: __esri.HitTestResult
+  view: MapView | SceneView
+  hitTestResult: ViewHitTestResult
 }
 
 export interface ClickEvent extends BaseViewMouseEvent {
-  event: __esri.ViewClickEvent
+  event: ViewClickEvent
 }
 
 export interface PointerMoveEvent extends BaseViewMouseEvent {
-  event: __esri.ViewPointerMoveEvent
+  event: ViewPointerMoveEvent
 }
 
 export type MitterEvents = {

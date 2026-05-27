@@ -2,16 +2,19 @@ import { PropType } from 'vue'
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
 import { ClickEvent, LoadEvent, PointerMoveEvent } from './types'
 import { onEmitsFactory } from '@vunk/core/shared/utils-vue'
+import type LocalMediaElementSource from '@arcgis/core/layers/support/LocalMediaElementSource'
+import type { MediaLayerProperties } from '@arcgis/core/layers/MediaLayer'
+
 // import { _VaLayerHitEventsCtx } from '@vuesri-core/components/layer-hit-events'
 
 export const props = {
   ..._VaLayerCtx.props,
   defaultOptions: {
-    type: Object as PropType<__esri.MediaLayerProperties>,
+    type: Object as PropType<MediaLayerProperties>,
     default: () => ({}),
   },
   source: {
-    type: Object as PropType<__esri.LocalMediaElementSource>,
+    type: Object as PropType<LocalMediaElementSource>,
     required: true,
     default: () => ({}),
   },

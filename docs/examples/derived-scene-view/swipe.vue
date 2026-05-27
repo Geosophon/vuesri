@@ -7,8 +7,9 @@ import { VaViewUi } from '@vuesri-core/components/view-ui'
 import { ref } from 'vue'
 import { VkSwipe } from '@vunk/core/components/swipe'
 import { VkSwipeItem } from '@vunk/core/components/swipe-item'
+import type { SceneViewProperties } from "@arcgis/core/views/SceneView";
 
-const viewOptions:__esri.SceneViewProperties = {
+const viewOptions:SceneViewProperties = {
   zoom: 10,
   center: [116.46, 39.92],
 }

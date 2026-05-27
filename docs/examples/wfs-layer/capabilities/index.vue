@@ -8,11 +8,14 @@ import { wfsUtils } from '@vuesri-core/arcgis'
 import { Ref, UnwrapRef, reactive, ref, shallowReactive, shallowRef } from 'vue'
 import { VkfForm, __VkfForm } from '@vunk/form'
 import { Media, setData } from '@vunk/core'
+import type { WFSCapabilities } from "@arcgis/core/layers/ogc/wfsUtils";
+import type MapView from "@arcgis/core/views/MapView";
+
 const owsUrl = 'http://192.168.110.250:8080/geoserver/pub/ows'
 
 
 const layerLoad: __VaWfsLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.MapView
+  const view = e.view as MapView
   await e.layer.when()
   view.goTo(e.layer.fullExtent)
 }
@@ -29,7 +32,7 @@ const formItems = ref<__VkfForm.FormItem[]>([
 
 
 const capabilitiesState = shallowReactive({
-  data: undefined as __esri.WFSCapabilities | undefined ,
+  data: undefined as WFSCapabilities | undefined ,
   name: '',
 }) 
 

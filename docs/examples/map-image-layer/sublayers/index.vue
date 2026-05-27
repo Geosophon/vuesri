@@ -7,6 +7,7 @@ import { ref } from 'vue'
 import { VaSublayer, __VaSublayer } from '@vuesri-core/components/sublayer'
 import { VaPopupTemplate } from '@vuesri-core/components/popup-template'
 import { waiting } from '@vunk/core/shared/utils-promise'
+import type MapView from "@arcgis/core/views/MapView";
 
 /* 
   保持引用，
@@ -16,7 +17,7 @@ import { waiting } from '@vunk/core/shared/utils-promise'
 const sublayers = []
 
 const sublayerLoad: __VaSublayer.OnLoad = async (e) => {
-  const view = e.view as __esri.MapView
+  const view = e.view as MapView
   console.log(e.sublayer, 'sublayer')
   // [TODO] sublayer.when() 触发时机好像并不是加载完成时？
   await waiting(() => !!e.sublayer?.fullExtent)

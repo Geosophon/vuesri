@@ -1,11 +1,17 @@
 import { _VaLayerUse } from '@vuesri-core/components/layer'
 import { watchEffect } from 'vue'
+import type SpatialReference from '@arcgis/core/geometry/SpatialReference'
+import type { SpatialReferenceProperties } from '@arcgis/core/geometry/SpatialReference'
+import type WFSLayer from '@arcgis/core/layers/WFSLayer'
+import type FeatureLayer from '@arcgis/core/layers/FeatureLayer'
+import type View from '@arcgis/core/views/View'
+import type Renderer from '@arcgis/core/renderers/Renderer'
 
 export function useSetLayerOptions (layer:
-  __esri.FeatureLayer |
-  __esri.WFSLayer
+  FeatureLayer |
+  WFSLayer
 , props: {
-  renderer: __esri.Renderer | undefined
+  renderer: Renderer | undefined
   visible: boolean
   definitionExpression: string
   popupEnabled: boolean
@@ -31,15 +37,15 @@ export function useSetLayerOptions (layer:
 }
 
 export function useSetLayerSpatialReference (
-  view: __esri.View, 
-  layer:__esri.FeatureLayer | __esri.WFSLayer, 
+  view: View, 
+  layer:FeatureLayer | WFSLayer, 
   props: {
-  spatialReference?: __esri.SpatialReferenceProperties 
+  spatialReference?: SpatialReferenceProperties 
 }) {
   
   watchEffect(() => {
     view.when(() => {
-      layer.spatialReference = (props.spatialReference || view.spatialReference) as __esri.SpatialReference
+      layer.spatialReference = (props.spatialReference || view.spatialReference) as SpatialReference
     })
   })
 

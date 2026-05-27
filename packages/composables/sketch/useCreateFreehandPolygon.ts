@@ -2,16 +2,21 @@ import { geometryEngine, Graphic, Handles, Polygon, SimpleFillSymbol } from '@vu
 import { useView } from '@vuesri-core/composables'
 import { useViewCursorToggle } from '@vuesri-core/composables/style'
 import { MaybeRef, onBeforeUnmount, ref, unref } from 'vue'
-
+import type geometryPolygon from '@arcgis/core/geometry/Polygon'
+import type { PointerMoveEvent, PointerDownEvent } from '@arcgis/core/views/input/types'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
+import type arcgisCoreGraphic from '@arcgis/core/Graphic'
+import type GraphicsLayer from '@arcgis/core/layers/GraphicsLayer'
 
 export function useCreateFreehandPolygon (
-  layer: MaybeRef<__esri.GraphicsLayer | undefined>,
+  layer: MaybeRef<GraphicsLayer | undefined>,
   options: {
     
     // 预览
-    previewSymbol?: __esri.Graphic['symbol']
+    previewSymbol?: arcgisCoreGraphic['symbol']
     // 确认
-    symbol?: __esri.Graphic['symbol']
+    symbol?: arcgisCoreGraphic['symbol']
 
   } = {},
 ) {
@@ -35,7 +40,7 @@ export function useCreateFreehandPolygon (
   })
 
 
-  const view = useView() as __esri.MapView | __esri.SceneView
+  const view = useView() as MapView | SceneView
   const { viewCursorAdd, viewCursorRemove } = useViewCursorToggle('crosshair')
   const handles = new Handles()
 
@@ -81,7 +86,7 @@ export function useCreateFreehandPolygon (
 
 
 
-  function handlePointerDown (event: __esri.ViewPointerDownEvent) {
+  function handlePointerDown (event: PointerDownEvent) {
     isDrawing.value = true
 
     if (!view.graphics.includes(previewGraphic)) {
@@ -108,9 +113,9 @@ export function useCreateFreehandPolygon (
     
   }
 
-  function handlePointerMove (event: __esri.ViewPointerMoveEvent) {
+  function handlePointerMove (event: PointerMoveEvent) {
     if (!isDrawing.value) return
-    const polygon = previewGraphic.geometry as __esri.Polygon
+    const polygon = previewGraphic.geometry as geometryPolygon
     const { x, y } = event
     const point = view.toMap({ x, y })
 

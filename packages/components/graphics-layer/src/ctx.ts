@@ -1,6 +1,8 @@
 import { PropType } from 'vue'
 import { ClickEvent, LoadEvent, PointerMoveEvent } from './types'
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
+import type Graphic from '@arcgis/core/Graphic'
+import type { GraphicsLayerProperties } from '@arcgis/core/layers/GraphicsLayer'
 
 export const props = {
   ..._VaLayerCtx.props,
@@ -9,7 +11,7 @@ export const props = {
    * https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-GraphicsLayer.html#constructors-summary
    */
   defaultOptions: {
-    type: Object as PropType<__esri.GraphicsLayerProperties>,
+    type: Object as PropType<GraphicsLayerProperties>,
     default: () => ({}),
   },
   
@@ -19,7 +21,7 @@ export const props = {
    */
   graphics: {
     /* Maybe ArrayLike */
-    type: [Array, Object] as PropType<__esri.Graphic[]>,
+    type: [Array, Object] as PropType<Graphic[]>,
     default: () => [],
   },
 }

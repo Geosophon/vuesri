@@ -1,15 +1,21 @@
 import { subclass, Extent, Graphic, GraphicsLayer, SimpleMarkerSymbol, Point, TextSymbol } from '@vuesri-core/arcgis'
 import { Cluster3DLayerProperties } from './types'
 import { defaultClusterRenderer } from './const'
-
-
+import type arcgisCoreGraphic from '@arcgis/core/Graphic'
+import type geometryPoint from '@arcgis/core/geometry/Point'
+import type geometryExtent from '@arcgis/core/geometry/Extent'
+import type Polyline from '@arcgis/core/geometry/Polyline'
+import type Polygon from '@arcgis/core/geometry/Polygon'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type { LayerLayerviewCreateEvent } from '@arcgis/core/layers/Layer'
+import type { ResourceHandle } from '@arcgis/core/core/Handles'
 
 @subclass('vuesri.core.Cluster3DLayer')
 export class Cluster3DLayer extends GraphicsLayer {
 
-  protected view: __esri.SceneView | null = null
+  protected view: SceneView | null = null
 
-  private handles: __esri.Handle[] = []
+  private handles: ResourceHandle[] = []
 
   private gridClusters: GridCluster[] = []
 
@@ -73,10 +79,10 @@ export class Cluster3DLayer extends GraphicsLayer {
   }
   
 
-  private onLayerviewCreate (e: __esri.LayerLayerviewCreateEvent) {
+  private onLayerviewCreate (e: LayerLayerviewCreateEvent) {
     if (!this.view) {
 
-      this.view = e.layerView.view as __esri.SceneView
+      this.view = e.layerView.view as SceneView
       const stationaryWatch = this.view.watch('stationary', (v) => {
         if (v) {
           this.draw()
@@ -226,7 +232,7 @@ export class Cluster3DLayer extends GraphicsLayer {
     this.add(cluster.textGraphic)
   }
 
-  private createSingle (g: __esri.Graphic) {
+  private createSingle (g: arcgisCoreGraphic) {
     this.add(g)
   }
 
@@ -282,12 +288,12 @@ export class Cluster3DLayer extends GraphicsLayer {
 
   private getPointFromGraphic (graphic: Graphic) {
     if (graphic.geometry.type === 'polygon') {
-      return (graphic.geometry as __esri.Polygon).centroid
+      return (graphic.geometry as Polygon).centroid
     }
     if (graphic.geometry.type === 'polyline') {
-      return (graphic.geometry as __esri.Polyline).extent.center
+      return (graphic.geometry as Polyline).extent.center
     }
-    return graphic.geometry as __esri.Point
+    return graphic.geometry as geometryPoint
   }
 
   dispose () {
@@ -309,11 +315,11 @@ class Cluster {
 
 
 class GridCluster {
-  extent: __esri.Extent
+  extent: geometryExtent
   clusterCount: number = 0
-  points: __esri.Point[] = []
+  points: geometryPoint[] = []
 
-  singles: __esri.Graphic[] = []
+  singles: arcgisCoreGraphic[] = []
   
   
   /**

@@ -10,6 +10,7 @@ import { VaGeojsonLayer } from '@vuesri-core/components/geojson-layer'
 
 import { VaGeoserverVectorTileLayer } from '@vuesri-core/components/geoserver-vector-tile-layer'
 import { lods as lods4490v2 } from '@vuesri-core/shared/config/tile-info/4490v2'
+import type { SceneViewProperties } from "@arcgis/core/views/SceneView";
 
 const tileInfo4326v = new TileInfo({
   origin: {
@@ -51,7 +52,7 @@ const url = URL.createObjectURL(blob)
 
 
 // const url = 'https://api.maptiler.com/maps/basic-4326/style.json?key=pSHUA9sSkNny3iqoWG4P'
-const defaultOptions:__esri.SceneViewProperties = {
+const defaultOptions:SceneViewProperties = {
   viewingMode: 'local',
   spatialReference: {
     wkid: 4326,

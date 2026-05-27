@@ -1,6 +1,10 @@
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
+import type { SpatialReferenceProperties } from '@arcgis/core/geometry/SpatialReference'
+import type TileInfo from '@arcgis/core/layers/support/TileInfo'
+import type Geometry from '@arcgis/core/geometry/Geometry'
+
 export const props = {
   ..._VaLayerCtx.props,
   color: {
@@ -8,7 +12,7 @@ export const props = {
     default: () => [0, 0, 0, 0.7],
   },
   geometry: {
-    type: Object as PropType<__esri.Geometry>,
+    type: Object as PropType<Geometry>,
     default: undefined,
   },
   distance: {
@@ -16,11 +20,11 @@ export const props = {
     default: 24,
   },
   tileInfo: {
-    type: Object as PropType<__esri.TileInfo>,
+    type: Object as PropType<TileInfo>,
     default: undefined,
   },
   spatialReference: {
-    type: Object as PropType<__esri.SpatialReferenceProperties>,
+    type: Object as PropType<SpatialReferenceProperties>,
     default: undefined,
   },
 }

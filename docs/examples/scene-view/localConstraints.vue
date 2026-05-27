@@ -1,13 +1,12 @@
 <script lang="ts" setup>
 import { VaSceneView, __VaSceneView } from '@vuesri-core/components/scene-view'
 import { VaTdtBasemap } from '@vuesri/core'
+import type { SceneViewProperties } from '@arcgis/core/views/SceneView'
 
-
-
-// const map:__esri.Map = new Map({
+// const map = new Map({
 //   basemap: 'arcgis-imagery',
 // })
-const defaultOptions: __esri.SceneViewProperties = {
+const defaultOptions: SceneViewProperties = {
   // map,
   viewingMode: 'local',
 }
@@ -35,11 +34,10 @@ const viewLoad:__VaSceneView.OnLoad = ({ view }) => {
 </script>
 <template>
   <VaSceneView 
-    :defaultOptions="defaultOptions"
+    :default-options="defaultOptions"
     @load="viewLoad"
   >
     <VaTdtBasemap>
-      
     </VaTdtBasemap>
   </VaSceneView>
 </template>

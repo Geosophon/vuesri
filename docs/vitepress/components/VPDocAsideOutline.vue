@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PropType, Ref, onMounted, onUnmounted, ref, shallowRef } from 'vue'
+import { PropType, onMounted, onUnmounted, ref, shallowRef } from 'vue'
 import { MenuItem, getAbsoluteTop } from '../composables/outline'
 import VPDocOutlineItem from './VPDocOutlineItem.vue'
 import { VkCheckLogicProvider } from '@vunk/core'
@@ -26,7 +26,7 @@ const updatingLinkByClick = useUpdating(() => sleep(1000))
 
 
 // scrollbar > scrollwrap > scrollview
-const scrollviewNode = shallowRef() as Ref<HTMLElement>
+const scrollviewNode = shallowRef<HTMLElement>()
 
 onMounted(() => {
   scrollviewNode.value = document.getElementById('VPScrollView') as HTMLElement
@@ -47,6 +47,7 @@ const linkClick = (link: string) => {
 function setCurrentLinkByScroll () {
   if (updatingLinkByClick.value) return
   const scrollview = scrollviewNode.value
+  if (!scrollview) return
   const scrollwrap = scrollview.parentElement as HTMLDivElement
   const scrollbar = scrollwrap.parentElement as HTMLDivElement
   if (!scrollbar) return

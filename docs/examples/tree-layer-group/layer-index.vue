@@ -12,6 +12,7 @@ import { lods } from '@vuesri-core/shared/config/tile-info/3857'
 import { ref } from 'vue'
 import { VaSketch } from '@vuesri-core/components/sketch'
 import { VaGraphicsLayer } from '@vuesri-core/components/graphics-layer'
+import type LOD from "@arcgis/core/layers/support/LOD";
 
 interface TreeNode extends __VaTreeLayerGroup.TreeNode {
   layer: {
@@ -25,7 +26,7 @@ interface TreeNode extends __VaTreeLayerGroup.TreeNode {
 }
 const mapViewOptions = {
   constraints: {
-    lods: lods.slice(2, 19) as unknown as __esri.LOD[],
+    lods: lods.slice(2, 19) as unknown as LOD[],
   },
 }
 

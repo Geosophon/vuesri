@@ -5,49 +5,59 @@ import { VaViewUi } from '@vuesri-core/components/view-ui'
 import { useView } from '@vuesri-core/shared/use'
 import { sMitter } from '@vuesri-core/shared/symbol'
 import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
+import type { ScreenPoint } from '@arcgis/core/core/types'
+import type Point from '@arcgis/core/geometry/Point'
+import type Polyline from '@arcgis/core/geometry/Polyline'
+import type Polygon from '@arcgis/core/geometry/Polygon'
+import type Multipoint from '@arcgis/core/geometry/Multipoint'
+import type Mesh from '@arcgis/core/geometry/Mesh'
+import type Extent from '@arcgis/core/geometry/Extent'
+import type Geometry from '@arcgis/core/geometry/Geometry'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
 
 export default defineComponent({
   name: 'VaGeoViewUi',
   components: {
     VaViewUi,
   },
-  emits,
   props,
+  emits,
   setup (props) {
-    const view = useView() as (__esri.MapView | __esri.SceneView)
+    const view = useView() as (MapView | SceneView)
     const mitter = view[sMitter]
     const MitterToggleHandler = createMitterToggleHandler(mitter)
     /* data init */
-    const centerActions: Record<__esri.Geometry['type'], (g: __esri.Geometry) => __esri.Point> = {
-      point (geo: __esri.Point)  {
+    const centerActions: Record<Geometry['type'], (g: Geometry) => Point> = {
+      point (geo: Point)  {
         return geo
       },
-      extent (geo: __esri.Extent) {
+      extent (geo: Extent) {
         return geo.center
       },
-      mesh (geo: __esri.Mesh) {
+      mesh (geo: Mesh) {
         return geo.extent.center
       },
-      multipoint (geo: __esri.Multipoint) {
+      multipoint (geo: Multipoint) {
         return geo.extent.center
       },
-      polygon (geo: __esri.Polygon) {
+      polygon (geo: Polygon) {
         return geo.extent.center
       },
-      polyline (geo: __esri.Polyline) {
+      polyline (geo: Polyline) {
         return geo.extent.center
       },
     } 
-    const center = computed<__esri.Point|undefined>(() => {
+    const center = computed<Point|undefined>(() => {
       return props.geometry?.type && centerActions[props.geometry.type](props.geometry)
     })
     /* data init end */
 
     /* ScreenPoint end */
     const _visiable = ref(true)
-    const screenPoint = shallowRef<__esri.MapViewScreenPoint>()
+    const screenPoint = shallowRef<ScreenPoint>()
     const setScreenPoint = () => {
-      let p: __esri.MapViewScreenPoint = center.value ? view.toScreen(center.value) :  {
+      let p: ScreenPoint = center.value ? view.toScreen(center.value) :  {
         x: 0,
         y: 0,
       }

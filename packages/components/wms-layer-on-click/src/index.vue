@@ -6,12 +6,17 @@ import { sMitter } from '@vuesri-core/shared'
 import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
 import { esriRequest } from '@vuesri-core/arcgis'
 import { isCallable } from '@vunk/core/shared/utils-function'
+import type { RequestResponse } from '@arcgis/core/request/types'
+import type WMSSublayer from '@arcgis/core/layers/support/WMSSublayer'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
+
 export default defineComponent({
   name: 'VaWmsLayerOnClick',
   props,
   emits,
   setup (props, { emit }) {
-    const view =  useView() as __esri.MapView | __esri.SceneView
+    const view =  useView() as MapView | SceneView
     const layer = useWmsLayer()
 
     
@@ -22,7 +27,7 @@ export default defineComponent({
     const clickHandler = new MitterToggleHandler('click', async (e) => {
 
       const { event } = e
-      const sublayers = layer.sublayers as unknown as __esri.WMSSublayer[]
+      const sublayers = layer.sublayers as unknown as WMSSublayer[]
 
       const usedLayers = sublayers
         .filter((item) => {
@@ -37,7 +42,7 @@ export default defineComponent({
       const { xmin, ymin, xmax, ymax, spatialReference: { wkid } } = view.extent
       const bbox = `${xmin},${ymin},${xmax},${ymax}`
       const crs = `EPSG:${wkid}`
-      let requestResponse: __esri.RequestResponse|undefined
+      let requestResponse: RequestResponse<any>|undefined
       if (usedLayersName) {
         requestResponse = await esriRequest(layer.featureInfoUrl, {
           query: {

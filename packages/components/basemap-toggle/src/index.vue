@@ -5,8 +5,10 @@ import { useView } from '@vuesri-core/shared/use'
 import { BasemapToggle } from '@vuesri-core/arcgis'
 import { useSetVisible } from '@vuesri-core/composables/attrs'
 import { _VaViewUiUse } from '@vuesri-core/components/view-ui'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
 
-type View = __esri.MapView | __esri.SceneView
+type View = MapView | SceneView
 export default defineComponent({
   name: 'VaBasemapToggle',
   props,

@@ -8,6 +8,7 @@ import { FormItemRendererSource, VkfForm } from '@vunk/form'
 import { setData } from '@vunk/core'
 import { Color } from '@vuesri-core/arcgis'
 import { FlowRenderer } from '@vuesri-core/arcgis/4.23'
+import type MapView from "@arcgis/core/views/MapView";
 
 const url7 = 'https://jiegan.zjsophon.com/server/rest/services/FCFW/wind_sample_20240117_20240117/ImageServer'
 const url8 = 'http://116.63.63.191/server/rest/services/FCFW/wind_sample_20240125_20240128/ImageServer'
@@ -26,7 +27,7 @@ const renderer = computed(() => {
 })
 
 const layerLoad: __VaImageryLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.MapView
+  const view = e.view as MapView
   await e.layer.when()
   view.goTo(e.layer.fullExtent)
 }

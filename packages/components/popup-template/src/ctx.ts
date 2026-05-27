@@ -1,13 +1,15 @@
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
+import type PopupTemplate from '@arcgis/core/PopupTemplate'
+import type { PopupTemplateProperties } from '@arcgis/core/PopupTemplate'
 
 export const props = {
   defaultOptions: {
-    type: Object as PropType<__esri.PopupTemplateProperties>,
+    type: Object as PropType<PopupTemplateProperties>,
     default: () => ({}),
   },
   title: {
-    type: [String, Function, Promise] as PropType<__esri.PopupTemplate['title']>,
+    type: [String, Function, Promise] as PropType<PopupTemplate['title']>,
     default: '',
   },
   orphan: {

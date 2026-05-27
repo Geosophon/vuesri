@@ -1,10 +1,11 @@
 <script lang="ts" setup>
 import { useCreateFreehandPolygon } from '@vuesri-core/composables/sketch'
 import { computed, PropType } from 'vue'
+import type GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
 
 const props = defineProps({
   layer: {
-    type: Object as PropType<__esri.GraphicsLayer>,
+    type: Object as PropType<GraphicsLayer>,
     default: undefined,
   },
 })

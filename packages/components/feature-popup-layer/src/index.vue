@@ -9,7 +9,12 @@ import { VaViewUi } from '@vuesri-core/components/view-ui'
 import { throttledWatch } from '@vueuse/core'
 import { useModelComputed } from '@vunk/core/composables'
 import { isWithinScale } from '@vuesri-core/shared'
-
+import type Extent from '@arcgis/core/geometry/Extent'
+import type Graphic from '@arcgis/core/Graphic'
+import type GeoJSONLayer from '@arcgis/core/layers/GeoJSONLayer'
+import type FeatureLayer from '@arcgis/core/layers/FeatureLayer'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
 
 const sKey = Symbol('key')
 export default defineComponent({
@@ -22,8 +27,8 @@ export default defineComponent({
   props,
   emits,
   setup (props, { emit }) {
-    const view = useView() as __esri.MapView | __esri.SceneView
-    const layer = useLayer() as __esri.FeatureLayer | __esri.GeoJSONLayer
+    const view = useView() as MapView | SceneView
+    const layer = useLayer() as FeatureLayer | GeoJSONLayer
     const MitterToggleHandler = createMitterToggleHandler(view[sMitter])
 
     const visible = useModelComputed({
@@ -35,9 +40,9 @@ export default defineComponent({
     }, props, emit)
 
     // core
-    const features = shallowRef<(__esri.Graphic & {uid?: number})[]>([])
+    const features = shallowRef<(Graphic & {uid?: number})[]>([])
 
-    const queryGeometry = shallowReactive({} as Record<'view'| 'current'| 'queried', __esri.Extent>)
+    const queryGeometry = shallowReactive({} as Record<'view'| 'current'| 'queried', Extent>)
 
     const setFeatures = async () => {
       if (!visible.value) return 

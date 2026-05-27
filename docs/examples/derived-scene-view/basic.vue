@@ -2,8 +2,9 @@
 import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaDerivedSceneView } from '@vuesri-core/components/derived-scene-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
+import type { MapViewProperties } from "@arcgis/core/views/MapView";
 
-const viewOptions:__esri.MapViewProperties = {
+const viewOptions:MapViewProperties = {
   zoom: 10,
   center: [116.46, 39.92],
 }

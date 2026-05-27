@@ -6,6 +6,11 @@ import { GraphicsLayer, Sketch } from '@vuesri-core/arcgis'
 import { _VaViewUiUse } from '@vuesri-core/components/view-ui'
 import Events from './events/index.vue'
 import { ToggleHandler } from '@vunk/core/shared/utils-class'
+import type Graphic from '@arcgis/core/Graphic'
+import type layersGraphicsLayer from '@arcgis/core/layers/GraphicsLayer'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
+
 export default defineComponent({
   name: 'VaSketch',
   components: {
@@ -14,9 +19,9 @@ export default defineComponent({
   props,
   emits,
   setup (props, { emit }) {
-    const view = useView() as __esri.MapView | __esri.SceneView
+    const view = useView() as MapView | SceneView
     const map = view.map
-    let layer = inject('vaGraphicsLayer', null) as unknown as __esri.GraphicsLayer
+    let layer = inject('vaGraphicsLayer', null) as unknown as layersGraphicsLayer
     if (!layer) { // 如果不存在graphicsLayer 则生成一个
       layer = new GraphicsLayer()
       map.add(layer)
@@ -30,7 +35,7 @@ export default defineComponent({
 
     
     /* init */
-    function replaceLayerGraphics (gs: __esri.Graphic[]) {
+    function replaceLayerGraphics (gs: Graphic[]) {
       layer.removeAll()
       layer.addMany(gs)
     }
@@ -61,7 +66,7 @@ export default defineComponent({
       // 替换后触发 watch
       emit('update:modelValue', layer.graphics)
     } else {
-      replaceLayerGraphics(props.modelValue as __esri.Graphic[])
+      replaceLayerGraphics(props.modelValue as Graphic[])
     }
     /* init end */
 

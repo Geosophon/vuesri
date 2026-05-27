@@ -4,12 +4,13 @@ import { Map } from '@vuesri-core/arcgis'
 import { __VaNavigationToggle, VaNavigationToggle } from '@vuesri-core/components/navigation-toggle'
 import { ElButton } from 'element-plus'
 import { ref } from 'vue'
+import type { SceneViewProperties } from "@arcgis/core/views/SceneView";
+import type arcgisCoreMap from "@arcgis/core/Map";
 
-
-const map:__esri.Map = new Map({
+const map:arcgisCoreMap = new Map({
   basemap: 'arcgis-imagery',
 })
-const defaultOptions: __esri.SceneViewProperties = {
+const defaultOptions: SceneViewProperties = {
   map,
 }
 const navigationMode = ref<__VaNavigationToggle.NavigationMode>('rotate')

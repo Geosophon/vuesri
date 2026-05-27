@@ -7,9 +7,10 @@ import { ref } from 'vue'
 import { VaSublayer } from '@vuesri-core/components/sublayer'
 import { VaPopupTemplate } from '@vuesri-core/components/popup-template'
 import { VaSublayerOnClick } from '@vuesri-core/components/sublayer-on-click'
+import type MapView from "@arcgis/core/views/MapView";
 
 const layerLoad: __VaMapImageLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.MapView
+  const view = e.view as MapView
   await e.layer.when()
   view.goTo(e.layer.fullExtent)
 }

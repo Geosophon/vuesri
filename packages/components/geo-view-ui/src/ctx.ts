@@ -1,8 +1,10 @@
 import { UiAddPosition } from '@vuesri-core/shared'
 import { PropType } from 'vue'
+import type Geometry from '@arcgis/core/geometry/Geometry'
+
 export const props = {
   geometry: {
-    type: Object as PropType<__esri.Geometry>,
+    type: Object as PropType<Geometry>,
     default: undefined,
   },
   visible: {

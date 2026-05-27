@@ -4,7 +4,9 @@ import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { VaGraphicsLayer } from '@vuesri-core/components/graphics-layer'
 import { shallowRef } from 'vue'
 import DialogSketchVue from './dialog-sketch.vue'
-const graphics = shallowRef<__esri.Graphic[]>([])
+import type Graphic from "@arcgis/core/Graphic";
+
+const graphics = shallowRef<Graphic[]>([])
 </script>
 <template>
 <VaSceneView :defaultOptions="{

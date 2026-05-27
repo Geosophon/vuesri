@@ -7,7 +7,7 @@ import { VkfForm, __VkfForm } from '@vunk/form'
 import { reactive } from 'vue'
 import { setData } from '@vunk/core'
 import { useReloaded } from '@vunk/core/composables'
-
+import type SceneView from "@arcgis/core/views/SceneView";
 
 const base = import.meta.env.VITE_BASE_URL
 const formdata = reactive({
@@ -111,7 +111,7 @@ const layerClick:__VaGeojsonLayer.OnClick = ({ result }) => {
 }
 
 const layerLoad:__VaGeojsonLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
   await e.layer.when()
 
   console.log(e.layer)

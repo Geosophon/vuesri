@@ -3,12 +3,15 @@ import { props, emits } from './ctx'
 import { defineComponent, onMounted, provide, ref } from 'vue'
 import { useView } from '@vuesri-core/shared/use'
 import { useAddUi } from './use'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
+
 export default defineComponent({
   name: 'VaViewUi',
   props,
   emits,
   setup (props, { emit }) {
-    const view = useView() as __esri.MapView | __esri.SceneView
+    const view = useView() as MapView | SceneView
     const viewUiNode = ref<HTMLDivElement>()
 
     // core

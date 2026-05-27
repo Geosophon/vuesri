@@ -3,6 +3,8 @@ import { VaGraphicsLayer, __VaGraphicsLayer } from '@vuesri-core/components/grap
 import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { Polygon, Graphic, SimpleFillSymbol } from '@vuesri-core/arcgis'
+import type MapView from "@arcgis/core/views/MapView";
+
 const graphics = [
   new Graphic({
     geometry: new Polygon({
@@ -21,7 +23,7 @@ const graphics = [
   }),
 ]
 const layerload:__VaGraphicsLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.MapView
+  const view = e.view as MapView
   await view.when()
   await e.layer.when()
   view.goTo(e.layer.graphics)

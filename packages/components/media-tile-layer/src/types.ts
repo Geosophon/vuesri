@@ -1,6 +1,9 @@
 import { __VaMediaLayer } from '@vuesri-core/components/media-layer'
 import { ReturnVoid } from '@vunk/core'
-
+import type MediaLayer from '@arcgis/core/layers/MediaLayer'
+import type { ExtentProperties } from '@arcgis/core/geometry/Extent'
+import type Extent from '@arcgis/core/geometry/Extent'
+import type { SpatialReferenceProperties } from '@arcgis/core/geometry/SpatialReference'
 
 export interface RequestTileParams {
   SERVICE: 'ZZTS'
@@ -8,7 +11,7 @@ export interface RequestTileParams {
   HEIGHT: number
   SCALE: number
   SRS?: string // 'EPSG:4326'
-  BBOX: __esri.Extent
+  BBOX: Extent
   LAYER: string
 }
 
@@ -26,10 +29,10 @@ export interface RequestCapabilitiesParams {
 
 export interface RequestCapabilitiesResponse {
   name: string
-  extent: __esri.Extent
+  extent: Extent
   minScale: number
   maxScale: number
-  sourceSpatialReference: __esri.SpatialReferenceProperties
+  sourceSpatialReference: SpatialReferenceProperties
   supportedStyles: string
 }
 
@@ -38,12 +41,12 @@ export interface MediaTile {
   type: 'image' 
   url: string
   id: string
-  extent: __esri.ExtentProperties
+  extent: ExtentProperties
   image?: HTMLImageElement | string
 }
 
 
-export interface MediaTileLayer extends __esri.MediaLayer {
+export interface MediaTileLayer extends MediaLayer {
 
   /**
    * @deprecated

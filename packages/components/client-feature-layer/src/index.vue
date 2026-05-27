@@ -9,6 +9,8 @@ import { VaLayerHitEvents, _VaLayerHitEventsCtx } from '@vuesri-core/components/
 import { FeatureLayer, Graphic } from '@vuesri-core/arcgis'
 import mitt from 'mitt'
 import { sMitter } from '@vuesri-core/shared/symbol'
+import type Field from '@arcgis/core/layers/support/Field'
+
 export default defineComponent({
   name: 'VaClientFeatureLayer',
   components: {
@@ -39,7 +41,7 @@ export default defineComponent({
       layer.objectIdField = props.objectIdField
     })
     watchEffect(() => {
-      layer.fields = props.fields as unknown as __esri.Field[]
+      layer.fields = props.fields as unknown as Field[]
     })
 
     _VaLayerUse.useAddLayer(map, layer, props)

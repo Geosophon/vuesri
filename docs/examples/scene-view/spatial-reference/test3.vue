@@ -6,9 +6,13 @@ import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers
 import { __VaWebTileLayer, VaWebTileLayer } from '@vuesri-core/components/web-tile-layer'
 import { Extent } from '@vuesri-core/arcgis'
 import { fullExtent } from '@vuesri-core/shared/config/tile-info/4490v2'
-const view = useView() as __esri.SceneView
+import type { WebTileLayerProperties } from "@arcgis/core/layers/WebTileLayer";
+import type WebTileLayer from "@arcgis/core/layers/WebTileLayer";
+import type SceneView from "@arcgis/core/views/SceneView";
+
+const view = useView() as SceneView
 const map = view.map
-const baseLayer = map.basemap.baseLayers.getItemAt(0) as __esri.WebTileLayer
+const baseLayer = map.basemap.baseLayers.getItemAt(0) as WebTileLayer
 
 // const url = 'http://10.255.134.70:8090/iserver/services/map-dwd_plan_cg_stbhhx/wmts100/dwd_plan_cg_stbhhx%40eeds/default/Custom_dwd_plan_cg_stbhhx@eeds/{level}/{row}/{col}.png'
 
@@ -17,7 +21,7 @@ const url = 'http://10.255.134.70:8090/iserver/services/map-dwd_plan_cg_stbhhx/w
 // {level}/{row}/{col}
 
 
-const defaultOptions: __esri.WebTileLayerProperties = {
+const defaultOptions: WebTileLayerProperties = {
   urlTemplate: url,
   tileInfo: baseLayer.tileInfo,
   spatialReference: baseLayer.spatialReference,

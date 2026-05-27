@@ -4,14 +4,18 @@ import { defineComponent, watchEffect } from 'vue'
 import { MaskingLayer } from './MaskingLayer'
 import { _VaLayerUse } from '@vuesri-core/components/layer'
 import { useView } from '@vuesri-core/shared/use'
+import type SpatialReference from '@arcgis/core/geometry/SpatialReference'
+import type Geometry from '@arcgis/core/geometry/Geometry'
+import type TileLayer from '@arcgis/core/layers/TileLayer'
+
 export default defineComponent({
   name: 'VaMaskingLayer',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView()
     const map = view.map
-    const baseLayer = view.map.basemap.baseLayers.getItemAt(0) as __esri.TileLayer
+    const baseLayer = view.map.basemap.baseLayers.getItemAt(0) as TileLayer
     // core
     const layer = new MaskingLayer({
       color: props.color,
@@ -19,10 +23,10 @@ export default defineComponent({
       geometry: props.geometry,
     })
     watchEffect(() => {
-      layer.geometry = props.geometry as __esri.Geometry
+      layer.geometry = props.geometry as Geometry
       if (props.geometry && !props.geometry.spatialReference) {
         view.when(() => {
-          layer.geometry.spatialReference = (props.spatialReference || view.spatialReference) as __esri.SpatialReference
+          layer.geometry.spatialReference = (props.spatialReference || view.spatialReference) as SpatialReference
         })
       }
     })

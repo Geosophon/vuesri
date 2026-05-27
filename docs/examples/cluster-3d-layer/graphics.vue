@@ -3,17 +3,18 @@ import { VaSceneView, __VaSceneView } from '@vuesri-core/components/scene-view'
 import { Map, PointSymbol3D, Query, query } from '@vuesri-core/arcgis'
 import { shallowRef } from 'vue'
 import VaGraphicsLayer from '@vuesri-core/components/graphics-layer'
+import type Graphic from "@arcgis/core/Graphic";
+import type { SceneViewProperties } from "@arcgis/core/views/SceneView";
+import type arcgisCoreMap from "@arcgis/core/Map";
 
-
-
-const map:__esri.Map = new Map({
+const map:arcgisCoreMap = new Map({
   basemap: 'arcgis-imagery',
 })
-const defaultOptions: __esri.SceneViewProperties = {
+const defaultOptions: SceneViewProperties = {
   map,
 }
 
-const source = shallowRef<__esri.Graphic[]>([])
+const source = shallowRef<Graphic[]>([])
 
 const queryUrl =  'https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/US_National_Parks_Annual_Visitation/FeatureServer/0'
 // const queryUrl = 'https://gs3d.geosceneonline.cn/server/rest/services/Hosted/Custer3DPoints/FeatureServer/0'

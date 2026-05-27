@@ -3,6 +3,8 @@ import { defineComponent } from 'vue'
 import { VaWebTileLayer, __VaWebTileLayer } from '@vuesri-core/components/web-tile-layer'
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 import { useView } from '@vuesri-core/composables'
+import type TileLayer from "@arcgis/core/layers/TileLayer";
+
 export default defineComponent({
   components: {
     VaWebTileLayer,
@@ -11,7 +13,7 @@ export default defineComponent({
   inheritAttrs: false,
   setup () {
     const view = useView()
-    const baseLayer = view.map.basemap.baseLayers.getItemAt(0) as __esri.TileLayer
+    const baseLayer = view.map.basemap.baseLayers.getItemAt(0) as TileLayer
     const defaultOptions:__VaWebTileLayer.DefaultOptions = {
       title: 'zjLayer',
       urlTemplate: `https://ditu.zjzwfw.gov.cn/services/wmts/imgmap/default/oss` + 

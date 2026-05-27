@@ -5,7 +5,7 @@ export * as __VaSkzzVectorTileLayer from './src/types'
 VaSkzzVectorTileLayer.install = (app: App): void => {
   app.component(
     VaSkzzVectorTileLayer.name || 'VaSkzzVectorTileLayer',
-    VaSkzzVectorTileLayer
+    VaSkzzVectorTileLayer,
   )
 }
 export {

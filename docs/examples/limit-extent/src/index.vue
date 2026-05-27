@@ -7,6 +7,8 @@ import { debounce } from 'lodash-es'
 import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
 import { __VaView } from '@vuesri-core/components/view'
 import { Emitter } from 'mitt'
+import type Extent from "@arcgis/core/geometry/Extent";
+
 export default defineComponent({
   name: 'VaLimitExtent',
   props,
@@ -16,7 +18,7 @@ export default defineComponent({
     const MitterToggleHandler = createMitterToggleHandler(mitter)
 
     /* limit extent */
-    const goToExtent = debounce((target: __esri.Extent) => {
+    const goToExtent = debounce((target: Extent) => {
       if (target) view.goTo({
         target: target,
         zoom: view.zoom,
@@ -32,7 +34,7 @@ export default defineComponent({
         case ymin < props.limitExtent.ymin:
         case xmax > props.limitExtent.xmax:
         case ymax > props.limitExtent.ymax:
-          goToExtent(extentMitter.cacheData as __esri.Extent)
+          goToExtent(extentMitter.cacheData as Extent)
           break
         default: 
           extentMitter.cacheData = v.clone()

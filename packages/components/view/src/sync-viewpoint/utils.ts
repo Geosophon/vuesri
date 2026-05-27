@@ -1,11 +1,14 @@
 import { ToggleHandler } from '@vunk/core/shared/utils-class'
+import type { ResourceHandle } from '@arcgis/core/core/Handles'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
 
-type AllowedView = __esri.MapView | __esri.SceneView
+type AllowedView = MapView | SceneView
 
 export class ViewpointSyncHandler extends ToggleHandler {
   originView: AllowedView
   targetView: AllowedView
-  handler: __esri.WatchHandle | null
+  handler: ResourceHandle | null
   constructor (
     originView: AllowedView, 
     targetView: AllowedView,

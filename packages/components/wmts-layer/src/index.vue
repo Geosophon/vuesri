@@ -6,6 +6,8 @@ import { _VaLayerUse } from '@vuesri-core/components/layer'
 import { useView, useRequestInterceptor } from '@vuesri-core/composables'
 import { overwriteAction, createWGS84BoundingBoxDOM } from './utils'
 import { ReplaceTileMatrixTag } from './types'
+import type WMTSSublayer from '@arcgis/core/layers/support/WMTSSublayer'
+import type Collection from '@arcgis/core/core/Collection'
 
 export default defineComponent({
   name: 'VaWmtsLayer',
@@ -133,13 +135,13 @@ export default defineComponent({
 
   
     const sublayerReflect = shallowRef<
-      Record<string, __esri.WMTSSublayer>
+      Record<string, WMTSSublayer>
     >({})
     layer.when(() => {
       sublayerReflect.value = layer.sublayers.reduce((prev, cur) => {
-        prev[cur.id] = cur as __esri.WMTSSublayer
+        prev[cur.id] = cur as WMTSSublayer
         return prev
-      }, {} as Record<string, __esri.WMTSSublayer>)
+      }, {} as Record<string, WMTSSublayer>)
     })
 
     watchEffect(() => {
@@ -160,7 +162,7 @@ export default defineComponent({
 
     watchEffect(() => {
       if (!props.sublayers) return  
-      layer.sublayers = props.sublayers as unknown as __esri.Collection<__esri.WMTSSublayer>
+      layer.sublayers = props.sublayers as unknown as Collection<WMTSSublayer>
     })
 
 
@@ -178,7 +180,7 @@ export default defineComponent({
         if (beActiveLayer && imageFormat) {
           beActiveLayer.imageFormat = imageFormat as string
         }
-        layer.activeLayer = beActiveLayer as __esri.WMTSSublayer
+        layer.activeLayer = beActiveLayer as WMTSSublayer
         layer.refresh()
       })
     }, { immediate: true })

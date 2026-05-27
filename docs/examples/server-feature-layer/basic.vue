@@ -4,9 +4,10 @@ import { VaSkyBasemap } from '@vuesri-core/components/sky-basemap'
 import { VaServerFeatureLayer, __VaServerFeatureLayer } from '@vuesri-core/components/server-feature-layer'
 import { SimpleRenderer, SimpleMarkerSymbol } from '@vuesri-core/arcgis'
 import { ref } from 'vue'
+import type SceneView from "@arcgis/core/views/SceneView";
 
 const layerLoad:__VaServerFeatureLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
   await e.layer.when()
   view.goTo(e.layer.fullExtent)
 }

@@ -8,9 +8,9 @@ import {
   ExtentAndRotationGeoreference,
 } from '@vuesri-core/arcgis/4.24'
 import { Extent } from '@vuesri-core/arcgis'
+import type supportLocalMediaElementSource from "@arcgis/core/layers/support/LocalMediaElementSource";
 
-
-const source: __esri.LocalMediaElementSource = new LocalMediaElementSource({
+const source: supportLocalMediaElementSource = new LocalMediaElementSource({
   elements: [
     new VideoElement({
       video: 'https://arcgis.github.io/arcgis-samples-javascript/sample-data/media-layer/videos/hurricanes_aerosol-aug.mp4',

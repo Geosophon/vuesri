@@ -6,6 +6,8 @@ import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { SimpleMarkerSymbol, SimpleRenderer, PointSymbol3D } from '@vuesri-core/arcgis'
 import { ObjectSymbol3DLayer } from '@arcgis/core/symbols'
+import type { FieldProperties } from "@arcgis/core/layers/support/Field";
+import type SceneView from "@arcgis/core/views/SceneView";
 
 const base = import.meta.env.VITE_BASE_URL
 const url = base + '/data/geojson/point1w.json'
@@ -38,12 +40,12 @@ const layerClick:__VaGeojsonLayer.OnClick = ({ result }) => {
   console.log(result)
 }
 const layerLoad:__VaGeojsonLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
   await e.layer.when()
   view.goTo(e.layer.fullExtent)
 }
 
-const fields: __esri.FieldProperties[] = [
+const fields: FieldProperties[] = [
   {
     name: 'index',
     alias: 'index',

@@ -4,6 +4,8 @@ import { VaWebTileLayer, __VaWebTileLayer } from '@vuesri-core/components/web-ti
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 import { levelToScale } from '@vuesri-core/shared/config/tile-info/4490'
 import { useView } from '@vuesri-core/composables'
+import type TileLayer from "@arcgis/core/layers/TileLayer";
+
 export default defineComponent({
   inheritAttrs: false,
   components: {
@@ -12,7 +14,7 @@ export default defineComponent({
   },
   setup () {
     const view = useView()
-    const baseLayer = view.map.basemap.baseLayers.getItemAt(0) as __esri.TileLayer
+    const baseLayer = view.map.basemap.baseLayers.getItemAt(0) as TileLayer
     const defaultOptions:__VaWebTileLayer.DefaultOptions = {
       title: 'zjLayer',
       urlTemplate: `https://ditu.zjzwfw.gov.cn/services/wmts/emap_lab/default/oss`

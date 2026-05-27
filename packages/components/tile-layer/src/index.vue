@@ -12,8 +12,8 @@ export default defineComponent({
     VaLayerWhen,
     VaSublayersProvider,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView()
     const map = view.map

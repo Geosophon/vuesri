@@ -1,6 +1,9 @@
+import type SceneView from '@arcgis/core/views/SceneView'
+import type BuildingSceneLayer from '@arcgis/core/layers/BuildingSceneLayer'
+
 export interface LoadEvent {
-  layer: __esri.BuildingSceneLayer
-  view: __esri.SceneView
+  layer: BuildingSceneLayer
+  view: SceneView
 }
 export type OnLoad = (event: LoadEvent) => void
 

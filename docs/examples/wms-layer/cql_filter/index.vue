@@ -5,12 +5,15 @@ import { VaWmsLayer } from '@vuesri-core/components/wms-layer'
 import { VaWmsLayerOnClick, __VaWmsLayerOnClick } from '@vuesri-core/components/wms-layer-on-click'
 import { VaSketch } from '@vuesri-core/components/sketch'
 import { shallowRef } from 'vue'
-const geometry = shallowRef<__esri.Graphic[]>([])
+import type Polygon from "@arcgis/core/geometry/Polygon";
+import type Graphic from "@arcgis/core/Graphic";
+
+const geometry = shallowRef<Graphic[]>([])
 const completeGeometry = shallowRef('')
 
 const sketchComplete = () => {
 
-  const polygon = geometry.value[0].geometry as __esri.Polygon
+  const polygon = geometry.value[0].geometry as Polygon
 
   const ring = [...polygon.rings[0]]
 

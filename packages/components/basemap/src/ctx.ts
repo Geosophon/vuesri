@@ -1,13 +1,17 @@
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
+import type { BasemapProperties } from '@arcgis/core/Basemap'
+import type { SpatialReferenceProperties } from '@arcgis/core/geometry/SpatialReference'
+import type { LayerProperties } from '@arcgis/core/layers/Layer'
+import type { ReadonlyArrayOrCollection } from '@arcgis/core/core/Collection'
 
 export const props = {
   baseLayers: {
-    type: Array as PropType<__esri.CollectionProperties<__esri.LayerProperties>| __esri.LayerProperties[]>,
+    type: Array as PropType<ReadonlyArrayOrCollection<LayerProperties>| LayerProperties[]>,
     default: () => [],
   },
   spatialReference: {
-    type: Object as PropType<__esri.SpatialReferenceProperties>,
+    type: Object as PropType<SpatialReferenceProperties>,
     default: undefined,
   },
   orphan: {
@@ -15,7 +19,7 @@ export const props = {
     default: false,
   },
   defaultOptions: {
-    type: Object as PropType<__esri.BasemapProperties>,
+    type: Object as PropType<BasemapProperties>,
     default: () => ({}),
   },
   thumbnailUrl: {
@@ -31,7 +35,7 @@ export const props = {
   keepAlive: {
     type: Boolean,
     default: false,
-  }
+  },
 }
 
 export const emits = {

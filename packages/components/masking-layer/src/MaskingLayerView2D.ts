@@ -11,7 +11,7 @@ export const MaskingLayerView2D = BaseLayerView2D.createSubclass<{
 
   projectedGeometry: any
 
-  layer: __esri.MaskingLayer
+  layer: VAEsri.MaskingLayer
 }>({
 
   constructor () {
@@ -36,7 +36,7 @@ export const MaskingLayerView2D = BaseLayerView2D.createSubclass<{
     
     // eslint-disable-next-line @typescript-eslint/no-this-alias
     const layerView = this
-    const layer = layerView.layer as __esri.MaskingLayer
+    const layer = layerView.layer as VAEsri.MaskingLayer
 
     this.watchHandles.add([
       
@@ -359,4 +359,4 @@ export const MaskingLayerView2D = BaseLayerView2D.createSubclass<{
   tilesChanged () {
     //
   },
-}) as __esri.MaskingLayerView2DConstructor
+}) as VAEsri.MaskingLayerView2DConstructor

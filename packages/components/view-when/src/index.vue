@@ -33,9 +33,9 @@ export default defineComponent({
   <slot
     v-if="ready"
     :view="view"
-    :spatialReference="view.spatialReference"
+    :spatial-reference="view.spatialReference"
     :map="view.map"
     :layers="view.map.layers"
-    :getLayerByTitle="getLayerByTitle"
+    :get-layer-by-title="getLayerByTitle"
   ></slot>
 </template>

@@ -7,7 +7,8 @@ import { VkfForm, __VkfForm } from '@vunk/form'
 import { nextTick, reactive, ref } from 'vue'
 import { setData } from '@vunk/core'
 import { useUpdating } from '@vunk/core/composables'
-
+import type MapView from "@arcgis/core/views/MapView";
+import type { MapViewProperties } from "@arcgis/core/views/MapView";
 
 const updating = useUpdating(nextTick)
 
@@ -41,7 +42,7 @@ const extent = new Extent({
 const url = 'http://t1.zjsophon.com:10000/zz/zz-mapServer/proxy/mapServer/layer/media'
 // const url = '/layer/media/elements'
 
-const defaultOptions: __esri.MapViewProperties = {
+const defaultOptions: MapViewProperties = {
   center: extent.center,
   scale: 614500,
 }
@@ -83,7 +84,7 @@ const formItems: __VkfForm.FormItem[] = [
 ]
 
 const layerLoad: __VaMediaTileLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.MapView
+  const view = e.view as MapView
   await e.layer.when()
   const fullExtent = e.layer.capabilities.extent
   console.log(fullExtent)

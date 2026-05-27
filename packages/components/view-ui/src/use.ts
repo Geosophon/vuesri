@@ -1,6 +1,8 @@
 import { UiAddPosition } from '@vuesri-core/shared/types'
 import { onActivated, onBeforeUnmount, watchEffect, onDeactivated } from 'vue'
-export const useAddUi = (uix:__esri.DefaultUI, component: any, props: {
+import type DefaultUI from '@arcgis/core/views/ui/DefaultUI'
+
+export const useAddUi = (uix:DefaultUI, component: any, props: {
   orphan?: boolean
   position: UiAddPosition
 }) => {

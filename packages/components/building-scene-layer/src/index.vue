@@ -6,8 +6,8 @@ import { _VaLayerUse } from '@vuesri-core/components/layer'
 import { useSceneView } from '@vuesri-core/composables'
 export default defineComponent({
   name: 'VaBuildingSceneLayer',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useSceneView()
     const map = view.map

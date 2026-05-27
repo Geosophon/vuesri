@@ -1,9 +1,10 @@
 import { PropType } from 'vue'
 import { LoadEvent } from './types'
+import type { QueryProperties } from '@arcgis/core/rest/support/Query'
 
 export const props = {
   query: {
-    type: Object as PropType<__esri.QueryProperties | undefined>,
+    type: Object as PropType<QueryProperties | undefined>,
     default: {},
   },
   visible: {

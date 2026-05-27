@@ -6,12 +6,13 @@ import { ref, shallowRef } from 'vue'
 import { VaGraphicsLayer } from '@vuesri-core/components/graphics-layer'
 import { Polygon, Graphic, SimpleFillSymbol } from '@vuesri-core/arcgis'
 import { VkfRadio } from '@vunk/form/components/radio'
+import type arcgisCoreGraphic from "@arcgis/core/Graphic";
 
 type SkethInit = 'create'|'update'|'complete'
 const symbol = new SimpleFillSymbol({
   color: 'red',
 })
-const layerGraphics = shallowRef<__esri.Graphic[]>([
+const layerGraphics = shallowRef<arcgisCoreGraphic[]>([
   new Graphic({
     geometry: new Polygon({
       rings: [
@@ -26,7 +27,7 @@ const layerGraphics = shallowRef<__esri.Graphic[]>([
     symbol,
   }),
 ])
-const graphics = shallowRef<__esri.Graphic[]>(layerGraphics.value)
+const graphics = shallowRef<arcgisCoreGraphic[]>(layerGraphics.value)
 
 const skethInit = ref<SkethInit>('complete')
 const reshow = ref(true)

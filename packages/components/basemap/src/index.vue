@@ -3,6 +3,10 @@ import { props, emits } from './ctx'
 import { defineComponent, onUnmounted, provide, watchEffect } from 'vue'
 import { useView } from '@vuesri-core/shared/use'
 import { Basemap } from '@vuesri-core/arcgis'
+import type SpatialReference from '@arcgis/core/geometry/SpatialReference'
+import type Layer from '@arcgis/core/layers/Layer'
+import type Collection from '@arcgis/core/core/Collection'
+
 export default defineComponent({
   name: 'VaBasemap',
   props,
@@ -17,10 +21,10 @@ export default defineComponent({
     })
 
     watchEffect(() => {
-      basemap.baseLayers = props.baseLayers as __esri.Collection<__esri.Layer>
+      basemap.baseLayers = props.baseLayers as Collection<Layer>
     })
     watchEffect(() => {
-      basemap.spatialReference = (props.spatialReference || view.spatialReference) as __esri.SpatialReference
+      basemap.spatialReference = (props.spatialReference || view.spatialReference) as SpatialReference
     })
     watchEffect(() => {
       basemap.thumbnailUrl = props.thumbnailUrl

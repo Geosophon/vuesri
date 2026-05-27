@@ -5,6 +5,9 @@ import { Extent, WMSLayer } from '@vuesri-core/arcgis'
 import { useView } from '@vuesri-core/composables'
 import { _VaLayerUse } from '@vuesri-core/components/layer'
 import { Layer, ResourceInfoLayer } from './types'
+import type WMSSublayer from '@arcgis/core/layers/support/WMSSublayer'
+import type Collection from '@arcgis/core/core/Collection'
+
 export default defineComponent({
   name: 'VaWmsLayer',
   props,
@@ -25,7 +28,7 @@ export default defineComponent({
     })
     watchEffect(() => {
       if (props.sublayers) {
-        layer.sublayers = props.sublayers as unknown as __esri.Collection<__esri.WMSSublayer>
+        layer.sublayers = props.sublayers as unknown as Collection<WMSSublayer>
         setInfoToSublayer()
       }
     })

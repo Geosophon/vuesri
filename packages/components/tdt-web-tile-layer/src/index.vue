@@ -6,6 +6,7 @@ import * as tileInfo4490 from '@vuesri-core/shared/config/tile-info/4490'
 import * as tileInfo4490v2 from '@vuesri-core/shared/config/tile-info/4490v2'
 import * as tileInfo3857 from '@vuesri-core/shared/config/tile-info/3857'
 import { Extent } from '@vuesri-core/arcgis'
+import type { TileInfoProperties } from '@arcgis/core/layers/support/TileInfo'
 
 const wkidToInfo = {
   1: {
@@ -53,7 +54,7 @@ export default defineComponent({
 
       const info = wkidToInfo[props.tileInfoVersion][wkid]
 
-      const tileInfo: __esri.TileInfoProperties = {
+      const tileInfo: TileInfoProperties = {
         origin: info.origin,
         spatialReference: props.spatialReference,
         size: info.tileInfo.size,
@@ -72,7 +73,7 @@ export default defineComponent({
         ...props.defaultOptions,
       } as __VaWebTileLayer.DefaultOptions
 
-      console.log('defaultOptions', data)
+
 
       if (info.fullExtent) {
         data.fullExtent = new Extent({

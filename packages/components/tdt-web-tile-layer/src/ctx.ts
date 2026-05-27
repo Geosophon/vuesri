@@ -1,6 +1,8 @@
 import { PropType } from 'vue'
 import { _VaWebTileLayerCtx } from '@vuesri-core/components/web-tile-layer'
 import { levelToScale } from '@vuesri-core/shared/config/tile-info/4490'
+import type { SpatialReferenceProperties } from '@arcgis/core/geometry/SpatialReference'
+
 export const props = {
   ..._VaWebTileLayerCtx.props,
   type: {
@@ -11,7 +13,7 @@ export const props = {
     default: 'img_c',
   },
   spatialReference: {
-    type: Object as PropType<__esri.SpatialReferenceProperties>,
+    type: Object as PropType<SpatialReferenceProperties>,
     default: () => ({
       wkid: 4326,
     }), 

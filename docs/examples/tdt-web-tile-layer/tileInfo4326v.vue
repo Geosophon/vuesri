@@ -17,8 +17,9 @@ import { createMaptilerStyle } from './maptiler'
 import { TileInfo } from '@vuesri-core/arcgis'
 import { VaVectorTileLayer } from '@vuesri-core/components/vector-tile-layer'
 import { VaGeojsonLayer } from '@vuesri-core/components/geojson-layer'
+import type { SceneViewProperties } from "@arcgis/core/views/SceneView";
 
-const defaultOptions:__esri.SceneViewProperties = {
+const defaultOptions:SceneViewProperties = {
   viewingMode: 'local',
   spatialReference: {
     wkid: 4326,

@@ -6,6 +6,8 @@ import { shallowRef } from 'vue'
 import { Polygon, SimpleRenderer, PolygonSymbol3D, Graphic } from '@vuesri-core/arcgis'
 import { getTestData } from './request'
 import { VaViewWhen } from '@vuesri-core/components/view-when'
+import type SceneView from "@arcgis/core/views/SceneView";
+import type arcgisCoreGraphic from "@arcgis/core/Graphic";
 
 const renderer = new SimpleRenderer({
   symbol: new PolygonSymbol3D({
@@ -21,7 +23,7 @@ const renderer = new SimpleRenderer({
   }),
 })
 /* init source */
-const source = shallowRef<__esri.Graphic[]>([])
+const source = shallowRef<arcgisCoreGraphic[]>([])
 const setSource = (id = '') => {
   getTestData(id).then(res => {
     source.value = res.features.map(item => {
@@ -47,7 +49,7 @@ const layerClick:__VaClientFeatureLayer.OnClick = (e) => {
 }
 const layerChange: __VaClientFeatureLayer.OnChange = async (e) => {
   const layer = e.layer
-  const view = e.view as __esri.SceneView
+  const view = e.view as SceneView
   await layer.when()
   view.goTo(source.value)
 }

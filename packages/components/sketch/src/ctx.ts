@@ -2,11 +2,14 @@ import { UiAddPosition } from '@vuesri-core/shared/types'
 import { PropType } from 'vue'
 import { AvailableCreatureTool, LoadEvent } from './types'
 import * as eventsCtx from './events/ctx'
+import type { SketchProperties } from '@arcgis/core/widgets/Sketch'
+import type SketchViewModel from '@arcgis/core/widgets/Sketch/SketchViewModel'
+
 export const props = {
   ...eventsCtx.props,
   defaultOptions: {
-    type: Object as PropType<__esri.SketchProperties>,
-    default: () => ({} as __esri.SketchProperties),
+    type: Object as PropType<SketchProperties>,
+    default: () => ({} as SketchProperties),
   },
   availableCreatureTools: {
     type: Array as PropType<AvailableCreatureTool[]>,
@@ -25,19 +28,19 @@ export const props = {
     default: 'modelValue',
   },
   viewModelPointSymbol: {
-    type: Object as PropType<__esri.SketchViewModel['pointSymbol']>,
+    type: Object as PropType<SketchViewModel['pointSymbol']>,
   },
   viewModelPolygonSymbol: {
-    type: Object as PropType<__esri.SketchViewModel['polygonSymbol']>,
+    type: Object as PropType<SketchViewModel['polygonSymbol']>,
   },
   viewModelPolylineSymbol: {
-    type: Object as PropType<__esri.SketchViewModel['polylineSymbol']>,
+    type: Object as PropType<SketchViewModel['polylineSymbol']>,
   },
   viewModelActiveFillSymbol: {
-    type: Object as PropType<__esri.SketchViewModel['activeFillSymbol']>,
+    type: Object as PropType<SketchViewModel['activeFillSymbol']>,
   },
   visibleElements: {
-    type: Object as PropType<__esri.SketchProperties['visibleElements']>,
+    type: Object as PropType<SketchProperties['visibleElements']>,
     default: undefined,
   },
 }

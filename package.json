@@ -31,7 +31,7 @@
 		"vitest": "^4.0.13"
 	},
 	"dependencies": {
-		"@arcgis/core": "^4.34.8",
+		"@arcgis/core": "^5.0.19",
 		"@element-plus/icons-vue": "^2.3.1",
 		"@skzz/platform": "0.0.0-alpha.69",
 		"@vuesri-core/arcgis": "workspace:^",
@@ -52,7 +52,7 @@
 	},
 	"scripts": {
 		"dev": "pnpm run -C docs dev",
-		"lint": "eslint --fix app/**/*.{ts,tsx,vue}",
+		"lint": "eslint --fix packages/**/*.{ts,tsx,vue}",
 		"build": "gulp -f scripts/build/index.ts",
 		"stub": "pnpm run -r --parallel stub",
 		"postinstall": "pnpm stub",

@@ -5,6 +5,8 @@ import { defineComponent, onActivated, onDeactivated, onUnmounted } from 'vue'
 import { extentFromScreenPoint, sMitter } from '@vuesri-core/shared'
 import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
 import { __VaView } from '@vuesri-core/components/view'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
 
 export default defineComponent({
   name: 'VaSublayerOnClick',
@@ -12,7 +14,7 @@ export default defineComponent({
   emits,
   setup (props, { emit }) {
     const sublayer = useSublayer()
-    const view = useView() as __esri.MapView | __esri.SceneView
+    const view = useView() as MapView | SceneView
     const mitter = view[sMitter] as __VaView.Mitter
     const MitterToggleHandler = createMitterToggleHandler(mitter)
     

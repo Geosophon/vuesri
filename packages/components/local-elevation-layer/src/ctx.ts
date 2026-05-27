@@ -2,7 +2,7 @@ import { PropType } from 'vue'
 import { LocalElevationProperties, LoadEvent } from './types'
 import { _VaLayerCtx } from '@vuesri-core/components/layer'
 import type { LocalElevationRenderer } from './core'
-
+import type Graphic from '@arcgis/core/Graphic'
 
 export const props = {
   ..._VaLayerCtx.props,
@@ -16,7 +16,7 @@ export const props = {
    * The geometry to use for the elevation layer.
    */
   source: {
-    type: Array as PropType<__esri.Graphic[]>,
+    type: Array as PropType<Graphic[]>,
     default: () => [],
   },
 

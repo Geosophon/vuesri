@@ -3,6 +3,7 @@ import { reactive } from 'vue'
 import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaTdtBasemap, __VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { waiting } from '@vunk/core/shared/utils-promise'
+import type WebTileLayer from "@arcgis/core/layers/WebTileLayer";
 
 const formData = reactive({
   type: 'img_w' as __VaTdtBasemap.Type,
@@ -11,7 +12,7 @@ const formData = reactive({
 const basemapLoad: __VaTdtBasemap.OnLoad = async ({
   basemap,
 }) => {
-  const layer: __esri.WebTileLayer = await waiting(() => basemap.baseLayers.getItemAt(0))
+  const layer: WebTileLayer = await waiting(() => basemap.baseLayers.getItemAt(0))
 
   layer.effect = 'invert(30%) sepia(196%) saturate(67%) hue-rotate(309deg) brightness(96%) contrast(105%) opacity(100%)'
   

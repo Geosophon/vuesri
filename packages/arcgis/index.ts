@@ -59,7 +59,7 @@ import Layer from '@arcgis/core/layers/Layer'
 
 import Handles from '@arcgis/core/core/Handles'
 
-import * as projection from '@arcgis/core/geometry/projection'
+// import * as projection from '@arcgis/core/geometry/projection'
 
 import BaseLayerView2D from '@arcgis/core/views/2d/layers/BaseLayerView2D'
 
@@ -152,7 +152,7 @@ export {
   ScaleRangeLayer,
   Layer,
   Handles,
-  projection,
+  // projection,
   BaseLayerView2D,
   PopupTemplate,
   Print,

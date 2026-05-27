@@ -3,14 +3,18 @@ import { useView } from '@vuesri-core/composables'
 import { props, emits } from './ctx'
 import { defineComponent, inject, onUnmounted, provide, watchEffect } from 'vue'
 import { SketchViewModel } from '@vuesri-core/arcgis'
+import type GraphicsLayer from '@arcgis/core/layers/GraphicsLayer'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
+
 export default defineComponent({
   name: 'VaSketchViewModel',
   props,
   emits,
   setup (props, { emit }) {
 
-    const layer = inject('vaGraphicsLayer', props.layer) as __esri.GraphicsLayer
-    const view = useView() as __esri.MapView | __esri.SceneView
+    const layer = inject('vaGraphicsLayer', props.layer) as GraphicsLayer
+    const view = useView() as MapView | SceneView
 
 
     const sketchViewModel = new SketchViewModel({
@@ -38,7 +42,7 @@ export default defineComponent({
 
     /* create */
     const createHandle = sketchViewModel.on('create', (e) => {
-      const layer = sketchViewModel.layer as __esri.GraphicsLayer
+      const layer = sketchViewModel.layer as GraphicsLayer
       if (e.state === 'start') {
 
         if (!props.multiple) { // 仅绘制单面
@@ -64,7 +68,7 @@ export default defineComponent({
 
     /* update */
     const updateHandle = sketchViewModel.on('update', (e) => {
-      const layer = sketchViewModel.layer as __esri.GraphicsLayer
+      const layer = sketchViewModel.layer as GraphicsLayer
       if (e.state === 'complete') {
         emit('update:modelValue', [...layer.graphics])
       }

@@ -4,19 +4,27 @@ import { useLayer, useView } from '@vuesri-core/shared/use'
 import { defineComponent, onUnmounted } from 'vue'
 import { createMitterToggleHandler } from '@vuesri-core/shared/mitter'
 import { emits } from './ctx'
+import type { SceneViewMediaHit, SceneViewGraphicHit } from '@arcgis/core/views/types'
+import type SceneLayer from '@arcgis/core/layers/SceneLayer'
+import type WFSLayer from '@arcgis/core/layers/WFSLayer'
+import type MediaLayer from '@arcgis/core/layers/MediaLayer'
+import type GraphicsLayer from '@arcgis/core/layers/GraphicsLayer'
+import type FeatureLayer from '@arcgis/core/layers/FeatureLayer'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
 
 export default defineComponent({
   emits,
   setup (props, { emit }) {
-    const view = useView() as __esri.MapView | __esri.SceneView
-    const layer = useLayer() as __esri.FeatureLayer | __esri.GraphicsLayer | __esri.MediaLayer | __esri.WFSLayer | __esri.SceneLayer
+    const view = useView() as MapView | SceneView
+    const layer = useLayer() as FeatureLayer | GraphicsLayer | MediaLayer | WFSLayer | SceneLayer
     const mitter = view[sMitter]
     const MitterToggleHandler = createMitterToggleHandler(mitter)
 
     /* click mitter */
     const clickMitter = new MitterToggleHandler('click', (e) => {
       const { hitTestResult } = e
-      const results = hitTestResult.results as (__esri.GraphicHit | __esri.MediaHit)[] 
+      const results = hitTestResult.results as (SceneViewGraphicHit | SceneViewMediaHit)[] 
       const result = results.find(item => {
     
         if (item.type === 'media') {
@@ -37,7 +45,7 @@ export default defineComponent({
     /* pointer move mitter */
     const pinterMoveMitter = new MitterToggleHandler('pointer-move', (e) => {
       const { hitTestResult } = e
-      const results = hitTestResult.results as (__esri.GraphicHit | __esri.MediaHit)[] 
+      const results = hitTestResult.results as (SceneViewGraphicHit | SceneViewMediaHit)[] 
       const result = results.find(item => {
     
         if (item.type === 'media') {

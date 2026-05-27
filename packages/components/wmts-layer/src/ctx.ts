@@ -2,11 +2,14 @@ import { _VaLayerCtx } from '@vuesri-core/components/layer'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import { PropType } from 'vue'
 import { LoadEvent, OverwriteCapabilities } from './types'
+import type { WMTSSublayerProperties } from '@arcgis/core/layers/support/WMTSSublayer'
+import type WMTSLayer from '@arcgis/core/layers/WMTSLayer'
+import type { WMTSLayerProperties } from '@arcgis/core/layers/WMTSLayer'
 
 export const props = {
   ..._VaLayerCtx.props,
   defaultOptions: {
-    type: Object as PropType<__esri.WMTSLayerProperties>,
+    type: Object as PropType<WMTSLayerProperties>,
     default: () => ({}),
   },
   url: {
@@ -14,21 +17,21 @@ export const props = {
     required: true as const,
   },
   serviceMode: {
-    type: String as PropType<__esri.WMTSLayer['serviceMode']>,
+    type: String as PropType<WMTSLayer['serviceMode']>,
     default: 'RESTful',
   },
   customParameters: {
-    type: Object as PropType<__esri.WMTSLayer['customParameters']>,
+    type: Object as PropType<WMTSLayer['customParameters']>,
     default: () => ({}),
   },
 
   sublayers: {
-    type: Array as PropType<__esri.WMTSSublayerProperties[]>,
+    type: Array as PropType<WMTSSublayerProperties[]>,
     default: undefined,
   },
 
   activeLayer: {
-    type: Object as PropType<__esri.WMTSSublayerProperties>,
+    type: Object as PropType<WMTSSublayerProperties>,
     default: undefined,
   },
 

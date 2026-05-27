@@ -9,9 +9,9 @@ import {
   ExtentAndRotationGeoreference,
   ImageElement,
 } from '@vuesri-core/arcgis/4.24'
+import type supportLocalMediaElementSource from "@arcgis/core/layers/support/LocalMediaElementSource";
 
-
-const source: __esri.LocalMediaElementSource = new LocalMediaElementSource({
+const source: supportLocalMediaElementSource = new LocalMediaElementSource({
   elements: [
     new ImageElement({
       image: import.meta.env.VITE_BASE_URL + '/data/2.jpg',

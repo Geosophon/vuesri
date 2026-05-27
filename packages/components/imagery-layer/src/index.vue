@@ -7,8 +7,8 @@ import { _VaLayerUse } from '@vuesri-core/components/layer'
 
 export default defineComponent({
   name: 'VaImageryLayer',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const view = useView()
     const map = view.map

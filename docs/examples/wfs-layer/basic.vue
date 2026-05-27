@@ -3,8 +3,10 @@ import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { VaWfsLayer, __VaWfsLayer } from '@vuesri-core/components/wfs-layer'
 import { VaPopupTemplate } from '@vuesri-core/components/popup-template'
+import type MapView from "@arcgis/core/views/MapView";
+
 const layerLoad: __VaWfsLayer.OnLoad = async (e) => {
-  const view = e.view as __esri.MapView
+  const view = e.view as MapView
   await e.layer.when()
   view.goTo(e.layer.fullExtent)
 }

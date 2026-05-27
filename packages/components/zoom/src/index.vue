@@ -5,12 +5,15 @@ import { useView } from '@vuesri-core/composables'
 import { Zoom } from '@vuesri-core/arcgis'
 import { _VaViewUiUse } from '@vuesri-core/components/view-ui'
 import { useSetVisible } from '@vuesri-core/composables/attrs'
+import type SceneView from '@arcgis/core/views/SceneView'
+import type MapView from '@arcgis/core/views/MapView'
+
 export default defineComponent({
   name: 'VaZoom',
   props,
   emits,
   setup (props, { emit }) {
-    const view = useView() as __esri.MapView | __esri.SceneView
+    const view = useView() as MapView | SceneView
     const zoomUi = new Zoom({
       view,
       ...props.defaultOptions,

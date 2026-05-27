@@ -5,10 +5,12 @@ import { VaSkyBasemap } from '@vuesri-core/components/sky-basemap'
 import { shallowRef } from 'vue'
 import { VaGraphicsLayer } from '@vuesri-core/components/graphics-layer'
 import { Polygon, Graphic, SimpleFillSymbol } from '@vuesri-core/arcgis'
+import type arcgisCoreGraphic from "@arcgis/core/Graphic";
+
 const symbol = new SimpleFillSymbol({
   color: 'red',
 })
-const defaultGraphics = shallowRef<__esri.Graphic[]>([
+const defaultGraphics = shallowRef<arcgisCoreGraphic[]>([
   new Graphic({
     geometry: new Polygon({
       rings: [
@@ -23,7 +25,7 @@ const defaultGraphics = shallowRef<__esri.Graphic[]>([
     symbol,
   }),
 ])
-const graphics = shallowRef<__esri.Graphic[]>(defaultGraphics.value)
+const graphics = shallowRef<arcgisCoreGraphic[]>(defaultGraphics.value)
 
 
 </script>

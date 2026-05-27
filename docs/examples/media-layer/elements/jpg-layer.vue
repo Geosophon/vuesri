@@ -7,6 +7,7 @@ import { VaViewUi } from '@vuesri/core'
 import { VkfForm, __VkfForm } from '@vunk/form'
 import { reactive } from 'vue'
 import { setData } from '@vunk/core'
+import type supportLocalMediaElementSource from "@arcgis/core/layers/support/LocalMediaElementSource";
 
 const url = 'https://ows.terrestris.de/osm/service?width=1072&height=1072&bbox=-20037508.342787%2C-20037508.342781033%2C20037508.342781033%2C20037508.342787&srs=EPSG%3A900913&format=image%2Fpng&request=GetMap&service=WMS&styles=&transparent=TRUE&version=1.1.1&layers=OSM-WMS&_ts=1712122845938'
 
@@ -121,7 +122,7 @@ const elements = Array.from({ length: 1 }, () => createElement(
   formData.url,
 ))
 
-const source: __esri.LocalMediaElementSource = new LocalMediaElementSource({
+const source: supportLocalMediaElementSource = new LocalMediaElementSource({
   elements,
 })
 
