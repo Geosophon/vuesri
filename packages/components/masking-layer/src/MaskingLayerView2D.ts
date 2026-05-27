@@ -1,4 +1,4 @@
-import { Handles, Polygon, projection, BaseLayerView2D } from '@vuesri-core/arcgis'
+import { Handles, Polygon, webMercatorUtils, BaseLayerView2D } from '@vuesri-core/arcgis'
 import { reactiveUtils } from '@vuesri-core/arcgis/4.23'
 
 
@@ -32,71 +32,40 @@ export const MaskingLayerView2D = BaseLayerView2D.createSubclass<{
   // Called when the layer is added to the map.
   // 当图层挂载时候
   attach () {
-    const projectionPromise = projection.load()
-    
     // eslint-disable-next-line @typescript-eslint/no-this-alias
     const layerView = this
     const layer = layerView.layer as VAEsri.MaskingLayer
 
+    const handler = (value) => {
+      const geometry = value[0]
+
+      if (!layer.geometry) {
+        layerView.projectedGeometry = null
+        layerView.needsImageUpdate = true
+        layerView.requestRender()
+        return
+      }
+
+      const tileSpatialReference = layer.tileInfo?.spatialReference
+
+      // Align with 5.0 sample: only convert geographic geometries to WebMercator,
+      // otherwise keep geometry as-is.
+      if (geometry?.spatialReference?.wkid === 4326 && tileSpatialReference?.wkid === 3857) {
+        layerView.projectedGeometry = webMercatorUtils.geographicToWebMercator(geometry as never)
+      } else {
+        layerView.projectedGeometry = geometry
+      }
+
+      layerView.needsImageUpdate = true
+      layerView.requestRender()
+    }
+
     this.watchHandles.add([
-      
       reactiveUtils.watch(
-        () => this.layer.tileInfo,
-        () => {
-          layerView.needsImageUpdate = true
-          layerView.requestRender()
-        }, {
-          initial: true,
-        }),
-
-
-      reactiveUtils.watch(() => this.layer.geometry, () => {
-        if (!layer.geometry) {
-          layerView.projectedGeometry = null
-          layerView.needsImageUpdate = true
-          layerView.requestRender()
-          return
-        }
-
-        projectionPromise.then(() => {
-
-          // 转坐标系
-          layerView.projectedGeometry = projection.project(
-            layer.geometry as never,
-            layer.tileInfo.spatialReference,
-            projection.getTransformation(
-              layer.geometry.spatialReference,
-              layer.tileInfo.spatialReference,
-            ),
-          )
-
-          layerView.needsImageUpdate = true
-            
-          layerView.requestRender()
-
-        })
-      }, {
-        initial: true,
-      }),
-
-      reactiveUtils.watch(() => this.layer.distance, () => {
-        layerView.needsImageUpdate = true
-        layerView.requestRender()
-      }, {
-        initial: true,
-      }),
-
-      reactiveUtils.watch(() => this.layer.color, () => {
-        layerView.needsImageUpdate = true
-        layerView.requestRender()
-      }, {
-        initial: true,
-      }),
-
-
-          
-
-
+        () => [this.layer.geometry, this.layer.distance, this.layer.color, this.layer.tileInfo],
+        handler,
+        { initial: true },
+      ),
     ])
   },
 
@@ -113,6 +82,7 @@ export const MaskingLayerView2D = BaseLayerView2D.createSubclass<{
     }
 
     if (this.layer.distance === 0) {
+      ctx.clearRect(0, 0, width, height)
       return
     }
 
