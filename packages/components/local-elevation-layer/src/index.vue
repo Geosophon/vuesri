@@ -32,7 +32,7 @@ export default defineComponent({
       layer.visible = v
     })
     
-    _VaLayerUse.useAddLayer(view.map.ground.layers, layer, props)
+    _VaLayerUse.useAddLayer(view.map!.ground.layers, layer, props)
 
     provide('vaLayer', layer)
 

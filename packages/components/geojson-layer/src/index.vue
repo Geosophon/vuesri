@@ -3,7 +3,7 @@ import { props, emits  } from './ctx'
 import { defineComponent, provide, watchEffect } from 'vue'
 import { useView } from '@vuesri-core/shared/use'
 import { _VaLayerUse } from '@vuesri-core/components/layer'
-import { GeoJSONLayer } from '@vuesri-core/arcgis'
+import { GeoJSONLayer, Map } from '@vuesri-core/arcgis'
 import { VaLayerHitEvents, _VaLayerHitEventsCtx } from '@vuesri-core/components/layer-hit-events'
 import { sMitter } from '@vuesri-core/shared/symbol'
 import mitt from 'mitt'
@@ -17,7 +17,7 @@ export default defineComponent({
 
   setup (props, { emit }) {
     const view = useView()
-    const map = view.map
+    const map = view.map as Map
     const layerEventsOnEmits = _VaLayerHitEventsCtx.createOnEmits(emit)
     // core
     const layer = new GeoJSONLayer({

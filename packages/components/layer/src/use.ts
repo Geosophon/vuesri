@@ -153,7 +153,7 @@ export function useSetLayerOptions (
   })
   watchEffect(() => {
     if (props.opacity !== undefined) {
-      ;(layer as { opacity: number }).opacity = props.opacity as number
+      ;(layer as { opacity: number }).opacity = props.opacity 
     }
   })
 

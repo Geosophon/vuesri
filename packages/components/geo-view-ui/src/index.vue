@@ -28,7 +28,7 @@ export default defineComponent({
     const mitter = view[sMitter]
     const MitterToggleHandler = createMitterToggleHandler(mitter)
     /* data init */
-    const centerActions: Record<Geometry['type'], (g: Geometry) => Point> = {
+    const centerActions: Record<Geometry['type'], (g: any) => Point> = {
       point (geo: Point)  {
         return geo
       },
@@ -39,13 +39,13 @@ export default defineComponent({
         return geo.extent.center
       },
       multipoint (geo: Multipoint) {
-        return geo.extent.center
+        return geo.extent!.center
       },
       polygon (geo: Polygon) {
-        return geo.extent.center
+        return geo.extent!.center
       },
       polyline (geo: Polyline) {
-        return geo.extent.center
+        return geo.extent!.center
       },
     } 
     const center = computed<Point|undefined>(() => {

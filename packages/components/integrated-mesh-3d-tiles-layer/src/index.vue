@@ -6,6 +6,7 @@ import { useSceneView } from '@vuesri-core/composables'
 import { _VaLayerUse } from '@vuesri-core/components/layer'
 import { useRequestInterceptor } from '@vuesri-core/composables/config'
 import { NormalObject } from '@vunk/core'
+import { Map } from '@vuesri-core/arcgis'
 
 export default defineComponent({
   name: 'VaIntegratedMesh3dTilesLayer',
@@ -14,7 +15,7 @@ export default defineComponent({
   setup (props, { emit }) {
 
     const view = useSceneView()
-    const map = view.map
+    const map = view.map as Map
     const layer = new IntegratedMesh3DTilesLayer({
       ...props.defaultOptions,
     })

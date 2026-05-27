@@ -1,7 +1,7 @@
 <script lang="ts">
 import { props, emits } from './ctx'
 import { defineComponent, watchEffect } from 'vue'
-import { ImageryTileLayer } from '@vuesri-core/arcgis'
+import { ImageryTileLayer, Map } from '@vuesri-core/arcgis'
 import { _VaLayerUse } from '@vuesri-core/components/layer'
 import { _VaBlendLayerUse } from '@vuesri-core/components/blend-layer'
 import { useView } from '@vuesri-core/shared/use'
@@ -11,7 +11,7 @@ export default defineComponent({
   emits,
   setup (props, { emit }) {
     const view = useView()
-    const map = view.map
+    const map = view.map as Map
     const layer = new ImageryTileLayer({
       ...props.defaultOptions,
     })
