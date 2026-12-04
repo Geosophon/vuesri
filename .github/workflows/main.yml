@@ -4,29 +4,28 @@ on:
   push:
     branches:
       - master
+  pull_request:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
 
     - name: Install dependencies
-      run: | 
+      run: |
         npm install -g pnpm
         pnpm install
-      env:
-        # pnpm 10+ 默认不跑依赖的 install 脚本（esbuild / vue-demi / @parcel/watcher 等），
-        # 缺了这些二进制构建链会失败
-        npm_config_dangerously_allow_all_builds: 'true'
 
     - name: Build
       run: npm run docs:build
       timeout-minutes: 30
       env:
         NODE_OPTIONS: --max-old-space-size=8192
-    
+
 
     - name: copy readme
       run: cp ./README.md ./docs/dist/client
@@ -36,6 +35,8 @@ jobs:
 
 
     - name: Deploy
+      # 只在 master 上部署；PR 只跑构建
+      if: github.event_name == 'push' && github.ref == 'refs/heads/master'
       # 将 docs dist 下文件 强制推送到  git@github.com:Geosophon/vuesri.git 的 gh-page 分支
       uses: JamesIves/github-pages-deploy-action@v4.3.4
       with:
@@ -45,8 +46,7 @@ jobs:
         commit-message: website deploy
         repository-name: Geosophon/vuesri
         force: true
-        
+
 
     - name: Cleanup
       run: rm -rf docs/dist
- 
