@@ -1,0 +1,34 @@
+{
+  "extends": "./tsconfig.env.json",
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "sourceMap": false,
+    "removeComments": false,
+    "skipLibCheck": true,
+    "rootDir": ".",
+    "outDir": "dist/types",
+    "baseUrl": ".",
+    "paths": {
+      "@vuesri-core/*": [
+        "packages/*"
+      ],
+      "@vuesri/core": [
+        "packages/entry/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "typings/*.d.ts",
+    "packages/**/*.ts",
+    "packages/**/*.vue"
+  ],
+  "exclude": [
+    "dist",
+    "**/node_modules/**",
+    "**/vite.config.ts",
+    "**/build.config.ts"
+  ]
+}

@@ -1,41 +1,25 @@
+import fsp from 'node:fs/promises'
+import path from 'node:path'
 import { appRootDirs, workRoot } from '@lib-env/path'
-import { taskWithName, run } from '@lib-env/shared'
-import { series, dest, src } from 'gulp'
-import path from 'path'
 
-
-
+/**
+ * 把 @arcgis/core 的 assets 拷贝到各 app 的 public/Esri
+ */
 const assetsDir = path.resolve(workRoot, './node_modules/@arcgis/core/assets')
 
-const tasks = appRootDirs.map(appRoot => {
-  const appPublicDir  = path.resolve(appRoot, 'public')
-  return [
-    taskWithName('clean', async () => {
-      await run('rm -rf Esri', appPublicDir)
-    }),
-    taskWithName('add', async () => {
-      src(
-        path.resolve(assetsDir, '**/*'),
-      ).pipe(
-        dest(path.resolve(appPublicDir, 'Esri')),
-      )
-    }),
-  ]
-}).flat(1)
+const main = async () => {
+  for (const appRoot of appRootDirs) {
+    const appPublicDir = path.resolve(appRoot, 'public')
+    const target = path.resolve(appPublicDir, 'Esri')
 
-export default series(tasks)
+    await fsp.rm(target, { recursive: true, force: true })
+    await fsp.cp(assetsDir, target, { recursive: true })
 
+    console.log(`[app] arcgis assets -> ${target}`)
+  }
+}
 
-// function copyFiles (srcDir: string, destDir: string) {
-//   const files = fs.readdirSync(srcDir)
-//   for (const file of files) {
-//     const srcPath = path.join(srcDir, file)
-//     const destPath = path.join(destDir, file)
-//     if (fs.statSync(srcPath).isDirectory()) {
-//       fs.mkdirSync(destPath, { recursive: true })
-//       copyFiles(srcPath, destPath)
-//     } else {
-//       fs.copyFileSync(srcPath, destPath)
-//     }
-//   }
-// }
+main().catch(error => {
+  console.error(error)
+  process.exit(1)
+})

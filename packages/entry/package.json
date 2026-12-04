@@ -4,7 +4,7 @@
   "description": "Vue3.x components for @arcgis/core",
   "main": "index.ts",
   "scripts": {
-    "build": "gulp -f gulpfile.ts"
+    "build": "tsx ../../scripts/build-package.ts"
   },
   "keywords": [
     "vue",
@@ -15,15 +15,15 @@
     "component library",
     "map components"
   ],
-  "homepage": "https://eralchen.github.io/vuesri",
+  "homepage": "https://geosophon.github.io/vuesri",
   "bugs": {
-    "url": "https://github.com/EralChen/vuesri/issues"
+    "url": "https://github.com/Geosophon/vuesri/issues"
   },
   "author": "eral-chen",
   "license": "Apache License Version 2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/EralChen/vuesri.git"
+    "url": "git+https://github.com/Geosophon/vuesri.git"
   },
   "dependencies": {
     "@vueuse/core": "^10.7.1",
@@ -31,8 +31,6 @@
   },
   "devDependencies": {
     "@arcgis/core": "^4.28.10",
-    "rollup": "^4.9.4",
-    "ts-morph": "^21.0.1",
     "typescript": "^5.3.3",
     "vue": "^3.4.14"
   },
