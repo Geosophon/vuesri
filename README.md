@@ -7,7 +7,7 @@
   <a href="https://www.npmjs.org/package/@vuesri/core">
     <img src="https://img.shields.io/npm/v/@vuesri/core.svg" />
   </a>
-  <a href="https://github.com/EralChen/vuesri">
+  <a href="https://github.com/Geosophon/vuesri">
     <img src="https://img.shields.io/badge/node-%20%3E%3D%2016-47c219" />
   </a>
 
@@ -17,8 +17,8 @@
     <img src="https://img.shields.io/npm/dm/@vuesri/core.svg" />
   </a>
 
-  <a target="_black" href="https://github.com/EralChen/vuesri">
-    <img alt="GitHub stars" src="https://img.shields.io/github/stars/EralChen/vuesri-core-docs?style=flat&logo=github" />
+  <a target="_black" href="https://github.com/Geosophon/vuesri">
+    <img alt="GitHub stars" src="https://img.shields.io/github/stars/Geosophon/vuesri?style=flat&logo=github" />
   </a>
   
   <br>
@@ -32,7 +32,7 @@
 - 💪 全面拥抱 Vue 3 生态
 - 🔥 完整的 TypeScript 类型定义文件
 - 🌏 组件化方式快速构建地图
-- 📄 [在线文档](https://eralchen.github.io/vuesri) 示例丰富
+- 📄 [在线文档](https://geosophon.github.io/vuesri) 示例丰富
 
 
 ## 安装
@@ -78,7 +78,7 @@ const defaultOptions: __esri.MapViewProperties = {
 
 您可以从现在起启动您的项目。 对于每个组件的用法，请参考单个组件对应的文档。
 
-[@vuesri/core](https://eralchen.github.io/vuesri)
+[@vuesri/core](https://geosophon.github.io/vuesri)
 在线文档
 
 [@arcgis/core](https://developers.arcgis.com/javascript/latest/) 在线文档
@@ -88,4 +88,4 @@ const defaultOptions: __esri.MapViewProperties = {
 ## License
 
 `@vuesri/core` is licensed as
-[Apache License Version 2.0](https://github.com/EralChen/vuesri/LICENSE)
+[Apache License Version 2.0](https://github.com/Geosophon/vuesri/LICENSE)
