@@ -16,6 +16,10 @@ jobs:
       run: | 
         npm install -g pnpm
         pnpm install
+      env:
+        # pnpm 10+ 默认不跑依赖的 install 脚本（esbuild / vue-demi / @parcel/watcher 等），
+        # 缺了这些二进制构建链会失败
+        npm_config_dangerously_allow_all_builds: 'true'
 
     - name: Build
       run: npm run docs:build
