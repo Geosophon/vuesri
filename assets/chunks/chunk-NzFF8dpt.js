@@ -1,0 +1,1 @@
+import{ho as p,hp as i}from"./chunk-BYQGNM7E.js";import{m as a}from"./chunk-C5Lkxoel.js";import"./chunk-BgEghZ3u.js";/* empty css              *//* empty css              *//* empty css              *//* empty css              *//* empty css              */async function x(o,t,r){const m=p(o);return(await a(m,i.from(t),{...r})).data.objectIds}export{x as executeForTopIds};
