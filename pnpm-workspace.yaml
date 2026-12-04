@@ -4,8 +4,13 @@ packages:
   - docs
   - app
 
-# pnpm 10+ 默认不执行依赖的 install 脚本，这里显式放行构建链必需的几个
-onlyBuiltDependencies:
-  - esbuild
-  - vue-demi
-  - '@parcel/watcher'
+# pnpm 11 用 `allowBuilds` 取代了 `onlyBuiltDependencies`：
+# 依赖的 install 脚本默认不执行，未列出的包会让 install 直接报
+# ERR_PNPM_IGNORED_BUILDS（CI 上会挂掉），所以这里把带脚本的包逐个表态。
+allowBuilds:
+  # 构建链必需
+  esbuild: true
+  vue-demi: true
+  '@parcel/watcher': true
+  # 只是上报使用统计的遥测脚本，不需要执行
+  '@vaadin/vaadin-usage-statistics': false
