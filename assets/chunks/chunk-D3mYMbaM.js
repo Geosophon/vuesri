@@ -1,0 +1,1 @@
+import{aw as a,ax as r,az as i}from"./chunk-DP9aK7bL.js";const n=t=>{const s=t;let e=class extends s{get availableFields(){return this.layer.fieldsIndex.fields.map(l=>l.name)}};return a([r()],e.prototype,"layer",void 0),a([r({readOnly:!0})],e.prototype,"availableFields",null),e=a([i("esri.views.layers.OGCFeatureLayerView")],e),e};export{n as s};

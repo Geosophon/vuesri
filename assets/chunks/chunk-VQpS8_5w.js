@@ -1,0 +1,1 @@
+import{u as o}from"./chunk-BPXu9Il3.js";import{d as r,r as n}from"./chunk-DP9aK7bL.js";const i=r({__name:"core",setup(s){return o().on("drag",e=>{e.button===2&&e.stopPropagation()}),(e,a)=>n(e.$slots,"default")}});export{i as _};

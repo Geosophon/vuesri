@@ -1,0 +1,1 @@
+import{u as a}from"./chunk-J3ez8Qi1.js";import{d as r,f as t,g as o,kc as n,jW as l}from"./chunk-DP9aK7bL.js";const _=r({__name:"sublayer-log",setup(c){const s=a().map(e=>e.title).join(" | ");return(e,u)=>(o(),t("p",null,n(l(s)),1))}});export{_};
