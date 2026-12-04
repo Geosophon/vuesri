@@ -1,10 +1,13 @@
+import { spawnSync } from 'node:child_process'
 import { workRoot } from '@lib-env/path'
-import { taskWithName, run } from '@lib-env/shared'
-import { series } from 'gulp'
 import mri from 'mri'
 
+/**
+ * 构建并推送 docker 镜像
+ * 用法: tsx scripts/docker/publish.ts -v <tag>
+ */
 interface MriData {
-  v: string // aaa-bbb
+  v: string
 }
 
 const argv = process.argv.slice(2)
@@ -12,15 +15,27 @@ const mriData = mri<MriData>(argv)
 if (!mriData.v) {
   mriData.v = 'latest'
 }
-export default series([
-  taskWithName('docker build', async () => {
-    await run(`docker build -t zz-platform-config:${mriData.v} .`, workRoot)
-  }),
-  taskWithName('docker tag', async () => {
-    await run(`docker tag zz-platform-config:${mriData.v} t1.zjsophon.com:58088/snapshot/zz-platform-config:${mriData.v}`, workRoot)
-  }),
-  taskWithName('docker push', async () => {
-    await run(`docker push t1.zjsophon.com:58088/snapshot/zz-platform-config:${mriData.v}`, workRoot)
-  }),
- 
-])
+
+const exec = (command: string) => {
+  const result = spawnSync(command, {
+    cwd: workRoot,
+    stdio: 'inherit',
+    shell: true,
+  })
+  if (result.status !== 0) {
+    throw new Error(`command failed (${result.status}): ${command}`)
+  }
+}
+
+const main = async () => {
+  const tag = mriData.v
+
+  exec(`docker build -t zz-platform-config:${tag} .`)
+  exec(`docker tag zz-platform-config:${tag} t1.zjsophon.com:58088/snapshot/zz-platform-config:${tag}`)
+  exec(`docker push t1.zjsophon.com:58088/snapshot/zz-platform-config:${tag}`)
+}
+
+main().catch(error => {
+  console.error(error)
+  process.exit(1)
+})

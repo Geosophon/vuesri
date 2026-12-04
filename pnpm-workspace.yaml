@@ -3,4 +3,9 @@ packages:
   - packages/*
   - docs
   - app
-  
+
+# pnpm 10+ 默认不执行依赖的 install 脚本，这里显式放行构建链必需的几个
+onlyBuiltDependencies:
+  - esbuild
+  - vue-demi
+  - '@parcel/watcher'

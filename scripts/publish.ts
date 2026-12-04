@@ -1,44 +1,34 @@
-import {series} from 'gulp'
-import fsp from 'fs/promises'
-import path from 'path'
+import { spawnSync } from 'node:child_process'
+import fsp from 'node:fs/promises'
+import path from 'node:path'
 import { entryPackage, distDir } from '@lib-env/path'
-import { readJson, run, taskWithName, writeJson } from '@lib-env/shared'
+import { readJson, writeJson } from '@lib-env/shared'
 
-export default series(
-  // taskWithName('update:vision', async () => {
+/**
+ * 生成 dist/package.json 并发布到 npm
+ */
+const main = async () => {
+  const distPkgFile = path.resolve(distDir, './package.json')
 
-  //   const fileObj = readJson(entryPackage) as { version: string; module: string }
-    
-  //   // 默认小版本+1
-  //   const versionList = fileObj.version.split('.')
-  //   const sVersion = versionList.at(-1)
-  //   if (sVersion) {
-  //     versionList[versionList.length - 1] = +sVersion + 1 + ''
-  //   }
-  //   fileObj.version = versionList.join('.')
- 
-  //   await writeJson(entryPackage, fileObj, 2)
+  await fsp.cp(entryPackage, distPkgFile)
 
-  // }),
-  taskWithName('destPkg', async () => {
-    const distPkgFile = path.resolve(distDir, './package.json')
+  const jsonObj = readJson(distPkgFile) as { module: string, main: string }
+  jsonObj.module = 'index.esm.js'
+  jsonObj.main = 'index.esm.js'
 
-    await fsp.cp(
-      entryPackage,
-      distPkgFile,
-    )
-    // 处理 pkg
-    const jsonObj = readJson(distPkgFile) as { module: string, main: string }
-    jsonObj.module = 'index.esm.js'
-    jsonObj.main = 'index.esm.js'
+  await writeJson(distPkgFile, jsonObj, 2)
 
-    await writeJson(distPkgFile, jsonObj, 2)
-    
-  }),
-  taskWithName('publish', async () => {
-    run(
-      'npm publish --registry https://registry.npmjs.org --access public',
-      distDir,
-    )
-  }),
-)
+  const result = spawnSync(
+    'npm publish --registry https://registry.npmjs.org --access public',
+    { cwd: distDir, stdio: 'inherit', shell: true },
+  )
+
+  if (result.status !== 0) {
+    throw new Error(`npm publish failed (${result.status})`)
+  }
+}
+
+main().catch(error => {
+  console.error(error)
+  process.exit(1)
+})

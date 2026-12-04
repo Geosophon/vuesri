@@ -1,11 +1,10 @@
-import { parallel, series } from 'gulp'
 import mri from 'mri'
-import { taskWithName } from '@lib-env/shared'
-import fsp from 'fs/promises'
-import path from 'path'
+import fsp from 'node:fs/promises'
+import path from 'node:path'
 import { pkgsComponentsDir } from '@lib-env/path'
 import { camelize, capitalize } from 'vue'
 import { createCtxStr, createIndexStr, createTypesStr, createVueStr } from './temp'
+
 interface MriData {
   name: string // aaa-bbb
 }
@@ -18,37 +17,32 @@ const srcPath = path.resolve(componentPath, './src')
 // aaa-bbb => AaaBbb
 const capName = capitalize(camelize(mriData.name))
 
-export default series(
-  async () => fsp.mkdir(srcPath, {
-    recursive: true,
-  }),
-  parallel(
-    taskWithName('createIndex', async () => {
-      return fsp.appendFile(
-        path.resolve(componentPath, './index.ts'),
-        createIndexStr(capName),
-      )
-    }),
-    taskWithName('createTypesFile', async () => {
-      return fsp.appendFile(
-        path.resolve(srcPath, './types.ts'),
-        createTypesStr(),
-      )
-    }),
-    taskWithName('createVueFile', async () => {
-      return fsp.appendFile(
-        path.resolve(srcPath, './index.vue'),
-        createVueStr(capName),
-      )
-    }),
-    taskWithName('createCtxFile', async () => {
-      return fsp.appendFile(
-        path.resolve(srcPath, './ctx.ts'),
-        createCtxStr(),
-      )
-    }),
+const main = async () => {
+  await fsp.mkdir(srcPath, { recursive: true })
 
+  await Promise.all([
+    fsp.appendFile(
+      path.resolve(componentPath, './index.ts'),
+      createIndexStr(capName),
+    ),
+    fsp.appendFile(
+      path.resolve(srcPath, './types.ts'),
+      createTypesStr(),
+    ),
+    fsp.appendFile(
+      path.resolve(srcPath, './index.vue'),
+      createVueStr(capName),
+    ),
+    fsp.appendFile(
+      path.resolve(srcPath, './ctx.ts'),
+      createCtxStr(),
+    ),
+  ])
 
-  ),
-)
+  console.log(`[create] component ${mriData.name} created at ${componentPath}`)
+}
 
+main().catch(error => {
+  console.error(error)
+  process.exit(1)
+})
