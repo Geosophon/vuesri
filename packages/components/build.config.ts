@@ -19,10 +19,6 @@ export default definePackageBuild({
     '*/index.ts',
     '*/src/**/*.ts',
   ],
-  // mapbox-gl 只在 geoserver-vector-tile-layer 里作为运行时依赖使用，
-  // 但它从未被任何 package.json 声明（历史遗留），这里先按外部依赖处理，
-  // 避免把整个 mapbox-gl 打进组件产物
-  external: ['mapbox-gl'],
   plugins: [
     vue(),
     vueJsx(),
