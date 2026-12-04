@@ -1,37 +1,38 @@
 <!-- https://vike.dev/Layout -->
 <template>
-  <ConfigProvider
-    :locale="locale"
-    class="vuesri-layout"
-  >
-    <header class="vuesri-header">
-      <div class="vuesri-header-inner">
-        <a
-          class="vuesri-brand"
-          :href="base"
-        >
-          <span class="vuesri-brand-mark">@vuesri/core</span>
-          <span class="vuesri-brand-desc">ArcGIS + Vue3 组件库</span>
-        </a>
-
-        <nav class="vuesri-nav">
-          <a :href="`${base}zh-CN`">文档</a>
+  <!-- ConfigProvider 只是个 provide 包装（renderSlot），不会把 class 透传下去，
+       所以布局容器要自己建一层，否则 .vuesri-layout 的样式全部失效。 -->
+  <ConfigProvider :locale="locale">
+    <div class="vuesri-layout">
+      <header class="vuesri-header">
+        <div class="vuesri-header-inner">
           <a
-            href="https://github.com/Geosophon/vuesri"
-            target="_blank"
-            rel="noopener noreferrer"
-          >GitHub</a>
-        </nav>
+            class="vuesri-brand"
+            :href="base"
+          >
+            <span class="vuesri-brand-mark">@vuesri/core</span>
+            <span class="vuesri-brand-desc">ArcGIS + Vue3 组件库</span>
+          </a>
 
-        <div class="vuesri-actions">
-          <ThemeToggle />
+          <nav class="vuesri-nav">
+            <a :href="`${base}zh-CN`">文档</a>
+            <a
+              href="https://github.com/Geosophon/vuesri"
+              target="_blank"
+              rel="noopener noreferrer"
+            >GitHub</a>
+          </nav>
+
+          <div class="vuesri-actions">
+            <ThemeToggle />
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
 
-    <main class="vuesri-main">
-      <slot />
-    </main>
+      <main class="vuesri-main">
+        <slot />
+      </main>
+    </div>
   </ConfigProvider>
 </template>
 
@@ -61,6 +62,11 @@ useTheme()
 </script>
 
 <style>
+/* 框架的移动端文档栏 / 侧边栏吸附位置读这个变量（默认 57px），对齐本站顶栏实际高度 */
+:root {
+  --vvc-header-height: 59px;
+}
+
 html {
   height: 100%;
 }
@@ -72,8 +78,6 @@ body,
 }
 
 .vuesri-layout {
-  /* 框架的移动端文档栏 / 侧边栏吸附位置依赖这个变量，默认 57px 与本站顶栏不符 */
-  --vvc-header-height: 50px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
