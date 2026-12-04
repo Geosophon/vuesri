@@ -49,8 +49,13 @@ const base = import.meta.env.BASE_URL
 // ConfigProvider 的 locale 必须是 `vike-vue-content/locale` 导出的
 // 语言对象（含 vvc 文案表），传字符串会让文档组件拿不到文案、
 // 直接渲染成 `search.buttonLabel` / `toc.heading` 这类 key。
+// 注意：server routing 模式下 `pageContext.urlPathname` 不会传到客户端
+// （它只在 client routing 时是 getter），客户端必须退回 `location.pathname`，
+// 否则 hydration 阶段 setup 抛 TypeError、整页空白。
 const pageContext = usePageContext()
-const locale = pageContext.urlPathname.startsWith('/en-US') ? enUS : zhCN
+const urlPathname = pageContext.urlPathname
+  ?? (typeof window === 'undefined' ? '/' : window.location.pathname)
+const locale = urlPathname.startsWith('/en-US') ? enUS : zhCN
 
 useTheme()
 </script>
