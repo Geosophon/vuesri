@@ -1,6 +1,5 @@
-export const createMd = (t: string, l: string) => `--- 
+export const createMd = (t: string, l: string) => `---
 title: ${t}
-lang: zh-CN
 ---
 
 # ${t}
@@ -10,8 +9,7 @@ ${t}
 
 ## 基础用法
 
-:::demo 
-${l}/basic
+:::demo{preview="${l}/basic.vue"}
 :::
 
 ## ${t} 其他

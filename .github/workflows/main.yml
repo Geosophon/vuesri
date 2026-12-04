@@ -16,6 +16,10 @@ jobs:
       run: | 
         npm install -g pnpm
         pnpm install
+      env:
+        # pnpm 10+ 默认不跑依赖的 install 脚本（esbuild / vue-demi / @parcel/watcher 等），
+        # 缺了这些二进制构建链会失败
+        npm_config_dangerously_allow_all_builds: 'true'
 
     - name: Build
       run: npm run docs:build
@@ -32,14 +36,14 @@ jobs:
 
 
     - name: Deploy
-      # 将 docs dist 下文件 强制推送到  git@github.com:EralChen/vuesri.git 的 gh-pages 分支
+      # 将 docs dist 下文件 强制推送到  git@github.com:Geosophon/vuesri.git 的 gh-page 分支
       uses: JamesIves/github-pages-deploy-action@v4.3.4
       with:
-        token: ${{ secrets.PATC_TOKEN }}
+        token: ${{ secrets.GITHUB_TOKEN }}
         branch: gh-page
         folder: docs/dist/client
         commit-message: website deploy
-        repository-name: EralChen/vuesri
+        repository-name: Geosophon/vuesri
         force: true
         
 

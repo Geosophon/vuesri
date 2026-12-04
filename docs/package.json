@@ -4,31 +4,45 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite build && vite preview"
+    "preview": "vite preview"
   },
   "dependencies": {
+    "@arcgis/core": "^4.34.8",
+    "@comark/vue": "^0.4.0",
+    "@element-plus/icons-vue": "^2.3.1",
+    "@skzz/platform": "0.0.0-alpha.69",
+    "@vuesri/core": "workspace:*",
+    "@vunk/core": "1.0.2",
+    "@vunk/form": "^1.1.65",
     "@vunk/gsap": "0.0.0-alpha.3",
+    "@vunk/skzz": "0.0.0-alpha.110",
+    "comark": "^0.4.0",
     "crypto-browserify": "^3.12.1",
     "deepdash-es": "^5.3.9",
+    "element-plus": "latest",
+    "fuse.js": "^7.4.2",
     "gsap": "^3.12.4",
+    "html2canvas": "^1.4.1",
     "lil-gui": "^0.19.2",
-    "prism-theme-vars": "^0.2.4",
-    "vike": "0.4.200",
-    "vike-vue": "^0.8.5"
+    "lodash-es": "^4.17.21",
+    "mapbox-gl": "^2.15.0",
+    "mitt": "^3.0.1",
+    "ol": "^8.2.0",
+    "vike": "^0.4.260",
+    "vike-vue": "^0.9.12",
+    "vike-vue-content": "^0.6.4",
+    "vue": "^3.5.25"
   },
   "devDependencies": {
     "@iconify-json/ri": "^1.1.4",
-    "@mdit-vue/shared": "^2.0.0",
-    "@vitejs/plugin-vue": "^5.0.4",
-    "@vitejs/plugin-vue-jsx": "^3.1.0",
-    "markdown-it-anchor": "^8.6.7",
-    "markdown-it-container": "^4.0.0",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "@vitejs/plugin-vue-jsx": "^5.1.1",
+    "@vunk/shared": "^0.9.0",
+    "ts-morph": "^21.0.1",
+    "unocss": "^66.5.9",
     "unplugin-icons": "^0.18.1",
     "unplugin-vue-components": "^0.20.1",
-    "unplugin-vue-markdown": "^0.25.2",
     "vite-plugin-inspect": "^0.8.1",
-    "vite-plugin-node-polyfills": "^0.22.0",
-    "vitepress": "^1.2.3",
-    "vue-router": "^4.2.5"
+    "vite-plugin-node-polyfills": "^0.22.0"
   }
 }
