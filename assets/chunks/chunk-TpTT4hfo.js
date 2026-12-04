@@ -1,1 +1,0 @@
-import{d as t,f as o,g as e}from"./chunk-BYQGNM7E.js";import"./chunk-BgEghZ3u.js";/* empty css              *//* empty css              *//* empty css              *//* empty css              *//* empty css              */const d=t({__name:"basic",setup(r){return(p,m)=>(e(),o("div"))}});export{d as default};
