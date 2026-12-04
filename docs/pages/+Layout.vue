@@ -72,6 +72,8 @@ body,
 }
 
 .vuesri-layout {
+  /* 框架的移动端文档栏 / 侧边栏吸附位置依赖这个变量，默认 57px 与本站顶栏不符 */
+  --vvc-header-height: 50px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -151,5 +153,18 @@ body,
     gap: 0.75rem;
     padding: 0.5rem 1rem;
   }
+}
+
+/* 框架的 demo 预览容器（.vvc-code-preview-render）没有高度约束，
+   VaMapView 内部是 height:100% 的 esri-view，遇到 auto 高度会自己撑开，
+   实测单个 demo 能涨到 11 万像素。给地图 demo 一个确定高度。 */
+.vvc-code-preview-render .va-map-view {
+  width: 100%;
+  height: 420px;
+}
+
+/* 同理，部分 noscript/占位层也可能没高度，兜底限制预览区高度。 */
+.vvc-code-preview-render {
+  max-height: 640px;
 }
 </style>
