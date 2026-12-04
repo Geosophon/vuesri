@@ -1,1 +1,0 @@
-import{jI as e}from"./chunk-DP9aK7bL.js";function n(){const r=e("vaGraphicsLayer");if(!r)throw new Error("The component which use useGraphicsLayer() must be in a GraphicsLayer component");return r}export{n as u};

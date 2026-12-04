@@ -1,1 +1,0 @@
-import{aX as e,ab as i,b2 as n}from"./chunk-DP9aK7bL.js";function u(r){return i.isCollection(r)?r.toArray():Array.isArray(r)?r:t(r)||n(r)||a(r)?[r]:s}function t(r){return typeof r=="number"||typeof r=="string"}const s=[],o=e();function a(r){return r.declaredClass==="esri.views.3d.layers.i3s.PointCloudGraphic"}export{u as e,t as i,o as s};

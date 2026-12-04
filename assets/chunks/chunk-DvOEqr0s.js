@@ -1,1 +1,0 @@
-import{jF as d,jJ as o,jH as r,jG as s}from"./chunk-DP9aK7bL.js";const f=(a,e,t)=>{t.orphan||(d(()=>{a.add(e,t.position)}),o(()=>{a.remove(e)}),r(()=>{a.add(e,t.position)}),s(()=>{a.remove(e)}))};export{f as u};
