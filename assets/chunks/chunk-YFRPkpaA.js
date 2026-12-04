@@ -1,0 +1,1 @@
+import{ho as p,hp as i}from"./chunk-Brmtn4ol.js";import{c as a}from"./chunk-B4QzUIfj.js";import"./chunk-BgEghZ3u.js";/* empty css              *//* empty css              *//* empty css              *//* empty css              *//* empty css              */async function d(o,t,r){const m=p(o);return(await a(m,i.from(t),{...r})).data.count}export{d as executeForTopCount};

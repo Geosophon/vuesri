@@ -1,1 +1,0 @@
-import{u as s}from"./chunk-B829v2FZ.js";import{d as o,jR as a,r as t}from"./chunk-B5mjArpE.js";import{_ as n}from"./chunk-DlAUqK2U.js";const p=o({name:"VaSublayersProvider",setup(){const r=s();return a("vaSublayers",r.sublayers),{}}});function u(r,i,m,c,d,l){return t(r.$slots,"default")}const e=n(p,[["render",u]]);e.install=r=>{r.component(e.name,e)};export{e as V};
