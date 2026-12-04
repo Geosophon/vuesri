@@ -64,7 +64,6 @@
     "docker:publish": "tsx scripts/docker/publish.ts",
     "cc": "tsx scripts/create/component/index.ts",
     "ccd": "tsx scripts/create/component-docs/index.ts",
-    "run:task": "tsx scripts/task.ts",
     "rm:nm": "find . -name \"node_modules\" -type d -prune -exec rm -rf '{}' +"
   },
   "type": "module"
