@@ -10,7 +10,7 @@ import { Color } from '@vuesri-core/arcgis'
 import { FlowRenderer } from '@vuesri-core/arcgis/4.23'
 import { demoEnv } from '#e/shared/demo-env'
 
-const url7 = 'https://jiegan.zjsophon.com/server/rest/services/FCFW/wind_sample_20240117_20240117/ImageServer'
+const url7 = `${demoEnv.jiegan}/server/rest/services/FCFW/wind_sample_20240117_20240117/ImageServer`
 const url8 = `${demoEnv.arcgisServerPub}/server/rest/services/FCFW/wind_sample_20240125_20240128/ImageServer`
 
 const formData = ref({

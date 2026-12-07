@@ -2,9 +2,10 @@
 import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { VaMapImageLayer, __VaMapImageLayer } from '@vuesri-core/components/map-image-layer'
+import { demoEnv } from '#e/shared/demo-env'
 
 const url2 = 'https://sampleserver6.arcgisonline.com/arcgis/rest/services/USA/MapServer'
-const url1 = 'https://skzz.cn/server/rest/services/lzztest/lz3334433/MapServer'
+const url1 = `${demoEnv.skzz}/server/rest/services/lzztest/lz3334433/MapServer`
 
 const layerLoad:__VaMapImageLayer.OnLoad = async (e) => {
   const view = e.view as __esri.MapView

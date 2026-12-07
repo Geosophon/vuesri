@@ -30,9 +30,16 @@ const exec = (command: string) => {
 const main = async () => {
   const tag = mriData.v
 
+  // 私有 registry 地址不写进仓库：发布时用 DOCKER_REGISTRY 传入（形如 host:port）
+  const registry = process.env.DOCKER_REGISTRY
+  if (!registry) {
+    throw new Error('缺少环境变量 DOCKER_REGISTRY，例如 DOCKER_REGISTRY=<host:port> tsx scripts/docker/publish.ts -v <tag>')
+  }
+  const image = `${registry}/snapshot/zz-platform-config:${tag}`
+
   exec(`docker build -t zz-platform-config:${tag} .`)
-  exec(`docker tag zz-platform-config:${tag} t1.zjsophon.com:58088/snapshot/zz-platform-config:${tag}`)
-  exec(`docker push t1.zjsophon.com:58088/snapshot/zz-platform-config:${tag}`)
+  exec(`docker tag zz-platform-config:${tag} ${image}`)
+  exec(`docker push ${image}`)
 }
 
 main().catch(error => {

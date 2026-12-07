@@ -1,6 +1,7 @@
 import { RestFetchRequestOptions } from '@vunk/core'
 import { RestFetch } from '@vunk/core/shared/utils-fetch'
-export const geoserver = 'http://t1.zjsophon.com:10000/geoserver'
+import { demoEnv } from '#e/shared/demo-env'
+export const geoserver = `${demoEnv.zjProxy}/geoserver`
 
 const restFetch = new RestFetch({
   baseURL: geoserver,

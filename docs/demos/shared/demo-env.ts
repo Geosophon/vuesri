@@ -65,4 +65,14 @@ export const demoEnv = {
   zgis: endpoint(import.meta.env.VITE_DEMO_ZGIS),
   /** sstd WFS */
   sstd: endpoint(import.meta.env.VITE_DEMO_SSTD),
+
+  /* ---------- 公司自有公网服务（域名本身就是信息，同样不写进源码） ---------- */
+  /** zz 平台代理（zz-mapServer / geoserver 反向代理） */
+  zjProxy: endpoint(import.meta.env.VITE_DEMO_ZJ_PROXY),
+  /** ArcGIS Server（t1 的 14000 端口） */
+  zjArcgis: endpoint(import.meta.env.VITE_DEMO_ZJ_ARCGIS),
+  /** 影像 / 要素服务（jiegan） */
+  jiegan: endpoint(import.meta.env.VITE_DEMO_JIEGAN),
+  /** Hosted 要素 / 矢量切片服务（skzz） */
+  skzz: endpoint(import.meta.env.VITE_DEMO_SKZZ),
 }

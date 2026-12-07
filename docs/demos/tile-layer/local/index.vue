@@ -4,6 +4,7 @@ import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { shallowRef } from 'vue'
 import { lods } from './lods'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
+import { demoEnv } from '#e/shared/demo-env'
 
 const tileInfo = shallowRef({
   lods: lods,
@@ -40,7 +41,7 @@ const layerLoad:__VaTileLayer.OnLoad = async (e) => {
   
 
     <VaTileLayer 
-      :url="'http://t1.zjsophon.com:14000/arcgis/rest/services/ZHNLW/ZHNLWYX_20231020/MapServer'"
+      :url="`${demoEnv.zjArcgis}/arcgis/rest/services/ZHNLW/ZHNLWYX_20231020/MapServer`"
       @load="layerLoad"
       :defaultOptions="{
         tileInfo: tileInfo
