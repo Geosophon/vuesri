@@ -17,6 +17,7 @@ import { createMaptilerStyle } from './maptiler'
 import { TileInfo } from '@vuesri-core/arcgis'
 import { VaVectorTileLayer } from '@vuesri-core/components/vector-tile-layer'
 import { VaGeojsonLayer } from '@vuesri-core/components/geojson-layer'
+import { demoEnv } from '#e/shared/demo-env'
 
 const defaultOptions:__esri.SceneViewProperties = {
   viewingMode: 'local',
@@ -55,7 +56,7 @@ const createVectorTileJson = () => {
     'currentVersion': 10.81,
     'capabilities': 'TilesOnly',
     'tiles': [
-      'https://api.maptiler.com/tiles/v3-4326/{z}/{x}/{y}.pbf?key=pSHUA9sSkNny3iqoWG4P',
+      `https://api.maptiler.com/tiles/v3-4326/{z}/{x}/{y}.pbf?key=${demoEnv.maptilerKey}`,
     ],
     fullExtent: {
       ...fullExtent,

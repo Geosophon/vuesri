@@ -4,6 +4,7 @@ import { VaWmtsLayer, __VaWmtsLayer } from '@vuesri-core/components/wmts-layer'
 import { VaBasemap } from '@vuesri-core/components/basemap'
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 import { levelToScale } from '@vuesri-core/shared/config/tile-info/3857'
+import { demoEnv } from '#e/shared/demo-env'
 
 const url = 'https://t0.tianditu.gov.cn/img_w/wmts'
 
@@ -29,7 +30,7 @@ const overwriteCapabilities: __VaWmtsLayer.OverwriteCapabilities = {
         :orphan="true"
         :service-mode="'KVP'"
         :custom-parameters="{
-          tk: 'f0175927031c1e12cb804b0c3b8cce4d',
+          tk: demoEnv.tdtTk,
         }"
         :active-layer="{
           id: 'img',

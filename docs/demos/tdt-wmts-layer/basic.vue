@@ -4,6 +4,7 @@ import { VaBasemap } from '@vuesri-core/components/basemap'
 import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 import { VaServerFeatureLayer } from '@vuesri-core/components/server-feature-layer'
+import { demoEnv } from '#e/shared/demo-env'
 
 </script>
 <template>
@@ -11,7 +12,7 @@ import { VaServerFeatureLayer } from '@vuesri-core/components/server-feature-lay
     <VaBasemap>
       <!-- 影像 -->
       <VaTdtWmtsLayer 
-        :token="'ea84c6c360a5c297f06e8c8c568ea337'" 
+        :token="demoEnv.tdtTk" 
         :type="'img_c'" 
         :orphan="true" 
       >
@@ -22,7 +23,7 @@ import { VaServerFeatureLayer } from '@vuesri-core/components/server-feature-lay
       <VaTdtWmtsLayer
         :type="'cia_c'"
         :orphan="true"
-        :token="'ea84c6c360a5c297f06e8c8c568ea337'"
+        :token="demoEnv.tdtTk"
       >
         <VaBasemapBaseLayers />
       </VaTdtWmtsLayer>

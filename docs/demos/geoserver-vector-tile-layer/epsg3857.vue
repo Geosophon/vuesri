@@ -11,7 +11,8 @@ import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers
 import { VaTdtWmtsLayer } from '@vuesri-core/components/tdt-wmts-layer'
 import { TileInfo } from '@vuesri-core/arcgis'
 import { tileInfo as tileInfo3857, fullExtent as fullExtent3857 } from '@vuesri-core/shared/config/tile-info/3857'
-const baseUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
+import { demoEnv } from '#e/shared/demo-env'
+const baseUrl = `${demoEnv.geoServer}/geoserver/gwc/service/wmts`
 
 
 const tileMatrixSetReflect = shallowReactive(
@@ -40,9 +41,9 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
 }
 
 const tileMatrixSetId = 'EPSG:4326'
-const vectorUrl = 'http://192.168.110.222:33334/lzz/proxy/gwc/service/wmts'
+const vectorUrl = `${demoEnv.gwcProxy}/lzz/proxy/gwc/service/wmts`
 const layerId = 'SSTD:V20240424-000002-P2'
-const token = 'EA759D3768F743559E619E4453C2541CWR3QJHJE8OLTQIGZ'
+const token = demoEnv.tileToken
 </script>
 <template>
   <VaSceneView> 

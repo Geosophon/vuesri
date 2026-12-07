@@ -6,13 +6,14 @@ import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers
 import { __VaWebTileLayer, VaWebTileLayer } from '@vuesri-core/components/web-tile-layer'
 import { Extent } from '@vuesri-core/arcgis'
 import { fullExtent } from '@vuesri-core/shared/config/tile-info/4490v2'
+import { demoEnv } from '#e/shared/demo-env'
 const view = useView() as __esri.SceneView
 const map = view.map
 const baseLayer = map.basemap.baseLayers.getItemAt(0) as __esri.WebTileLayer
 
-// const url = 'http://10.255.134.70:8090/iserver/services/map-dwd_plan_cg_stbhhx/wmts100/dwd_plan_cg_stbhhx%40eeds/default/Custom_dwd_plan_cg_stbhhx@eeds/{level}/{row}/{col}.png'
+// const url = 'https://demo.invalid/iserver/services/map-dwd_plan_cg_stbhhx/wmts100/dwd_plan_cg_stbhhx%40eeds/default/Custom_dwd_plan_cg_stbhhx@eeds/{level}/{row}/{col}.png'
 
-const url = 'http://10.255.134.70:8090/iserver/services/map-dwd_plan_cg_stbhhx/wmts100?layer=dwd_plan_cg_stbhhx%40eeds&Service=WMTS&Request=GetTile&TileMatrixSet=GoogleMapsCompatible_dwd_plan_cg_stbhhx@eeds&Version=1.0.0&TileMatrix={z}&TileCol={col}&TileRow={row}&format=image/png'
+const url = `${demoEnv.iserver}/iserver/services/map-dwd_plan_cg_stbhhx/wmts100?layer=dwd_plan_cg_stbhhx%40eeds&Service=WMTS&Request=GetTile&TileMatrixSet=GoogleMapsCompatible_dwd_plan_cg_stbhhx@eeds&Version=1.0.0&TileMatrix={z}&TileCol={col}&TileRow={row}&format=image/png`
 
 // {level}/{row}/{col}
 

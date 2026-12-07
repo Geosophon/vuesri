@@ -2,6 +2,7 @@
 import { VaTileLayer, __VaTileLayer } from '@vuesri-core/components/tile-layer'
 import { VaSceneView } from '@vuesri-core/components/scene-view'
 import SublayerLog from './sublayer-log.vue'
+import { demoEnv } from '#e/shared/demo-env'
 const layerLoad:__VaTileLayer.OnLoad = async (e) => {
   const view = e.view as __esri.SceneView
   const layer = e.layer
@@ -13,7 +14,7 @@ const layerLoad:__VaTileLayer.OnLoad = async (e) => {
   <VaSceneView>
     <template #after>
 
-      <VaTileLayer :url="'http://116.63.63.191:6080/arcgis/rest/services/SBWB/NB_DT3857/MapServer'"
+      <VaTileLayer :url="`${demoEnv.arcgisServerPub}/arcgis/rest/services/SBWB/NB_DT3857/MapServer`"
         @load="layerLoad"
       >
         <template #when>

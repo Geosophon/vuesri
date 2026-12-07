@@ -3,8 +3,9 @@ import { VaMapView } from '@vuesri-core/components/map-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { VaWfsLayer, __VaWfsLayer } from '@vuesri-core/components/wfs-layer'
 import { VaPopupTemplate } from '@vuesri-core/components/popup-template'
-const url = 'http://192.168.110.252:9000/geoserver/dev/wfs'
-// const url2 = 'http://192.168.110.9:11000/sstd/dev/wfs'
+import { demoEnv } from '#e/shared/demo-env'
+const url = `${demoEnv.geoServer}/geoserver/dev/wfs`
+// const url2 = 'https://demo.invalid/sstd/dev/wfs'
 const name = 'dev:V20240207-000010-P8'
 const layerLoad: __VaWfsLayer.OnLoad = async (e) => {
   const view = e.view as __esri.MapView

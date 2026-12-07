@@ -10,6 +10,7 @@ import { VaServerFeatureLayer } from '@vuesri-core/components/server-feature-lay
 import { VaTileLayer } from '@vuesri-core/components/tile-layer'
 import { lods } from '@vuesri-core/shared/config/tile-info/3857'
 import { ref } from 'vue'
+import { demoEnv } from '#e/shared/demo-env'
 
 interface TreeNode extends __VaTreeLayerGroup.TreeNode {
   layer?: {
@@ -37,7 +38,7 @@ const treeData = ref<TreeNode[]>([
             label: '河流',
             layer: {
               type: 'MapImageLayer',
-              url: 'http://116.63.63.191:6080/arcgis/rest/services/test_server/test_polygon1/MapServer',
+              url: `${demoEnv.arcgisServerPub}/arcgis/rest/services/test_server/test_polygon1/MapServer`,
 
             },
           },
@@ -55,7 +56,7 @@ const treeData = ref<TreeNode[]>([
         label: '点位',
         layer: {
           type: 'FeatureLayer',
-          url: 'http://116.63.63.191:6080/arcgis/rest/services/test_server/test_point2/MapServer',
+          url: `${demoEnv.arcgisServerPub}/arcgis/rest/services/test_server/test_point2/MapServer`,
         },
       },
     ],
@@ -65,7 +66,7 @@ const treeData = ref<TreeNode[]>([
     label: '宁波',
     layer: {
       type: 'TileLayer',
-      url: 'http://116.63.63.191:6080/arcgis/rest/services/SBWB/NB_DT3857/MapServer',
+      url: `${demoEnv.arcgisServerPub}/arcgis/rest/services/SBWB/NB_DT3857/MapServer`,
     },
   },
 ])

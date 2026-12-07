@@ -2,15 +2,16 @@
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { VaWmsLayer, __VaWmsLayer } from '@vuesri-core/components/wms-layer'
 import { VaMapView } from '@vuesri/core'
+import { demoEnv } from '#e/shared/demo-env'
 
 /* 
 
-  http://192.168.110.10:36800/zzserver/dev/ows?width=1220&height=802&bbox=29.43383154763238%2C121.84687727120863%2C29.502590701159107%2C121.95147348979043&crs=EPSG%3A4326&format=image%2Fpng&request=GetMap&service=WMS&styles=&transparent=TRUE&version=1.3.0&layers=dev%3AD20231013-000012-L00004&_ts=1697508280483
+  ${demoEnv.zzServer}/zzserver/dev/ows?width=1220&height=802&bbox=29.43383154763238%2C121.84687727120863%2C29.502590701159107%2C121.95147348979043&crs=EPSG%3A4326&format=image%2Fpng&request=GetMap&service=WMS&styles=&transparent=TRUE&version=1.3.0&layers=dev%3AD20231013-000012-L00004&_ts=1697508280483
 */
 
 const layerName = 'D20231013-000012-L00004'
 const workspace = 'dev'
-const url = 'http://192.168.110.10:36800/zzserver/dev/ows'
+const url = `${demoEnv.zzServer}/zzserver/dev/ows`
 
 
 const layerLoad: __VaWmsLayer.OnLoad = async (e) => {

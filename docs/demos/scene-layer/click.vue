@@ -6,9 +6,10 @@ import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers
 import { VaSceneLayer, __VaSceneLayer } from '@vuesri-core/components/scene-layer'
 import { SceneView } from '@vuesri-core/arcgis'
 import { VaAreaMeasurement3d } from '@vuesri-core/components/area-measurement-3d'
+import { demoEnv } from '#e/shared/demo-env'
 
 
-const url = 'https://api.maptiler.com/maps/basic/style.json?key=pSHUA9sSkNny3iqoWG4P'
+const url = `https://api.maptiler.com/maps/basic/style.json?key=${demoEnv.maptilerKey}`
 
 const layerLoad: __VaSceneLayer.OnLoad = async (e) => {
   const view = e.view as SceneView
@@ -31,7 +32,7 @@ const layerLoad: __VaSceneLayer.OnLoad = async (e) => {
         :default-options="{
           url: url,
           customParameters: {
-            key: 'pSHUA9sSkNny3iqoWG4P'
+            key: demoEnv.maptilerKey
           }
         }"
       > 

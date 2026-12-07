@@ -5,3 +5,6 @@ docs/public/Esri
 .pnpm-store
 *.tar
 
+# 本地密钥 / 服务地址（复制 docs/.env.example 为 docs/.env.local）
+.env.local
+.env.*.local

@@ -4,6 +4,7 @@ import { VaWebTileLayer, __VaWebTileLayer } from '@vuesri-core/components/web-ti
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 import { useView } from '@vuesri-core/composables'
 import { lods, origin } from '@vuesri-core/shared/config/tile-info/4490'
+import { demoEnv } from '#e/shared/demo-env'
 export default defineComponent({
   components: {
     VaWebTileLayer,
@@ -21,7 +22,7 @@ export default defineComponent({
     // console.log(baseLayer, baseLayer.tileInfo)
     const defaultOptions:__VaWebTileLayer.DefaultOptions = {
       title: 'zjLayer',
-      urlTemplate: `https://ditu.zjzwfw.gov.cn:443/services/wmts/imgmap/gov_img_emerg/oss?token=d502c9fb9c63eb32784f839db2e867a5` + 
+      urlTemplate: `https://ditu.zjzwfw.gov.cn:443/services/wmts/imgmap/gov_img_emerg/oss?token=${demoEnv.tileToken}` + 
           `&service=WMTS&request=GetTile&version=1.0.0&layer=imgmap&style=default` +
           `&tileMatrixSet=esritilematirx&format=image%2Fjpgpng&height=256&width=256` + 
           `&tilecol={col}&tilerow={row}&tilematrix={level}`,

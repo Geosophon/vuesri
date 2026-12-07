@@ -4,8 +4,9 @@ import { VaBasemap } from '@vuesri-core/components/basemap'
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 import { VaWmtsLayer, __VaWmtsLayer } from '@vuesri-core/components/wmts-layer'
 import { VaTdtWebTileLayer } from '@vuesri-core/components/tdt-web-tile-layer'
+import { demoEnv } from '#e/shared/demo-env'
 
-const baseUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
+const baseUrl = `${demoEnv.geoServer}/geoserver/gwc/service/wmts`
 
 
 const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {

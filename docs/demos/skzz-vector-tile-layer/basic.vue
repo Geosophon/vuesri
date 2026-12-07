@@ -6,11 +6,12 @@ import { setData } from '@vunk/core'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { CirclePaint } from 'mapbox-gl'
 import { reactive } from 'vue'
+import { demoEnv } from '#e/shared/demo-env'
 
 const formData = reactive({
-  url: 'http://192.168.110.151:33334/zz-mapServer/mapServer/layer',
+  url: `${demoEnv.zzMapServer}/zz-mapServer/mapServer/layer`,
   layerName: 'V20240605-000003-P3',
-  token: 'EAD28020541B4DD1A30C3FE257FB8C369563VEMZVK1YXUJT',
+  token: demoEnv.tileToken,
 }) 
 const formItems: __VkfForm.FormItem[] = [
   {

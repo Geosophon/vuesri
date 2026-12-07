@@ -2,6 +2,7 @@
 import { VaTileLayer, __VaTileLayer } from '@vuesri-core/components/tile-layer'
 import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
+import { demoEnv } from '#e/shared/demo-env'
 
 const layerLoad:__VaTileLayer.OnLoad = async (e) => {
   const view = e.view as __esri.SceneView
@@ -17,9 +18,9 @@ const layerLoad:__VaTileLayer.OnLoad = async (e) => {
         wkid: 3857
       }"
     ></VaTdtBasemap>
-    <!-- http://119.3.132.67:6080/arcgis/rest/services/YJKC/yjkc_xmyx_20210325/MapServer -->
-    <!-- http://116.63.63.191:6080/arcgis/rest/services/SBWB/NB_DT3857/MapServer -->
-    <VaTileLayer :url="'http://119.3.132.67:6080/arcgis/rest/services/YJKC/yjkc_xmyx_20210325/MapServer'"
+    <!-- https://demo.invalid/arcgis/rest/services/YJKC/yjkc_xmyx_20210325/MapServer -->
+    <!-- https://demo.invalid/arcgis/rest/services/SBWB/NB_DT3857/MapServer -->
+    <VaTileLayer :url="`${demoEnv.arcgisServerPub2}/arcgis/rest/services/YJKC/yjkc_xmyx_20210325/MapServer`"
       @load="layerLoad"
     ></VaTileLayer>
   </VaSceneView>

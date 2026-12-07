@@ -4,12 +4,13 @@ import { __VaWmtsLayer, VaWmtsLayer } from '@vuesri-core/components/wmts-layer'
 import { VaBasemap } from '@vuesri-core/components/basemap'
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 import { VaWebTileLayer } from '@vuesri-core/components/web-tile-layer'
+import { demoEnv } from '#e/shared/demo-env'
 const view = useView() as __esri.SceneView
 const map = view.map
 const baseLayer = map.basemap.baseLayers.getItemAt(0) as __esri.WebTileLayer
 console.log(baseLayer, 'baseLayer----------')
 
-const url = 'http://10.255.134.70:8090/iserver/services/map-dwd_plan_cg_stbhhx/wmts100'
+const url = `${demoEnv.iserver}/iserver/services/map-dwd_plan_cg_stbhhx/wmts100`
 
 const layerLoad = (e: __VaWmtsLayer.LoadEvent) => {
   console.log('layerLoad', e)

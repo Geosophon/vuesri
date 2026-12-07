@@ -3,6 +3,7 @@ import { VaWebTileLayer, __VaWebTileLayer } from '@vuesri-core/components/web-ti
 import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { VaBasemap } from '@vuesri-core/components/basemap'
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
+import { demoEnv } from '#e/shared/demo-env'
 
 
 const type = 'img_w' as 'img_c'|'vec_c'|'ter_c'|'img_w'|'vec_w'|'ter_w'
@@ -18,7 +19,7 @@ const defaultOptions: __VaWebTileLayer.DefaultOptions = {
     + `/${type}/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0`
     + `&LAYER=${baseLayer}&STYLE=default`
     + `&TILEMATRIXSET=${typeSR}&FORMAT=tiles&TILEMATRIX={level}&TILEROW={row}&TILECOL={col}`
-    + `&tk=f0175927031c1e12cb804b0c3b8cce4d`,
+    + `&tk=${demoEnv.tdtTk}`,
 }
 
 </script>

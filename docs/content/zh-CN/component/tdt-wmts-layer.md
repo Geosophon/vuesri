@@ -38,4 +38,4 @@ GetCapabilities 实际返回了 SupportedCRS - urn:ogc:def:crs:EPSG::900913
 |---|---|---|---|
 |[WmtsLayer Props](./wmts-layer#WmtsLayer-Props)| - | - | - |
 |type|<br/>      'img_c'\|'vec_c'\|'ter_c'\|'img_w'\|'vec_w'\|'ter_w'\|<br/>      'cia_c'\|'cva_c'\|'cta_c'\|'cia_w'\|'cva_w'\|'cta_w'<br/>    |'img_c'||
-|token|String|'f0175927031c1e12cb804b0c3b8cce4d'||
+|token|String|''|天地图 tk，由使用方传入；也可全局 setDefaultTdtToken 设置默认值|

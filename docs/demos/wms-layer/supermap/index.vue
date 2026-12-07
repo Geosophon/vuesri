@@ -2,7 +2,8 @@
 import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { __VaWmsLayer, VaWmsLayer } from '@vuesri-core/components/wms-layer'
-const url = 'http://192.168.110.130:8090/iserver/services/map-cs-2/wms130'
+import { demoEnv } from '#e/shared/demo-env'
+const url = `${demoEnv.supermapIserver}/iserver/services/map-cs-2/wms130`
 
 const layerLoad: __VaWmsLayer.OnLoad = async (e) => {
 

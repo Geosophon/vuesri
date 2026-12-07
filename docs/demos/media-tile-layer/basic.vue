@@ -7,6 +7,7 @@ import { VkfForm, __VkfForm } from '@vunk/form'
 import { nextTick, reactive, ref } from 'vue'
 import { setData } from '@vunk/core'
 import { useUpdating } from '@vunk/core/composables'
+import { demoEnv } from '#e/shared/demo-env'
 
 
 const updating = useUpdating(nextTick)
@@ -46,13 +47,13 @@ const defaultOptions: __esri.MapViewProperties = {
   scale: 614500,
 }
 /* 
-http://192.168.110.252:10081/zz-mapServer/proxy/mapServer/layer/media/elements?SRS=EPSG%3A4326&SERVICE=ZZTS&LAYER=SSTD%3AD20240606-000026-P0&SCALE=288895.27714438934&BBOX=109.78096218509081%2C39.10262833195428%2C110.85762234134081%2C39.719922643477716&HEIGHT=899&WIDTH=1568&layerId=SSTD%3AD20240606-000026-P0&token=135314C27E52464FA3BF735694585238IJFZ9YSIMIB0V0QL
+https://demo.invalid/zz-mapServer/proxy/mapServer/layer/media/elements?SRS=EPSG%3A4326&SERVICE=ZZTS&LAYER=SSTD%3AD20240606-000026-P0&SCALE=288895.27714438934&BBOX=109.78096218509081%2C39.10262833195428%2C110.85762234134081%2C39.719922643477716&HEIGHT=899&WIDTH=1568&layerId=SSTD%3AD20240606-000026-P0&token=YOUR_TOKEN
 */
 const formdata = reactive({
   url: url,
-  // 'http://192.168.110.252:10081/zz-mapServer/proxy/mapServer/layer/media',
+  // 'https://demo.invalid/zz-mapServer/proxy/mapServer/layer/media',
   layerName: 'SSTD:D20240822-000259-P0',
-  token: 'ce6373e184cf2df93f486e03a8189cb7',
+  token: demoEnv.tileToken,
 })
  
 const formItems: __VkfForm.FormItem[] = [

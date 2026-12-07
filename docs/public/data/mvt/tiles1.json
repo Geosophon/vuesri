@@ -2279,6 +2279,6 @@
 
   
   "tiles": [
-    "https://api.maptiler.com/tiles/v3-4326/{z}/{x}/{y}.pbf?key=pSHUA9sSkNny3iqoWG4P"
+    "https://api.maptiler.com/tiles/v3-4326/{z}/{x}/{y}.pbf"
   ]
 }
