@@ -1,1 +1,0 @@
-import{iX as f,iY as t}from"./chunk-D43mOyL4.js";function n(u,e){return e.push(u.buffer),{buffer:u.buffer,layout:new f(u.layout)}}function o(u){return new t(u.layout).createView(u.buffer)}export{o as t,n as u};
