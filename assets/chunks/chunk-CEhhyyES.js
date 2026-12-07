@@ -1,0 +1,1 @@
+import{p as i}from"./chunk-CsVYDfGd.js";import{e as m}from"./chunk-D43mOyL4.js";const d=o=>(e,n)=>m(()=>{const s=Reflect.ownKeys(o).reduce((r,t)=>(typeof t=="string"&&t in e&&(r[t]=e[t]),r),{});return i(s,{excludes:n})}),y=o=>(e,n)=>{const s=Reflect.ownKeys(o).reduce((r,t)=>{const c=t;return r[c]=(...u)=>e(c,...u),r},{});return i(s,{excludes:n})};export{d as b,y as o};

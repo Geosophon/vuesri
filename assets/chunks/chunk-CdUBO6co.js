@@ -1,0 +1,1 @@
+import{O as t}from"./chunk-i98eSUHD.js";import"./chunk-D43mOyL4.js";import"./chunk-BgEghZ3u.js";/* empty css              *//* empty css              *//* empty css              *//* empty css              *//* empty css              */function c(r){return(0,t[r.operation])(...r.parameters)}export{c as executeGEOperation};

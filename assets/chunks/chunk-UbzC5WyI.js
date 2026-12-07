@@ -1,0 +1,1 @@
+import{cT as o,av as e,aw as s,ay as i}from"./chunk-D43mOyL4.js";import{r}from"./chunk-D2Hb-hiJ.js";let t=class extends r{constructor(a){super(a),this.type="translate",this.distance=o}clear(){this.distance=o}};e([s()],t.prototype,"type",void 0),e([s()],t.prototype,"distance",void 0),t=e([i("esri.views.interactive.tooltip.infos.TranslateTooltipInfo")],t);export{t as i};

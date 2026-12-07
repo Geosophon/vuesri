@@ -1,0 +1,1 @@
+import{u as e}from"./chunk-BVACPMsZ.js";import{d as r,r as t}from"./chunk-D43mOyL4.js";const c=r({__name:"underground",setup(a){const n=e().map;return n.ground.navigationConstraint={type:"none"},n.ground.opacity=.1,n.ground.surfaceColor="#CFC7BC",(o,u)=>t(o.$slots,"default")}});export{c as _};
