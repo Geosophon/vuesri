@@ -1,0 +1,1 @@
+import{kM as r,kN as s}from"./chunk-BxANK4JO.js";import{n as e}from"./chunk-DpZdrEyI.js";class a extends r{constructor(t){super({...t,constraint:new s(t.targetPoint)})}get hints(){return[new e(this.targetPoint,this.isDraped,this.domain)]}}export{a as r};
