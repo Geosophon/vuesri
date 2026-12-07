@@ -39,7 +39,7 @@ const extent = new Extent({
 })
 
 
-const url = 'http://t1.zjsophon.com:10000/zz/zz-mapServer/proxy/mapServer/layer/media'
+const url = `${demoEnv.zjProxy}/zz/zz-mapServer/proxy/mapServer/layer/media`
 // const url = '/layer/media/elements'
 
 const defaultOptions: __esri.MapViewProperties = {

@@ -52,6 +52,10 @@ jobs:
         VITE_DEMO_ZZ_SERVER: ${{ secrets.VITE_DEMO_ZZ_SERVER }}
         VITE_DEMO_ZGIS: ${{ secrets.VITE_DEMO_ZGIS }}
         VITE_DEMO_SSTD: ${{ secrets.VITE_DEMO_SSTD }}
+        VITE_DEMO_ZJ_PROXY: ${{ secrets.VITE_DEMO_ZJ_PROXY }}
+        VITE_DEMO_ZJ_ARCGIS: ${{ secrets.VITE_DEMO_ZJ_ARCGIS }}
+        VITE_DEMO_JIEGAN: ${{ secrets.VITE_DEMO_JIEGAN }}
+        VITE_DEMO_SKZZ: ${{ secrets.VITE_DEMO_SKZZ }}
 
 
     - name: copy readme

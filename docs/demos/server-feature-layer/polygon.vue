@@ -3,6 +3,7 @@ import { VaSceneView } from '@vuesri-core/components/scene-view'
 import { VaSkyBasemap } from '@vuesri-core/components/sky-basemap'
 import { VaServerFeatureLayer, __VaServerFeatureLayer } from '@vuesri-core/components/server-feature-layer'
 import { ref } from 'vue'
+import { demoEnv } from '#e/shared/demo-env'
 
 const layerLoad:__VaServerFeatureLayer.OnLoad = async (e) => {
   const view = e.view as __esri.SceneView
@@ -44,7 +45,7 @@ const definitionExpression = ref('1=1')
     }"
     :definitionExpression="definitionExpression"
     :cursor="'pointer'"
-    :url="'http://t1.zjsophon.com:14000/arcgis/rest/services/ZHNLW/ZHNLWLC_20231011/MapServer/0'"
+    :url="`${demoEnv.zjArcgis}/arcgis/rest/services/ZHNLW/ZHNLWLC_20231011/MapServer/0`"
     @load="layerLoad"
     @click="layerClick"
     

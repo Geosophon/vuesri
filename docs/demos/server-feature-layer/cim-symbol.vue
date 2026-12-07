@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { demoEnv } from '#e/shared/demo-env'
 
 import { SimpleRenderer, CIMSymbol } from '@vuesri-core/arcgis'
 import { VaMapView } from '@vuesri-core/components/map-view'
@@ -165,7 +166,7 @@ const renderer = new SimpleRenderer({
     ></VaTdtBasemap>
   
     <VaServerFeatureLayer
-      url="https://jiegan.zjsophon.com/arcgis/rest/services/fcsj/MapServer/0"
+      :url="`${demoEnv.jiegan}/arcgis/rest/services/fcsj/MapServer/0`"
       :renderer="renderer"
     ></VaServerFeatureLayer>
   </VaMapView>

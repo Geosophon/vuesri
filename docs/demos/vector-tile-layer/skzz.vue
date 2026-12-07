@@ -9,10 +9,11 @@ import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers
 import { VaTdtWebTileLayer } from '@vuesri-core/components/tdt-web-tile-layer'
 import { fullExtent, lods, origin } from '@vuesri-core/shared/config/tile-info/4490'
 import { TileInfo } from '@vuesri-core/arcgis'
+import { demoEnv } from '#e/shared/demo-env'
 
 
-const url = 'https://skzz.cn/server/rest/services/Hosted/lzz3857ssss/VectorTileServer'
-const url2 = 'https://skzz.cn/server/rest/services/Hosted/nbstest/VectorTileServer'
+const url = `${demoEnv.skzz}/server/rest/services/Hosted/lzz3857ssss/VectorTileServer`
+const url2 = `${demoEnv.skzz}/server/rest/services/Hosted/nbstest/VectorTileServer`
 
 const url3 = 'https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer'
 
