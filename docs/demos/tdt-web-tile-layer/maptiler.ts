@@ -1,4 +1,5 @@
 import { Style } from 'mapbox-gl'
+import { demoEnv } from '#e/shared/demo-env'
 
 export const createMaptilerStyle = (url: string) => ({
   layers: [
@@ -1396,7 +1397,7 @@ export const createMaptilerStyle = (url: string) => ({
       ],
     },
   ],
-  glyphs: 'https://api.maptiler.com/fonts/{fontstack}/{range}.pbf?key=pSHUA9sSkNny3iqoWG4P',
+  glyphs: `https://api.maptiler.com/fonts/{fontstack}/{range}.pbf?key=${demoEnv.maptilerKey}`,
   version: 8,
 
   sprite: 'https://www.arcgis.com/sharing/rest/content/items/7675d44bb1e4428aa2c30a9b68f97822/resources/sprites/sprite',

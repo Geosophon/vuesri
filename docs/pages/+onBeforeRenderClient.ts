@@ -1,6 +1,9 @@
-
 import { esriConfig } from '@vuesri-core/arcgis'
+
 export function onBeforeRenderClient () {
-  esriConfig.apiKey = 'AAPKb14837d0d1fd48c2a9e834966b090d71jkWd8RL_697p0sRB9s87pEWRaefvBwcC_pdbOKwZd3Ka8xiulyqbHPassAKuHBxH'
-  
+  // ArcGIS API key 走环境变量，不写进源码（本地 docs/.env.local，CI 走仓库 Secrets）
+  const apiKey = import.meta.env.VITE_DEMO_ARCGIS_APIKEY
+  if (apiKey) {
+    esriConfig.apiKey = apiKey
+  }
 }

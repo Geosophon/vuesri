@@ -7,8 +7,9 @@ import { FormItemRendererSource, VkfForm } from '@vunk/form'
 import { reactive } from 'vue'
 import { setData } from '@vunk/core'
 import UndergroundVue from './underground.vue'
+import { demoEnv } from '#e/shared/demo-env'
 
-const url = 'http://116.63.63.191/geoscene/rest/services/XZ/dk_sw3857/SceneServer'
+const url = `${demoEnv.arcgisServerPub}/geoscene/rest/services/XZ/dk_sw3857/SceneServer`
 
 const viewModel = reactive({
   tiltEnabled: false,

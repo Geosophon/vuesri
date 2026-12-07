@@ -6,11 +6,12 @@ import { shallowRef } from 'vue'
 import { VaBasemap } from '@vuesri-core/components/basemap'
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 import { VaTdtWebTileLayer } from '@vuesri-core/components/tdt-web-tile-layer'
+import { demoEnv } from '#e/shared/demo-env'
 
-const baseUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
-const baseUrl2 = 'http://192.168.110.249:8080/geowebcache/service/wmts'
+const baseUrl = `${demoEnv.geoServer}/geoserver/gwc/service/wmts`
+const baseUrl2 = `${demoEnv.geoWebCache}/geowebcache/service/wmts`
 
-// http://192.168.110.249:8080/geowebcache/demo/dev:D20240201-000012?gridSet=EPSG:4326&format=application/vnd.mapbox-vector-tile
+// https://demo.invalid/geowebcache/demo/dev:D20240201-000012?gridSet=EPSG:4326&format=application/vnd.mapbox-vector-tile
 const fullExtent = shallowRef<__esri.Extent>()
 
 const tileMatrixSetId = 'EPSG:4326'
@@ -35,7 +36,7 @@ const wmtsLayerLoad:__VaWmtsLayer.OnLoad = async (e) => {
   fullExtent.value = e.layer.activeLayer.fullExtent
 }
 
-const vectorUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
+const vectorUrl = `${demoEnv.geoServer}/geoserver/gwc/service/wmts`
 
 
 

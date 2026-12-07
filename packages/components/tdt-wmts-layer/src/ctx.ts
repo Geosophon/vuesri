@@ -14,7 +14,8 @@ export const props = {
   },
   token: {
     type: String,
-    default: 'f0175927031c1e12cb804b0c3b8cce4d',
+    // 天地图 tk 由使用方传入，不要在库里内置（会被打进产物、也会泄露）
+    default: '',
   },
 }
 

@@ -10,6 +10,7 @@ import { VaGeojsonLayer } from '@vuesri-core/components/geojson-layer'
 
 import { VaGeoserverVectorTileLayer } from '@vuesri-core/components/geoserver-vector-tile-layer'
 import { lods as lods4490v2 } from '@vuesri-core/shared/config/tile-info/4490v2'
+import { demoEnv } from '#e/shared/demo-env'
 
 const tileInfo4326v = new TileInfo({
   origin: {
@@ -50,7 +51,7 @@ const url = URL.createObjectURL(blob)
 /* end of Reference in memory geojson data by a blob url */
 
 
-// const url = 'https://api.maptiler.com/maps/basic-4326/style.json?key=pSHUA9sSkNny3iqoWG4P'
+// const url = `https://api.maptiler.com/maps/basic-4326/style.json?key=${demoEnv.maptilerKey}`
 const defaultOptions:__esri.SceneViewProperties = {
   viewingMode: 'local',
   spatialReference: {
@@ -62,7 +63,7 @@ const createVectorTileJson = () => {
     'currentVersion': 10.81,
     'capabilities': 'TilesOnly',
     'tiles': [
-      'https://api.maptiler.com/tiles/v3-4326/{z}/{x}/{y}.pbf?key=pSHUA9sSkNny3iqoWG4P',
+      `https://api.maptiler.com/tiles/v3-4326/{z}/{x}/{y}.pbf?key=${demoEnv.maptilerKey}`,
     ],
     fullExtent: {
       ...fullExtent,
@@ -1491,7 +1492,7 @@ const style = {
       ],
     },
   ],
-  glyphs: 'https://api.maptiler.com/fonts/{fontstack}/{range}.pbf?key=pSHUA9sSkNny3iqoWG4P',
+  glyphs: `https://api.maptiler.com/fonts/{fontstack}/{range}.pbf?key=${demoEnv.maptilerKey}`,
   version: 8,
 
   sprite: 'https://www.arcgis.com/sharing/rest/content/items/7675d44bb1e4428aa2c30a9b68f97822/resources/sprites/sprite',
@@ -1505,10 +1506,10 @@ const style = {
 
 
 /* geoserver */
-const baseUrl = 'http://192.168.110.222:33334/lzz/proxy/gwc/service/wmts'
+const baseUrl = `${demoEnv.gwcProxy}/lzz/proxy/gwc/service/wmts`
 const layerId = 'SSTD:V20240424-000002-P2'
 const tileMatrixSetId = 'EPSG:4326'
-const token = 'EA759D3768F743559E619E4453C2541CWR3QJHJE8OLTQIGZ'
+const token = demoEnv.tileToken
 /* end of geoserver */
 
 </script>

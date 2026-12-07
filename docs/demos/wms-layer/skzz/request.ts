@@ -1,6 +1,7 @@
 import { RestFetchRequestOptions } from '@vunk/core'
 import { RestFetch } from '@vunk/core/shared/utils-fetch'
-export const geoserver = 'http://192.168.110.250:8080/geoserver'
+import { demoEnv } from '#e/shared/demo-env'
+export const geoserver = `${demoEnv.geoServerPub}/geoserver`
 
 const restFetch = new RestFetch({
   baseURL: geoserver,

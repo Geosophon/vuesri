@@ -5,6 +5,7 @@ import { VaWmsLayer } from '@vuesri-core/components/wms-layer'
 import { VaWmsLayerOnClick, __VaWmsLayerOnClick } from '@vuesri-core/components/wms-layer-on-click'
 import { VaSketch } from '@vuesri-core/components/sketch'
 import { shallowRef } from 'vue'
+import { demoEnv } from '#e/shared/demo-env'
 const geometry = shallowRef<__esri.Graphic[]>([])
 const completeGeometry = shallowRef('')
 
@@ -46,7 +47,7 @@ const layerClick: __VaWmsLayerOnClick.OnClick = (e) => {
   >
   </VaSketch>
   <VaWmsLayer
-    url="http://192.168.110.252:8080/geoserver/developReformDatahouse/ows"
+    url="${demoEnv.geoServerAlt}/geoserver/developReformDatahouse/ows"
 
     :custom-parameters="{
       'VERSION': '1.3.0',

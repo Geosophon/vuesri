@@ -5,6 +5,7 @@ import { VaWebTileLayer, __VaWebTileLayer, _VaWebTileLayerCtx } from '@vuesri-co
 import * as tileInfo4490 from '@vuesri-core/shared/config/tile-info/4490'
 import * as tileInfo4490v2 from '@vuesri-core/shared/config/tile-info/4490v2'
 import * as tileInfo3857 from '@vuesri-core/shared/config/tile-info/3857'
+import { getDefaultTdtToken } from '@vuesri-core/shared/config/tdt'
 import { Extent } from '@vuesri-core/arcgis'
 
 const wkidToInfo = {
@@ -66,7 +67,7 @@ export default defineComponent({
           + `/${props.type}/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0`
           + `&LAYER=${urlParams.value.baseLayer}&STYLE=default`
           + `&TILEMATRIXSET=${urlParams.value.typeSR}&FORMAT=tiles&TILEMATRIX={level}&TILEROW={row}&TILECOL={col}`
-          + `&tk=${props.token}`,
+          + `&tk=${props.token || getDefaultTdtToken()}`,
         tileInfo,
         spatialReference: props.spatialReference,
         ...props.defaultOptions,

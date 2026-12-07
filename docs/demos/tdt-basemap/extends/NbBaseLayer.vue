@@ -4,6 +4,7 @@ import { VaWebTileLayer, __VaWebTileLayer } from '@vuesri-core/components/web-ti
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 import { levelToScale } from '@vuesri-core/shared/config/tile-info/4490'
 import { useView } from '@vuesri-core/composables'
+import { demoEnv } from '#e/shared/demo-env'
 export default defineComponent({
   inheritAttrs: false,
   components: {
@@ -17,7 +18,7 @@ export default defineComponent({
       title: 'zjLayer',
       urlTemplate: `https://ditu.zjzwfw.gov.cn/services/wmts/emap_lab/default/oss`
         + `?service=WMTS&request=GetTile&version=1.0.0&layer=TDT_ZJEMAPANNO&style=default` 
-        + `&tileMatrixSet=c&format=tiles&height=256&width=256&token=2c92920471b56e640171be7537bd0074`
+        + `&tileMatrixSet=c&format=tiles&height=256&width=256&token=${demoEnv.tileToken}`
         + `&tilecol={col}&tilerow={row}&tilematrix={level}`,
       tileInfo: baseLayer.tileInfo,
       spatialReference: baseLayer.spatialReference,

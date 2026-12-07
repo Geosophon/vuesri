@@ -9,8 +9,9 @@ import { setData } from '@vunk/core'
 
 import { ColorVariable } from '@vuesri-core/arcgis'
 import { FlowRenderer } from '@vuesri-core/arcgis/4.23'
+import { demoEnv } from '#e/shared/demo-env'
 
-const url = 'https://192.168.110.119/server/rest/services/nb2000/MapServer'
+const url = `${demoEnv.imageryServer}/server/rest/services/nb2000/MapServer`
 
 const url2 = 'https://tiledimageservices.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/NLDAS_Hourly_8_30_2021/ImageServer'
 

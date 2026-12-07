@@ -7,9 +7,10 @@ import { VaBasemap } from '@vuesri-core/components/basemap'
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
 import { VaTdtBasemap } from '@vuesri-core/components/tdt-basemap'
 import { esriConfig } from '@vuesri-core/arcgis'
+import { demoEnv } from '#e/shared/demo-env'
 
-const tdtServerTk = '236a6aa367cdbd728c6597e0c179f728'
-const tdtPcTk = 'f0175927031c1e12cb804b0c3b8cce4d'
+const tdtServerTk = demoEnv.tdtServerTk
+const tdtPcTk = demoEnv.tdtTk
 const printServiceUrl = 'https://utility.arcgisonline.com/arcgis/rest/services/Utilities/PrintingTools/GPServer/Export%20Web%20Map%20Task'
 
 esriConfig.request.interceptors?.push({

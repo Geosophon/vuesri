@@ -9,6 +9,7 @@ import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers
 import { VaTdtWebTileLayer } from '@vuesri-core/components/tdt-web-tile-layer'
 import { fullExtent, lods, origin } from '@vuesri-core/shared/config/tile-info/4490'
 import { TileInfo } from '@vuesri-core/arcgis'
+import { demoEnv } from '#e/shared/demo-env'
 
 
 const style = {
@@ -17,8 +18,8 @@ const style = {
     'esri': {
       type: 'vector',
       tiles: [
-        // 'http://192.168.110.241:8050/zgis/vector/tile/{z}/{x}/{y}',
-        'http://192.168.110.214:8050/zgis/vector/tile/{z}/{x}/{y}'
+        // 'https://demo.invalid/zgis/vector/tile/{z}/{x}/{y}',
+        `${demoEnv.zgis}/zgis/vector/tile/{z}/{x}/{y}`
       ],
       // format: 'pbf',
     },

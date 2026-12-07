@@ -5,7 +5,8 @@ import { Deferred } from '@vunk/core/shared/utils-promise'
 import { reactive, ref } from 'vue'
 import html2canvas from 'html2canvas'
 import { AnyFunc } from '@vunk/core'
-const tdtPcTk = 'f0175927031c1e12cb804b0c3b8cce4d'
+import { demoEnv } from '#e/shared/demo-env'
+const tdtPcTk = demoEnv.tdtTk
 const viewDef = new Deferred<__esri.MapView>()
 
 const imgState = reactive({

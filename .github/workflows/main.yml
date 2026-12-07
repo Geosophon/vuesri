@@ -20,11 +20,38 @@ jobs:
         npm install -g pnpm
         pnpm install
 
+    - name: Check secrets
+      # 源码里不允许出现真实密钥 / 内网地址，命中即失败
+      run: node scripts/check-secrets.mjs
+
     - name: Build
       run: npm run docs:build
       timeout-minutes: 30
       env:
         NODE_OPTIONS: --max-old-space-size=8192
+        # demo 用到的外部服务配置：仓库里不留真实值，统一由 Secrets 注入
+        VITE_DEMO_ARCGIS_APIKEY: ${{ secrets.VITE_DEMO_ARCGIS_APIKEY }}
+        VITE_DEMO_TDT_TK: ${{ secrets.VITE_DEMO_TDT_TK }}
+        VITE_DEMO_TDT_SERVER_TK: ${{ secrets.VITE_DEMO_TDT_SERVER_TK }}
+        VITE_DEMO_MAPTILER_KEY: ${{ secrets.VITE_DEMO_MAPTILER_KEY }}
+        VITE_DEMO_TILE_TOKEN: ${{ secrets.VITE_DEMO_TILE_TOKEN }}
+        VITE_DEMO_GEOSERVER: ${{ secrets.VITE_DEMO_GEOSERVER }}
+        VITE_DEMO_GEOSERVER_ALT: ${{ secrets.VITE_DEMO_GEOSERVER_ALT }}
+        VITE_DEMO_GEOSERVER_PUB: ${{ secrets.VITE_DEMO_GEOSERVER_PUB }}
+        VITE_DEMO_GEOWEBCACHE: ${{ secrets.VITE_DEMO_GEOWEBCACHE }}
+        VITE_DEMO_GWC_PROXY: ${{ secrets.VITE_DEMO_GWC_PROXY }}
+        VITE_DEMO_ARCGIS_SERVER: ${{ secrets.VITE_DEMO_ARCGIS_SERVER }}
+        VITE_DEMO_ARCGIS_SERVER_ALT: ${{ secrets.VITE_DEMO_ARCGIS_SERVER_ALT }}
+        VITE_DEMO_ARCGIS_SERVER_PUB: ${{ secrets.VITE_DEMO_ARCGIS_SERVER_PUB }}
+        VITE_DEMO_ARCGIS_SERVER_PUB2: ${{ secrets.VITE_DEMO_ARCGIS_SERVER_PUB2 }}
+        VITE_DEMO_IMAGERY_SERVER: ${{ secrets.VITE_DEMO_IMAGERY_SERVER }}
+        VITE_DEMO_MEDIA_SERVER: ${{ secrets.VITE_DEMO_MEDIA_SERVER }}
+        VITE_DEMO_ISERVER: ${{ secrets.VITE_DEMO_ISERVER }}
+        VITE_DEMO_SUPERMAP_ISERVER: ${{ secrets.VITE_DEMO_SUPERMAP_ISERVER }}
+        VITE_DEMO_ZZ_MAP_SERVER: ${{ secrets.VITE_DEMO_ZZ_MAP_SERVER }}
+        VITE_DEMO_ZZ_SERVER: ${{ secrets.VITE_DEMO_ZZ_SERVER }}
+        VITE_DEMO_ZGIS: ${{ secrets.VITE_DEMO_ZGIS }}
+        VITE_DEMO_SSTD: ${{ secrets.VITE_DEMO_SSTD }}
 
 
     - name: copy readme

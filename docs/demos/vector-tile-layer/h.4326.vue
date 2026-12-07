@@ -12,6 +12,7 @@ import {
 } from '@vuesri-core/shared/config/tile-info/4490v2'
 
 import { createMaptilerStyle } from './maptiler'
+import { demoEnv } from '#e/shared/demo-env'
 
 
 
@@ -39,7 +40,7 @@ const url = URL.createObjectURL(blob)
 /* end of Reference in memory geojson data by a blob url */
 
 
-// const url = 'https://api.maptiler.com/maps/basic-4326/style.json?key=pSHUA9sSkNny3iqoWG4P'
+// const url = `https://api.maptiler.com/maps/basic-4326/style.json?key=${demoEnv.maptilerKey}`
 const defaultOptions:__esri.SceneViewProperties = {
   viewingMode: 'local',
   spatialReference: {
@@ -51,7 +52,7 @@ const createVectorTileJson = () => {
     'currentVersion': 10.81,
     'capabilities': 'TilesOnly',
     'tiles': [
-      'https://api.maptiler.com/tiles/v3-4326/{z}/{x}/{y}.pbf?key=pSHUA9sSkNny3iqoWG4P',
+      `https://api.maptiler.com/tiles/v3-4326/{z}/{x}/{y}.pbf?key=${demoEnv.maptilerKey}`,
     ],
     fullExtent: {
       ...fullExtent,
@@ -78,7 +79,7 @@ const style = createMaptilerStyle(blobUrl)
 
 
 /* geoserver */
-// const baseUrl = 'http://192.168.110.252:9000/geoserver/gwc/service/wmts'
+// const baseUrl = 'https://demo.invalid/geoserver/gwc/service/wmts'
 // const layerId = 'cite:cx4326'
 // const tileMatrixSetId = 'EPSG:4326'
 /* end of geoserver */

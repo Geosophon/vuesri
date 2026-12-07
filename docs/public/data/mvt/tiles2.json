@@ -97,6 +97,6 @@
   },
 
   "tiles": [
-    "http://192.168.110.214:8050/zgis/vector/tile/{z}/{x}/{y}"
+    "https://demo.invalid/zgis/vector/tile/{z}/{x}/{y}"
   ]
 }

@@ -6,6 +6,7 @@ import { VaBasemapToggle } from '@vuesri-core/components/basemap-toggle'
 import { VaBasemapToggleNextBasemap } from '@vuesri-core/components/basemap-toggle-next-basemap'
 import { VaTileLayer } from '@vuesri-core/components/tile-layer'
 import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers'
+import { demoEnv } from '#e/shared/demo-env'
 
 
 </script>
@@ -29,7 +30,7 @@ import { VaBasemapBaseLayers } from '@vuesri-core/components/basemap-base-layers
       <!-- 设置图层待挂载 -->
       <VaTileLayer 
         :orphan="true" 
-        :url="'http://116.63.63.191:6080/arcgis/rest/services/SBWB/NB_DT3857/MapServer'"
+        :url="`${demoEnv.arcgisServerPub}/arcgis/rest/services/SBWB/NB_DT3857/MapServer`"
       >
         <!-- 使用插件挂载到 basemap.baselayers  -->
         <VaBasemapBaseLayers></VaBasemapBaseLayers>

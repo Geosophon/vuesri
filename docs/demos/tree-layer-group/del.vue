@@ -11,6 +11,7 @@ import { VaMapImageLayer } from '@vuesri-core/components/map-image-layer'
 import { VaSublayer } from '@vuesri-core/components/sublayer'
 import { lods } from '@vuesri-core/shared/config/tile-info/3857'
 import { ref } from 'vue'
+import { demoEnv } from '#e/shared/demo-env'
 
 interface TreeNode extends __VaTreeLayerGroup.TreeNode {
   layer?: {
@@ -50,7 +51,7 @@ const data = [
   //   label: '河道',
   //   layer: {
   //     type: 'FeatureLayer',
-  //     url: 'http://192.168.110.119:6080/arcgis/rest/services/BLYSBZ/BLYPZS/MapServer/4',
+  //     url: 'https://demo.invalid/arcgis/rest/services/BLYSBZ/BLYPZS/MapServer/4',
   //     if: true,
   //     visible: true,
   //   },
@@ -60,7 +61,7 @@ const data = [
   //   label: '水域',
   //   layer: {
   //     type: 'FeatureLayer',
-  //     url: 'http://192.168.110.119:6080/arcgis/rest/services/BLYSBZ/BLYPZS/MapServer/3',
+  //     url: 'https://demo.invalid/arcgis/rest/services/BLYSBZ/BLYPZS/MapServer/3',
   //     if: true,
   //     visible: true,
   //     index: 1,
@@ -70,7 +71,7 @@ const data = [
   {
     label: '林地一张图更新',
     layer: {
-      url: 'http://192.168.110.119:6080/arcgis/rest/services/BLYSBZ/BLYPZS/MapServer',
+      url: `${demoEnv.arcgisServer}/arcgis/rest/services/BLYSBZ/BLYPZS/MapServer`,
       type: 'MapImageLayer',
       if: true,
       id: 6,
@@ -82,7 +83,7 @@ const data = [
   {
     label: '村庄',
     layer: {
-      url: 'http://192.168.110.119:6080/arcgis/rest/services/BLYSBZ/BLYPZS/MapServer/18',
+      url: `${demoEnv.arcgisServer}/arcgis/rest/services/BLYSBZ/BLYPZS/MapServer/18`,
       type: 'FeatureLayer',
       if: true,
       visible: true,

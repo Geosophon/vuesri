@@ -8,7 +8,8 @@ import { wfsUtils } from '@vuesri-core/arcgis'
 import { Ref, UnwrapRef, reactive, ref, shallowReactive, shallowRef } from 'vue'
 import { VkfForm, __VkfForm } from '@vunk/form'
 import { Media, setData } from '@vunk/core'
-const owsUrl = 'http://192.168.110.250:8080/geoserver/pub/ows'
+import { demoEnv } from '#e/shared/demo-env'
+const owsUrl = `${demoEnv.geoServerPub}/geoserver/pub/ows`
 
 
 const layerLoad: __VaWfsLayer.OnLoad = async (e) => {

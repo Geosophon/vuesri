@@ -8,6 +8,7 @@ import { VaServerFeatureLayer, __VaServerFeatureLayer } from '@vuesri-core/compo
 import { VaGeojsonLayer, __VaGeojsonLayer } from '@vuesri-core/components/geojson-layer'
 import { useRequestInterceptor } from '@vuesri-core/composables/config'
 import { VaTdtWebTileLayer } from '@vuesri-core/components/tdt-web-tile-layer'
+import { demoEnv } from '#e/shared/demo-env'
 const base = import.meta.env.BASE_URL
 // { code: 200, data: GeoJSON }
 const url = window.origin + base + 'data/cellwrap.json'
@@ -42,7 +43,7 @@ const layerLoad:__VaGeojsonLayer.OnLoad = async  (e) => {
   <VaMapView>
     <VaBasemap>
       <VaTdtWmtsLayer 
-        :token="'ea84c6c360a5c297f06e8c8c568ea337'" 
+        :token="demoEnv.tdtTk" 
         :type="'img_w'" 
         :orphan="true"
       >
@@ -52,7 +53,7 @@ const layerLoad:__VaGeojsonLayer.OnLoad = async  (e) => {
       <VaTdtWmtsLayer
         :type="'cia_w'"
         :orphan="true"
-        :token="'ea84c6c360a5c297f06e8c8c568ea337'"
+        :token="demoEnv.tdtTk"
       >
         <VaBasemapBaseLayers />
       </VaTdtWmtsLayer>
@@ -67,7 +68,7 @@ const layerLoad:__VaGeojsonLayer.OnLoad = async  (e) => {
     </VaTdtWebTileLayer>
 
     <!-- <VaTdtWmtsLayer 
-      :token="'ea84c6c360a5c297f06e8c8c568ea337'" 
+      :token="demoEnv.tdtTk" 
       :type="'img_w'" 
     >
     </VaTdtWmtsLayer> -->
