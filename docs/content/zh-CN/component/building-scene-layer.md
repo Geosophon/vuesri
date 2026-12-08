@@ -16,6 +16,6 @@ title: BuildingSceneLayer
 
 |prop|type|default|description|
 |---|---|---|---|
-|[Layer Props](./layer#layer-props)| - | - | - |
+|[Layer Props](./layer.md#layer-props)| - | - | - |
 |defaultOptions|__esri.BuildingSceneLayerProperties|() =&gt; ({})||
 |url|String|''||

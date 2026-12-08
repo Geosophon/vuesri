@@ -16,7 +16,7 @@ ImageryLayer
 
 |prop|type|default|description|
 |---|---|---|---|
-|[Layer Props](./layer#layer-props)| - | - | - |
+|[Layer Props](./layer.md#layer-props)| - | - | - |
 |defaultOptions|__esri.ImageryLayerProperties|() =&gt; ({})||
 |url|String|''||
 |renderer|<br/>      __esri.ClassBreaksRenderer \| __esri.UniqueValueRenderer \| __esri.RasterStretchRenderer \| __esri.RasterShadedReliefRenderer \| __esri.RasterColormapRenderer \| __esri.VectorFieldRenderer \| __esri.FlowRenderer<br/>    |undefined||

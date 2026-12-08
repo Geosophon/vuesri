@@ -27,6 +27,6 @@ title: GraphicsLayer
 
 |prop|type|default|description|
 |---|---|---|---|
-|[Layer Props](./layer#layer-props)| - | - | - |
+|[Layer Props](./layer.md#layer-props)| - | - | - |
 |defaultOptions|__esri.GraphicsLayerProperties|() =&gt; ({})|https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-GraphicsLayer.html#constructors-summary|
 |graphics|__esri.Graphic[]|() =&gt; []|https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-GraphicsLayer.html#graphics|

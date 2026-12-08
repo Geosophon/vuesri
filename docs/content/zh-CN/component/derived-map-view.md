@@ -17,7 +17,7 @@ DerivedMapView
 
 |prop|type|default|description|
 |---|---|---|---|
-|[MapView](./map-view#mapview-props)| - | - | - |
+|[MapView](./map-view.md#mapview-props)| - | - | - |
 |pointerEvents|none'\|'auto|'none'||
 |synchronization|one-way'\|'two-way|'one-way'| 选择单项或双向同步|
 

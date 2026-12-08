@@ -1,0 +1,6 @@
+navigation:
+  label: Components
+header:
+  enable: true
+# 目录没有 index 页，顶栏入口落到唯一一篇组件文档
+redirect: map-view

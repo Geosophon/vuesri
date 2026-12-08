@@ -16,6 +16,6 @@ title: BuildingExplorer
 
 |prop|type|default|description|
 |---|---|---|---|
-|[ViewUi](./view-ui#viewui-props)| - | - | - |
+|[ViewUi](./view-ui.md#viewui-props)| - | - | - |
 |defaultOptions|__esri.BuildingExplorerProperties|() =&gt; ({} as __esri.BuildingExplorerProperties)||
 |layers|__esri.BuildingSceneLayer[]|() =&gt; [] as __esri.BuildingSceneLayer[]||

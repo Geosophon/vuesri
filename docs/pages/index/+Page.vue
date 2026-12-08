@@ -7,13 +7,13 @@
 
     <div class="landing-actions">
       <Link
-        :href="`${base}zh-CN/quick-start`"
+        href="/zh-CN/guide/quick-start"
         class="landing-primary"
         data-vike="false"
       >
         开始使用 →
       </Link>
-      <Link :href="`${base}en-US/component/map-view`">
+      <Link href="/en-US/component/map-view">
         English docs
       </Link>
       <a
@@ -26,9 +26,9 @@
 </template>
 
 <script lang="ts" setup>
+// vike-vue-content 的 <Link> 自己会拼上站点 base（resolveBaseServer），
+// 所以这里的 href 一律写站内绝对路径，不要再手工加 BASE_URL。
 import { Link } from 'vike-vue-content/components/link'
-
-const base = import.meta.env.BASE_URL
 </script>
 
 <style scoped>

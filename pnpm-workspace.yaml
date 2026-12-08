@@ -14,3 +14,10 @@ allowBuilds:
   '@parcel/watcher': true
   # 只是上报使用统计的遥测脚本，不需要执行
   '@vaadin/vaadin-usage-statistics': false
+
+# pnpm 12 默认给新发布的版本加冷却期（minimumReleaseAge），发布不足 24h 的
+# 版本会在 CI 上报 ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION。
+# vike-vue-content 是本组织自研包（Geosophon/vike-vue-content），发版后文档站
+# 要立刻跟进，因此定向放开；其余依赖仍受冷却期保护。
+minimumReleaseAgeExclude:
+  - vike-vue-content

@@ -21,6 +21,6 @@ title: Slice
 
 |prop|type|default|description|
 |---|---|---|---|
-|[ViewUi](./view-ui#viewui-props)| - | - | - |
+|[ViewUi](./view-ui.md#viewui-props)| - | - | - |
 |defaultOptions|__esri.SliceProperties|() =&gt; ({})||
 |viewModel|__esri.SliceViewModelProperties|() =&gt; ({})||

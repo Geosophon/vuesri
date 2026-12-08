@@ -4,7 +4,7 @@ title: FeaturePopupLayer
 
 # FeaturePopupLayer
 
-FeaturePopupLayer 通过 `layer.queryFeatures` 查询要素，然后将查询结果以 [GeoViewUi](../geo-view-ui/+Page.md) 为 DOM 定位到地图上。
+FeaturePopupLayer 通过 `layer.queryFeatures` 查询要素，然后将查询结果以 [GeoViewUi](./geo-view-ui.md) 为 DOM 定位到地图上。
 
 [featureLayer.queryFeatures()](https://developers.arcgis.com/javascript/latest/api-reference/esri-layers-FeatureLayer.html#queryFeatures)
 

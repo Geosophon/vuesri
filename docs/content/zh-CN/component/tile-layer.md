@@ -34,11 +34,11 @@ TileLayer
 
 天地图描述的 `lods`: 
 
-![Alt text](./tdt-lods.png)
+![天地图 lods](../../../images/tdt-lods.png)
 
 自定义服务的 `lods`:
 
-![Alt text](./custom-lods.png)
+![自定义服务 lods](../../../images/custom-lods.png)
 
 
 观察对比，实际上是 level 层级存在错位，

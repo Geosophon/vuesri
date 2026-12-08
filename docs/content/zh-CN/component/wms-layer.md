@@ -84,7 +84,7 @@ layers: OSM-WMS
 ## WmsLayer Props
 |prop|type|default|description|
 |---|---|---|---|
-|[Layer Props](./layer#layer-props)| - | - | - |
+|[Layer Props](./layer.md#layer-props)| - | - | - |
 |defaultOptions|__esri.WMSLayerProperties|() =&gt; ({} as __esri.WMSLayerProperties)||
 |url|String|''||
 |sublayers|__esri.WMSSublayerProperties[]|||

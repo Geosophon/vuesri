@@ -2,8 +2,6 @@ import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import vike from 'vike/plugin'
 import { type AliasOptions, type UserConfig, defineConfig, loadEnv } from 'vite'
-import { appRoot } from './path.config'
-
 import path from 'node:path'
 
 import Inspect from 'vite-plugin-inspect'
@@ -19,6 +17,9 @@ import unocss from 'unocss/vite'
  * Vike Config Extension 提供（见 pages/+config.ts），这里只保留站点自身的部分：
  * 别名、base、arcgis 相关的 SSR 处理，以及示例里用到的图标/组件自动导入。
  */
+// 配置以 ESM 加载，用 import.meta.dirname 取站点根，避免 Vite 8 configLoader 对 __dirname 的弃用告警
+const appRoot = path.resolve(import.meta.dirname, './')
+
 const alias: AliasOptions = [
   {
     find: '#p',
@@ -78,13 +79,13 @@ export default defineConfig(({ mode }) => {
       Inspect(),
     ],
     optimizeDeps: {
-      esbuildOptions: {
-        target: 'esnext',
-        define: {
-          global: 'globalThis',
-        },
-        supported: {
-          bigint: true,
+      // Vite 8 用 Rolldown 做依赖预构建，esbuildOptions 已弃用；
+      // Rolldown 里 define/target 收在 transform 下
+      rolldownOptions: {
+        transform: {
+          define: {
+            global: 'globalThis',
+          },
         },
       },
     },
