@@ -16,7 +16,7 @@ ImageryTileLayer
 
 |prop|type|default|description|
 |---|---|---|---|
-|[Layer Props](./layer#layer-props)| - | - | - |
+|[Layer Props](./layer.md#layer-props)| - | - | - |
 |defaultOptions|__esri.ImageryTileLayerProperties|() =&gt; ({})||
 |url*|String|||
 |renderer|__esri.ImageryTileMixin['renderer']|undefined||

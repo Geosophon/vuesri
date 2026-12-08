@@ -16,6 +16,6 @@ Zoom
 
 |prop|type|default|description|
 |---|---|---|---|
-|[ViewUi](./view-ui#viewui-props)| - | - | - |
+|[ViewUi](./view-ui.md#viewui-props)| - | - | - |
 |defaultOptions|__esri.ZoomProperties|() =&gt; ({} as __esri.ZoomProperties)||
 |visible|Boolean|true||

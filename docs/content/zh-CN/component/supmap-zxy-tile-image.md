@@ -4,7 +4,7 @@ title: SupmapZxyTileImage
 
 # SupmapZxyTileImage
 
-[WebTileLayer](../web-tile-layer/+Page.md) - SupmapZxyTileImage
+[WebTileLayer](./web-tile-layer.md) - SupmapZxyTileImage
 
 
 [zxyTileImage](http://support.supermap.com.cn/DataWarehouse/WebDocHelp/iServer/mergedProjects/SuperMapiServerRESTAPI/root/maps/map/zxyTileImage/zxyTileImage.htm)

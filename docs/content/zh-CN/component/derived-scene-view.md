@@ -26,6 +26,6 @@ since: "@vunk/core": "1.0.2",
 
 |prop|type|default|description|
 |---|---|---|---|
-|[SceneView](./scene-view#sceneview-props)| - | - | - |
+|[SceneView](./scene-view.md#sceneview-props)| - | - | - |
 |pointerEvents|none'\|'auto|'none'||
 |synchronization|one-way'\|'two-way|'one-way'| 选择单项或双向同步|

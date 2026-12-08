@@ -20,6 +20,6 @@ SceneLayer
 ## SceneLayer Props
 |prop|type|default|description|
 |---|---|---|---|
-|[Layer Props](./layer#layer-props)| - | - | - |
+|[Layer Props](./layer.md#layer-props)| - | - | - |
 |defaultOptions|__esri.SceneLayerProperties|() =&gt; ({})||
 |url*|String|''||

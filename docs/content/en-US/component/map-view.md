@@ -23,6 +23,6 @@
 
 |name|arguments|descriptions|
 | - | - | - |
-|[View Mitter](./view.md#view-mitter)| - | - |
+|View Mitter (zh-CN only)| - | - |
 
 

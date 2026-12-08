@@ -10,7 +10,7 @@ title: TdtWmtsLayer
 
 多个切片图层叠加时,需要保持 `tileInfo` 一致。
 
-我们更建议使用 [TdtWebTileLayer](../web-tile-layer/+Page.md), 使得`tileInfo` 更加可控。
+我们更建议使用 [TdtWebTileLayer](./web-tile-layer.md), 使得`tileInfo` 更加可控。
 
 
 ## 基础用法
@@ -36,6 +36,6 @@ GetCapabilities 实际返回了 SupportedCRS - urn:ogc:def:crs:EPSG::900913
 ## TdtWmtsLayer Props
 |prop|type|default|description|
 |---|---|---|---|
-|[WmtsLayer Props](./wmts-layer#WmtsLayer-Props)| - | - | - |
+|[WmtsLayer Props](./wmts-layer.md#WmtsLayer-Props)| - | - | - |
 |type|<br/>      'img_c'\|'vec_c'\|'ter_c'\|'img_w'\|'vec_w'\|'ter_w'\|<br/>      'cia_c'\|'cva_c'\|'cta_c'\|'cia_w'\|'cva_w'\|'cta_w'<br/>    |'img_c'||
 |token|String|''|天地图 tk，由使用方传入；也可全局 setDefaultTdtToken 设置默认值|
