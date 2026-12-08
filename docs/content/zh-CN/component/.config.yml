@@ -1,2 +1,7 @@
 navigation:
   label: 组件
+header:
+  enable: true
+# 目录本身没有 index 页：顶栏「组件」链接要落到真实页面，
+# 否则 /zh-CN/component 会 301 到 /zh-CN/component/ 之后 404。
+redirect: map-view

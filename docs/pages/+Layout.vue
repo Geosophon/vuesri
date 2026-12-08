@@ -15,7 +15,7 @@
           </a>
 
           <nav class="vuesri-nav">
-            <a :href="`${base}zh-CN`">文档</a>
+            <LayoutNav />
             <a
               href="https://github.com/Geosophon/vuesri"
               target="_blank"
@@ -40,6 +40,7 @@
 import 'element-plus/dist/index.css'
 import 'vike-vue-content/index.css'
 import { ConfigProvider } from 'vike-vue-content/components/config-provider'
+import { LayoutNav } from 'vike-vue-content/components/layout-nav'
 import { ThemeToggle } from 'vike-vue-content/components/theme-toggle'
 import { useTheme } from 'vike-vue-content/composables/theme'
 import { enUS, zhCN } from 'vike-vue-content/locale'
@@ -124,17 +125,25 @@ body,
 
 .vuesri-nav {
   display: flex;
+  align-items: center;
   gap: 1rem;
   margin-left: auto;
   font-size: 0.875rem;
 }
 
-.vuesri-nav a {
-  color: var(--color-text-muted, rgba(0, 0, 0, 0.55));
-  text-decoration: none;
+/* 顶栏导航交给框架的 LayoutNav（读 pageContext.data.headerNav），
+   这里只约束它不要抢占 GitHub 链接的空间。 */
+.vuesri-nav .vvc-layout-nav {
+  flex: 0 0 auto;
 }
 
-.vuesri-nav a:hover {
+.vuesri-nav > a {
+  color: var(--color-text-muted, rgba(0, 0, 0, 0.55));
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.vuesri-nav > a:hover {
   color: var(--color-primary, #0e7490);
 }
 

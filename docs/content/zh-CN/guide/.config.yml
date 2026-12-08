@@ -1,0 +1,6 @@
+navigation:
+  label: 指南
+header:
+  enable: true
+# 同组件目录：顶栏「指南」要有落地页，落到快速开始
+redirect: quick-start
