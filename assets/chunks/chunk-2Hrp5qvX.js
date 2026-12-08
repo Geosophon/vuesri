@@ -1,0 +1,1 @@
+import{O as e}from"./chunk-DQQWI5ic.js";function t(){let t=e(`vaSublayers`);if(!t)throw Error(`The component which use useSublayers() must be in a has Sublayers component`);return t}export{t};

@@ -1,0 +1,1 @@
+var e=class{constructor(){this.promise=new Promise((e,t)=>{this.resolve=e,this.reject=t})}};function t(e){return new Promise(t=>{setTimeout(t,e)})}var n=async(e,n=1e3,r=30)=>{let i=await e();for(;!i&&r-->0;)await t(n),i=await e();if(i)return i;throw Error(`waiting cannot get result`)};export{t as n,n as r,e as t};

@@ -1,0 +1,1 @@
+import{d as e}from"./chunk-DQQWI5ic.js";import{i as t}from"./chunk-Cchuqzno.js";var n=n=>(r,i)=>e(()=>{let e=Reflect.ownKeys(n).reduce((e,t)=>(typeof t==`string`&&t in r&&(e[t]=r[t]),e),{});return t(e,{excludes:i})}),r=e=>(n,r)=>{let i=Reflect.ownKeys(e).reduce((e,t)=>{let r=t;return e[r]=(...e)=>n(r,...e),e},{});return t(i,{excludes:r})};export{r as n,n as t};

@@ -1,0 +1,1 @@
+import{S as e,V as t,h as n}from"./chunk-DQQWI5ic.js";var r=e({__name:`basic`,setup(e){return(e,r)=>(t(),n(`div`))}});export{r as default};

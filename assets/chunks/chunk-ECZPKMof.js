@@ -1,0 +1,1 @@
+var e=()=>{};function t(e){return e instanceof Function||typeof e==`function`}export{t as n,e as t};

@@ -1,0 +1,1 @@
+import{O as e}from"./chunk-DQQWI5ic.js";function t(){let t=e(`vaSceneView`);if(!t)throw Error(`The component which use useSceneView() must be in <VaSceneView>`);return t}export{t};

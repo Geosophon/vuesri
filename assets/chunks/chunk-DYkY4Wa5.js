@@ -1,0 +1,1 @@
+import{i as e,n as t,t as n}from"./chunk-CLeF2ahK.js";import{a as r,i,r as a,t as o}from"./chunk-vjsFj9N2.js";function s(t){let n=a(t);return i(e(n.getGeometry()),n.getSpatialReference())}function c(e,n={}){let{merge:r=!1}=n,[a,s]=o(e);return t(a,r).map(e=>i(e,s))}function l(e){return n(r(e))}export{s as execute,c as executeMany,l as isConvex};

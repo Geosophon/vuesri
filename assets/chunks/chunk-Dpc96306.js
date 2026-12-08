@@ -1,0 +1,1 @@
+import{t as e}from"./chunk-DKyxlhlQ.js";import{t}from"./chunk-CT5TINQN.js";var n=`${t.geoServerPub}/geoserver`,r=new e({baseURL:n,setRequestInit(e){return e.headers,e}}),i=e=>r.request(e),a=()=>i({method:`GET`,url:`/rest/layers.json`}).then(e=>e.layers.layer);export{a as n,n as t};

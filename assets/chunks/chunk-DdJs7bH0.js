@@ -1,0 +1,1 @@
+import{t as e}from"./chunk-DIB5opl6.js";var t=class extends e{constructor(e,t,n,r){super(e,`float`,1,(n,i,a)=>n.setUniform1fv(e,t(i,a),r),n)}};export{t};

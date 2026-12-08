@@ -1,0 +1,4 @@
+import{q as e}from"./chunk-B59AcQUS.js";import{n as t}from"./chunk-ESansrKa.js";function n(n,r){switch(r.textureCoordinateType){case 1:n.attributes.add(`uv0`,`vec2`),n.varyings.add(`vuv0`,`vec2`),n.vertex.code.add(t`void forwardTextureCoordinates() { vuv0 = uv0; }`);return;case 2:n.attributes.add(`uv0`,`vec2`),n.attributes.add(`uvRegion`,`vec4`),n.varyings.add(`vuv0`,`vec2`),n.varyings.add(`vuvRegion`,`vec4`),n.vertex.code.add(t`void forwardTextureCoordinates() {
+vuv0 = uv0;
+vuvRegion = uvRegion;
+}`);return;default:e(r.textureCoordinateType);case 0:n.vertex.code.add(t`void forwardTextureCoordinates() {}`);return;case 3:return}}export{n as t};

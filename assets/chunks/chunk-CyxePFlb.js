@@ -1,0 +1,1 @@
+import{t as e}from"./chunk-DIB5opl6.js";var t=class extends e{constructor(e,t,n){super(e,`mat4`,1,(r,i,a)=>r.setUniformMatrix4fv(e,t(i,a),n))}};export{t};

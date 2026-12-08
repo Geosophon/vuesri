@@ -1,0 +1,1 @@
+var e={sunny:.0022,rainy:.0022,cloudy:.0022,snowy:.0022,foggy:.0022},t=class{constructor(e){this.presets=e,this.presets=r(e)}},n={minDisperse:new t([.8,.12,.06,.02,0,0]),maxDisperse:new t([0,0,.06,.12,.25,.57])};function r(e,t=1){let n=e[0]+e[1]+e[2]+e[3]+e[4]+e[5];return n<=t?e:[e[0]/n,e[1]/n,e[2]/n,e[3]/n,e[4]/n,e[5]/n]}export{r as n,n as r,e as t};

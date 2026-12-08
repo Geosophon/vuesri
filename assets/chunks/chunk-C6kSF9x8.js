@@ -1,0 +1,1 @@
+import{O as e}from"./chunk-DQQWI5ic.js";function t(){let t=e(`vaView`);if(!t)throw Error(`The component which use useView() must be in a View component`);return t}export{t};

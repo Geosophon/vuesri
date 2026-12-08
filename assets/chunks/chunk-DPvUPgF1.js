@@ -1,0 +1,1 @@
+import{I as e,M as t,rt as n}from"./chunk-DQQWI5ic.js";function r(r,i){n(()=>{r.visible=i.visible}),e(()=>{r.visible=!1}),t(()=>{r.visible=i.visible})}export{r as t};

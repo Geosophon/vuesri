@@ -1,0 +1,1 @@
+import{t as e}from"./chunk-DTWx4Jz6.js";var t=class extends e{};export{t};

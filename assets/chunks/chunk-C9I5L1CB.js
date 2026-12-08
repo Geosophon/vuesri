@@ -1,0 +1,1 @@
+import{r as e}from"./chunk-qUHyP9zl.js";import"./chunk-CWk8HDfq.js";import"./chunk-s9KS0PSe.js";import"./chunk-B59AcQUS.js";import{t}from"./chunk-DE3-hdiO.js";import{t as n}from"./chunk-DrNDAsnF.js";var r=class extends n{constructor(){super(...arguments),this.type=`base-dynamic-3d`}};r=e([t(`esri.views.3d.layers.BaseDynamicLayerView3D`)],r);var i=r;export{i as default};

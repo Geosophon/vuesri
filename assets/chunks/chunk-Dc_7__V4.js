@@ -1,0 +1,1 @@
+import{O as e}from"./chunk-DQQWI5ic.js";function t(){let t=e(`vaFeatureLayer`);if(!t)throw Error(`The component which use useFeatureLayer() must be in a FeatureLayer component`);return t}export{t};

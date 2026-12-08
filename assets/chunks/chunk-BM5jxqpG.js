@@ -1,0 +1,1 @@
+import{t as e}from"./chunk-B_CdzfiT.js";var t=class extends e{constructor(e,t){super(e,t,`webmap`)}};function n(e){return typeof e==`object`&&!!e&&`declaredClass`in e&&e.declaredClass===`esri.WebMap`}new t(2,35);export{n as t};

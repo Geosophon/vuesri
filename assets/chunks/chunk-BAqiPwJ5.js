@@ -1,0 +1,1 @@
+import{I as e,M as t,P as n,rt as r}from"./chunk-DQQWI5ic.js";var i=(i,a,o)=>{o.orphan||(r(()=>{i.add(a,o.position)}),n(()=>{i.remove(a)}),t(()=>{i.add(a,o.position)}),e(()=>{i.remove(a)}))};export{i as t};

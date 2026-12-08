@@ -1,0 +1,1 @@
+import"./chunk-FHwk9OQ7.js";import"./chunk-DIVVPSJn.js";import"./chunk-CBB7XGoo.js";import"./chunk-CWk8HDfq.js";import"./chunk-E7XD8wB_.js";export{i as BatchTranslationServiceFactory,r as PortalTranslationService,a as getTranslateParametersKey,t as registerFunctions}from"./chunk-Db3FCM7O.js";

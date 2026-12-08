@@ -1,0 +1,1 @@
+import{O as e}from"./chunk-DQQWI5ic.js";function t(){let t=e(`vaWmsLayer`);if(!t)throw Error(`The component which use useWmsLayer() must be in a WmsLayer component`);return t}export{t};

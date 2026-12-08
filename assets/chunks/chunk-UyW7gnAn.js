@@ -1,0 +1,1 @@
+import{n as e}from"./chunk-C2FcCgrH.js";function t(t,n,r){let i,a;return n===void 0?(a=t,i=[void 0]):typeof n==`string`?(a=n,i=Array.isArray(t)?t:[t]):(a=t,i=[void 0],r=n),(t,n)=>{let o=t.constructor.prototype;for(let s of i){let i=e(t,s,a);i.write&&typeof i.write==`object`||(i.write={}),r&&(i.write.target=r),i.write.writer=o[n]}}}export{t};

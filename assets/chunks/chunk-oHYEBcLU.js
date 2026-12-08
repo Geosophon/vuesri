@@ -1,1 +1,0 @@
-import{T as a}from"./chunk-Ch0SDxT-.js";const o=e=>class extends a{constructor(r,t){super(),this.name=r,this.handler=t}add(){e.on(this.name,this.handler),this.removeHandler=()=>e.off(this.name,this.handler)}};export{o as c};

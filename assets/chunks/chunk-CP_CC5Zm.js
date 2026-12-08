@@ -1,0 +1,1 @@
+import{a as e}from"./chunk-DmVmO6Ar.js";import{n as t}from"./chunk-M9uDxowl.js";var n=class n extends t{constructor(e,t,n=3){super(t,n),this.intersectionPoint=e}equals(t){return t instanceof n&&e(this.intersectionPoint,t.intersectionPoint)}};export{n as t};

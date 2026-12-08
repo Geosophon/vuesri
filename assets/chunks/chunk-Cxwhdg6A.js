@@ -1,0 +1,1 @@
+import{t as e}from"./chunk-DIB5opl6.js";var t=class extends e{constructor(e,t){super(e,`int`,0,(n,r)=>n.setUniform1i(e,t(r)))}};export{t};

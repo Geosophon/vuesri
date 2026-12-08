@@ -1,0 +1,6 @@
+import{t as e}from"./chunk-BKJ2lt9V.js";import{t}from"./chunk-semMtTSI.js";import{t as n}from"./chunk-suBIBnY3.js";import{t as r}from"./chunk-Dmzna3c1.js";import{t as i}from"./chunk-DJ3JXRFG.js";import{n as a,t as o}from"./chunk-ESansrKa.js";import{t as s}from"./chunk-VEhoyFPy.js";import{t as c}from"./chunk-XZJ-8n06.js";import{t as l}from"./chunk-Dwh2LojS.js";var u=class extends c{constructor(){super(...arguments),this.opacity=1}};function d(c){let u=new l,{blitEmissiveMode:d,blitMode:f,hasOpacityFactor:p}=c;u.include(e),u.fragment.uniforms.add(new s(`tex`,e=>e.texture)),p&&u.fragment.uniforms.add(new i(`opacity`,e=>e.opacity));let m=f===3;m&&(u.fragment.uniforms.add(new r(`nearFar`,e=>e.camera.nearFar)),u.fragment.include(t),u.fragment.include(n));let h=d===1;return h&&(u.outputs.add(`fragColor`,`vec4`,0),u.outputs.add(`fragEmission`,`vec4`,1)),u.fragment.main.add(a`
+    ${m?a`
+          float normalizedLinearDepth = (-linearDepthFromTexture(tex, uv) - nearFar[0]) / (nearFar[1] - nearFar[0]);
+          fragColor = float2rgba(normalizedLinearDepth);`:a`
+          fragColor = texture(tex, uv) ${p?`* opacity`:``};`}
+    ${o(h,`fragEmission = vec4(0.0, 0.0, 0.0, fragColor.a);`)}`),u}var f=Object.freeze(Object.defineProperty({__proto__:null,CompositingPassParameters:u,build:d},Symbol.toStringTag,{value:`Module`}));export{d as n,u as r,f as t};

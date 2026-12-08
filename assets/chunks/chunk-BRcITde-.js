@@ -1,0 +1,1 @@
+import{t as e}from"./chunk-C4g2W84f.js";var t=t=>class extends e{constructor(e,t){super(),this.name=e,this.handler=t}add(){t.on(this.name,this.handler),this.removeHandler=()=>t.off(this.name,this.handler)}};export{t};

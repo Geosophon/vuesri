@@ -1,0 +1,1 @@
+import{i as e,r as t}from"./chunk-B0lKXiOW.js";var n=class{static{this.instance=new t(`Etc/UTC`)}};function r(t){return t instanceof e?t===n.instance:t?.toString().toLowerCase()===`unknown`}function i(e){return r(e)?n.instance:e}export{i as n,n as r,r as t};

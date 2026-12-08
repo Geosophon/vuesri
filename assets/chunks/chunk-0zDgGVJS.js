@@ -1,0 +1,1 @@
+import{O as e}from"./chunk-DQQWI5ic.js";function t(){let t=e(`vaLayer`);if(!t)throw Error(`The component which use useLayer() must be in a Layer component`);return t}export{t};

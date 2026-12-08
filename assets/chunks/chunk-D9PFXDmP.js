@@ -1,0 +1,1 @@
+import{t as e}from"./chunk-s9KS0PSe.js";function t(){return!!e(`enable-feature:objectAndLayerId-rendering`)}export{t};
