@@ -41,6 +41,8 @@
 <script lang="ts" setup>
 import 'element-plus/dist/index.css'
 import 'vike-vue-content/index.css'
+// 消费者侧的样式（esri 主题 + @vunk/*），见 styles.ts
+import './styles'
 import { ConfigProvider } from 'vike-vue-content/components/config-provider'
 import { LayoutNav } from 'vike-vue-content/components/layout-nav'
 import { ThemeToggle } from 'vike-vue-content/components/theme-toggle'
