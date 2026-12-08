@@ -15,7 +15,9 @@
           </a>
 
           <nav class="vuesri-nav">
-            <LayoutNav />
+            <!-- current-path 必须自己传：server routing 下 pageContext.urlPathname 在客户端不存在，
+                 LayoutNav 内部直接读它做 startsWith 会抛 TypeError（崩溃 + hydration mismatch）。 -->
+            <LayoutNav :current-path="contentPath" />
             <a
               href="https://github.com/Geosophon/vuesri"
               target="_blank"
@@ -58,6 +60,16 @@ const pageContext = usePageContext()
 const urlPathname = pageContext.urlPathname
   ?? (typeof window === 'undefined' ? '/' : window.location.pathname)
 const locale = urlPathname.startsWith('/en-US') ? enUS : zhCN
+
+// LayoutNav 的 current-path 要的是「去掉站点 base 之后」的路径（它的 item.path 形如
+// /zh-CN/component），并且要自己算——框架内部读 pageContext.urlPathname 在 server
+// routing 的客户端拿不到值，会抛 TypeError 并留下 hydration mismatch。
+const basePrefix = base.endsWith('/') ? base.slice(0, -1) : base
+const contentPath = urlPathname === basePrefix || urlPathname === `${basePrefix}/`
+  ? '/'
+  : urlPathname.startsWith(`${basePrefix}/`)
+    ? urlPathname.slice(basePrefix.length)
+    : urlPathname
 
 useTheme()
 </script>
@@ -131,8 +143,8 @@ body,
   font-size: 0.875rem;
 }
 
-/* 顶栏导航交给框架的 LayoutNav（读 pageContext.data.headerNav），
-   这里只约束它不要抢占 GitHub 链接的空间。 */
+/* 顶栏导航交给框架的 LayoutNav（docs 页读 data.headerNav，其余页面读
+   headerNav 配置注入的 pageContext.headerNav），这里只约束它不要抢占 GitHub 链接的空间。 */
 .vuesri-nav .vvc-layout-nav {
   flex: 0 0 auto;
 }
