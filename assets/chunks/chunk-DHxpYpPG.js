@@ -1,1 +1,0 @@
-import{n as e}from"./chunk-D605Ga71.js";e.install=t=>{t.component(e.name,e)};

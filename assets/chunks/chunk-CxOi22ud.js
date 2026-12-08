@@ -1,0 +1,1 @@
+import{r as e}from"./chunk-qUHyP9zl.js";import{r as t}from"./chunk-C2FcCgrH.js";import{t as n}from"./chunk-DE3-hdiO.js";import{t as r}from"./chunk-BFU9KvcT.js";var i=class extends r{constructor(){super(...arguments),this.type=`group`}};e([t()],i.prototype,`view`,void 0),i=e([n(`esri.views.3d.layers.GroupLayerView3D`)],i);var a=i;export{a as default};

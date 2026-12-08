@@ -1,0 +1,1 @@
+import{n as e}from"./chunk-CHJcwFJt.js";e.install=t=>{t.component(e.name,e)};

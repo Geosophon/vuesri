@@ -1,1 +1,0 @@
-import{r as e}from"./chunk-qUHyP9zl.js";import"./chunk-CWk8HDfq.js";import"./chunk-s9KS0PSe.js";import"./chunk-B59AcQUS.js";import{t}from"./chunk-DE3-hdiO.js";import n from"./chunk-DntXe5hW.js";import{t as r}from"./chunk-CNHErrQ1.js";var i=class extends r(n){};i=e([t(`esri.views.2d.layers.CatalogFootprintLayerView2D`)],i);var a=i;export{a as default};

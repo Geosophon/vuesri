@@ -1,0 +1,1 @@
+import{Ct as e,S as t,V as n,b as r,it as i,p as a}from"./chunk-DQQWI5ic.js";import{t as o}from"./chunk-B1RR7cFF.js";import{n as s}from"./chunk-CHJcwFJt.js";import{t as c}from"./chunk-C2kC803P.js";var l=t({__name:`index`,setup(t){return(t,l)=>(n(),a(e(o),null,{default:i(()=>[r(e(s),{type:`vec_w`,"spatial-reference":{wkid:3857}}),r(c)]),_:1}))}});export{l as default};

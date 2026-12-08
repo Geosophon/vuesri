@@ -1,0 +1,1 @@
+export{i as accelerateGeometry,t as execute,n as isValidDE9IM,r as supportsCurves}from"./chunk-Dfv-oCEY.js";import"./chunk-Ba8WnEZu.js";

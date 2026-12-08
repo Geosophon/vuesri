@@ -1,1 +1,0 @@
-import{c as e}from"./chunk-DIOQknMY.js";import{t}from"./chunk-CXfbKWBC.js";import{h as n}from"./chunk-CdIQI4DH.js";import{nt as r}from"./chunk-D4WMMGQg.js";function i(e,i,o,s){return e!=null&&(r(i,s)?(n(o,e),!0):(a[0]=e[0],a[1]=e[1],a[2]=0,!!t(a,i,0,a,s,0)&&(o[0]=a[0],o[1]=a[1],a[0]=e[2],a[1]=e[3],a[2]=0,!!t(a,i,0,a,s,0)&&(o[2]=a[0],o[3]=a[1],!0))))}var a=e();export{i as t};
