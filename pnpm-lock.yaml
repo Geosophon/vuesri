@@ -226,8 +226,8 @@ importers:
         specifier: ^0.9.17
         version: 0.9.17(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(vike@0.4.271(@types/node@18.19.130)(h3@2.0.8(crossws@0.4.17(srvx@1.0.8)))(jiti@2.6.1)(lightningcss@1.33.0)(sass@1.94.2)(srvx@1.0.8)(supports-color@7.2.0)(tsx@4.20.6)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))
       vike-vue-content:
-        specifier: ^0.6.6
-        version: 0.6.6(@comark/vue@0.4.0(shiki@4.6.0)(vue@3.5.47(typescript@5.9.3)))(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(comark@0.4.0(shiki@4.6.0))(vike@0.4.271(@types/node@18.19.130)(h3@2.0.8(crossws@0.4.17(srvx@1.0.8)))(jiti@2.6.1)(lightningcss@1.33.0)(sass@1.94.2)(srvx@1.0.8)(supports-color@7.2.0)(tsx@4.20.6)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))
+        specifier: ^0.6.8
+        version: 0.6.8(@comark/vue@0.4.0(shiki@4.6.0)(vue@3.5.47(typescript@5.9.3)))(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(comark@0.4.0(shiki@4.6.0))(vike@0.4.271(@types/node@18.19.130)(h3@2.0.8(crossws@0.4.17(srvx@1.0.8)))(jiti@2.6.1)(lightningcss@1.33.0)(sass@1.94.2)(srvx@1.0.8)(supports-color@7.2.0)(tsx@4.20.6)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))
       vue:
         specifier: ^3.5.47
         version: 3.5.47(typescript@5.9.3)
@@ -1135,7 +1135,6 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@oxc-parser/binding-linux-arm64-musl@0.153.0':
     resolution: {integrity: sha512-zXYzuAqng85h6+LI3iRm0zeMLX1/K2z41ZAMWxVRgt0D10VvZUaV5q+TEB46KDhoKBpdexoTLC6QoB/EiP2oqQ==}
@@ -1169,7 +1168,6 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
-    libc: [glibc]
 
   '@oxc-parser/binding-linux-riscv64-gnu@0.153.0':
     resolution: {integrity: sha512-sD0K11GQTLWylln54nPMMTtgmBbQrR5It/vMpZpy/fogiw8O2AvIE+9LuWUXddrWk9zvFIHGRcSgFn4IHOfoYg==}
@@ -1182,7 +1180,6 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
-    libc: [musl]
 
   '@oxc-parser/binding-linux-riscv64-musl@0.153.0':
     resolution: {integrity: sha512-7L66uql2BhvSz51LwfExjOdn6et/ydTiQxl23VApdKzJhTc3TczA1Qt6VR/UcvlQrL2ZbytIJb447vh7p5wmUw==}
@@ -1244,7 +1241,6 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@oxc-parser/binding-linux-x64-musl@0.153.0':
     resolution: {integrity: sha512-zGAPxNTIIw6X5WyTRscIFE/oDjpdNtrrl32ing6NOXdGjzRucadnxBilexLdeYQ9YxixF93GujpXyQ0jw7ddSg==}
@@ -5874,8 +5870,8 @@ packages:
   vfile@6.0.3:
     resolution: {integrity: sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q==}
 
-  vike-vue-content@0.6.6:
-    resolution: {integrity: sha512-zVQqM4KkLgZhAqwK2t97gEyi7hWBRxghyT4f2uSnGoKA6fRHPbD7CkL0saduTQoOJTSY+Lj36xPuL5NR7DKSnA==}
+  vike-vue-content@0.6.8:
+    resolution: {integrity: sha512-u3EO5HTMMoONhuq6+0aeH2+IuPebF8VOqxz5Qg23nAF0DlfAlw4MXZK1toFFpDxVz/r+YxJG8GeGcOleS74JFg==}
     peerDependencies:
       '@comark/vue': ^0.4.0
       comark: ^0.4.0
@@ -13050,7 +13046,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  vike-vue-content@0.6.6(@comark/vue@0.4.0(shiki@4.6.0)(vue@3.5.47(typescript@5.9.3)))(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(comark@0.4.0(shiki@4.6.0))(vike@0.4.271(@types/node@18.19.130)(h3@2.0.8(crossws@0.4.17(srvx@1.0.8)))(jiti@2.6.1)(lightningcss@1.33.0)(sass@1.94.2)(srvx@1.0.8)(supports-color@7.2.0)(tsx@4.20.6)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3)):
+  vike-vue-content@0.6.8(@comark/vue@0.4.0(shiki@4.6.0)(vue@3.5.47(typescript@5.9.3)))(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(comark@0.4.0(shiki@4.6.0))(vike@0.4.271(@types/node@18.19.130)(h3@2.0.8(crossws@0.4.17(srvx@1.0.8)))(jiti@2.6.1)(lightningcss@1.33.0)(sass@1.94.2)(srvx@1.0.8)(supports-color@7.2.0)(tsx@4.20.6)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3)):
     dependencies:
       '@comark/vue': 0.4.0(shiki@4.6.0)(vue@3.5.47(typescript@5.9.3))
       '@shikijs/themes': 4.6.0

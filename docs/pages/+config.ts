@@ -25,6 +25,14 @@ export default {
   theme: 'vuesri',
   themes: [vuesri],
 
+  // 顶栏数据：docs 页由 `docs` 配置的 data 自带；落地页这类没有 docs 配置的页面
+  // 由框架的 onCreatePageContext 按这里注入 pageContext.headerNav（vike-vue-content 0.6.8+）。
+  headerNav: {
+    collection: 'zh-CN',
+    contentDir: 'content',
+    base: '/zh-CN',
+  },
+
   // 框架的 data() 每次请求都会把 demos 全量 shiki 高亮，68 个页面并发预渲染时
   // 单次 data() 很容易超过 vike 默认的 30s 警告 / 2min 报错阈值（CI 机器更慢）。
   hooksTimeout: {
