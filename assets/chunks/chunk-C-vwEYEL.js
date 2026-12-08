@@ -1,0 +1,1 @@
+import{Ct as e,S as t,V as n,b as r,it as i,p as a}from"./chunk-DQQWI5ic.js";import{n as o}from"./chunk-q-KX6fVV.js";import{n as s}from"./chunk-H4Us883O.js";var c=t({__name:`tdt-basemap`,setup(t){return(t,c)=>(n(),a(e(o),{"default-options":{zoom:2}},{default:i(()=>[r(e(s),{type:`vec_w`,anno:!1,"spatial-reference":{wkid:3857}})]),_:1}))}});export{c as default};

@@ -1,0 +1,1 @@
+import{Ct as e,S as t,V as n,p as r}from"./chunk-DQQWI5ic.js";import{t as i}from"./chunk-DHUDmOl6.js";import{La as a}from"./chunk-DypVB1iB.js";var o=t({__name:`basic`,setup(t){let o={map:new a({basemap:`arcgis-imagery`})};return(t,a)=>(n(),r(e(i),{"default-options":o}))}});export{o as default};

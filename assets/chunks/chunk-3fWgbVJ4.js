@@ -1,1 +1,0 @@
-import{c as e}from"./chunk-DIOQknMY.js";import{u as t}from"./chunk-ZO8EidVm.js";import{t as n}from"./chunk-D7jxQOSB.js";function r(e,t,r){return!!n(e,t,a,r.spatialReference)&&(r.x=a[0],r.y=a[1],r.z=a[2],!0)}async function i(e,n,i,a){return await t(n,i.spatialReference,null,a),r(e,n,i)}var a=e();export{r as n,i as t};

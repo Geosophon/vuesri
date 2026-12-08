@@ -1,1 +1,0 @@
-import{n as e}from"./chunk-BLXQ4ufn.js";import{S as t,W as n}from"./chunk-DQQWI5ic.js";import{t as r}from"./chunk-CAplzNFJ.js";import"./chunk-CB3UyKGF.js";var i=t({__name:`core`,setup(e){return r().on(`drag`,e=>{e.button===2&&e.stopPropagation()}),(e,t)=>n(e.$slots,`default`)}}),a=e({default:()=>o}),o=i;export{a as n,o as t};

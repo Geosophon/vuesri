@@ -1,0 +1,1 @@
+import{t as e}from"./chunk-CXuXm3CJ.js";import{i as t,t as n}from"./chunk-BlVlVdd2.js";function r(r){let[i,a]=n(r);return t(e(i,a),a)}export{r as executeMany};

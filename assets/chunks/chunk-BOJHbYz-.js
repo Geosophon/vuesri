@@ -1,1 +1,0 @@
-import{t as e}from"./chunk-Ds5y_e7W.js";import{a as t,r as n}from"./chunk-CXl0mI-J.js";var r=new e;function i(e,i){let a=n(e);return r.execute(a.getGeometry(),t(i),a.getSpatialReference(),null)}export{i as execute};
