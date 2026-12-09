@@ -1,1 +1,0 @@
-import{n as e}from"./chunk-H4Us883O.js";e.install=t=>{t.component(e.name,e)};

@@ -1,1 +1,0 @@
-import{r as e}from"./chunk-C6BnSkGY.js";import{s as t}from"./chunk-CdjxBuB_.js";import{t as n}from"./chunk-C7Qe-Sdx.js";import{t as r}from"./chunk-DYlQrsuK.js";async function i(e,t,r,i){let o=await a(e,t,r,i);return n.fromJSON(o)}async function a(n,i,a,o){let s=e(n),c={...a},l=r.from(i),{data:u}=await t(s,l,l.sourceSpatialReference,c,o);return u}export{i as n,a as t};

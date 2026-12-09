@@ -1,0 +1,1 @@
+import{t as e}from"./chunk-BHtwQrEn.js";async function t(t,n){let{data:r}=await e(t,{responseType:`image`,...n});return r}export{t};

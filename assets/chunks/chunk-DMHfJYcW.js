@@ -1,0 +1,1 @@
+import{d as e}from"./chunk-CoypY-R5.js";import{a as t,n}from"./chunk-HB3gv1Ms.js";function r(r,i={}){let{unit:a}=i,o=t(r).calculateLength2D(),s=n(r);return o&&a&&s&&(o=e(o,s,a)),o}export{r as execute};

@@ -1,0 +1,1 @@
+import{t as e}from"./chunk-o0bAsMJh.js";function t(t,n){return t===null?n:new e({url:t.field(`url`)})}export{t};

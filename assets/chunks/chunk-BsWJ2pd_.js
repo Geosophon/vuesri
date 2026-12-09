@@ -1,1 +1,0 @@
-export{i as accelerateGeometry,t as execute,r as supportsCurves}from"./chunk-ZixiQ_Hn.js";import"./chunk-B6aiWPSC.js";

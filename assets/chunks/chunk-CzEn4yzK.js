@@ -1,0 +1,1 @@
+import"./chunk-CSx1QHIk.js";import"./chunk-CoypY-R5.js";import"./chunk-TAQ-QNQc.js";export{t as getNearestCoordinate,r as getNearestVertex,i as getNearestVertices,a as supportsCurves}from"./chunk-VgKxPdAO.js";

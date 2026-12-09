@@ -1,0 +1,1 @@
+import{n as e}from"./chunk-DvO2zdMP.js";e.install=t=>{t.component(e.name,e)};

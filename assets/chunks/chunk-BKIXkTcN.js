@@ -1,1 +1,0 @@
-import"./chunk-B59AcQUS.js";import{t as e}from"./chunk-B_ttSyeT.js";import{a as t,i as n,r}from"./chunk-BlVlVdd2.js";function i(i,a){let o=r(i),s=o.getSpatialReference();return n(e(o.getGeometry(),t(a),s),s)}export{i as execute};

@@ -1,1 +1,0 @@
-import"./chunk-B59AcQUS.js";import"./chunk-B_ttSyeT.js";import"./chunk-B6aiWPSC.js";export{a as accelerateGeometry,n as execute,i as executeMany,t as supportsCurves}from"./chunk-CU2A97I4.js";

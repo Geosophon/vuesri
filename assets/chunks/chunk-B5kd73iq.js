@@ -1,1 +1,0 @@
-import{l as e}from"./chunk-B7TROy-m.js";import{i as t,o as n}from"./chunk-cg8AEXRe.js";var r=class extends e{intersect(e,t,r,i,a,o){return n(e,r,i,a,void 0,o)}intersectDraped(e,n,r,i){return t(r[0],r[1],e,i)}};export{r as t};
