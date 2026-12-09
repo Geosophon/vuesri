@@ -15,9 +15,7 @@
           </a>
 
           <nav class="vuesri-nav">
-            <!-- current-path 必须自己传：server routing 下 pageContext.urlPathname 在客户端不存在，
-                 LayoutNav 内部直接读它做 startsWith 会抛 TypeError（崩溃 + hydration mismatch）。 -->
-            <LayoutNav :current-path="contentPath" />
+            <LayoutNav />
             <a
               href="https://github.com/Geosophon/vuesri"
               target="_blank"
@@ -56,22 +54,11 @@ const base = import.meta.env.BASE_URL
 // 语言对象（含 vvc 文案表），传字符串会让文档组件拿不到文案、
 // 直接渲染成 `search.buttonLabel` / `toc.heading` 这类 key。
 // 注意：server routing 模式下 `pageContext.urlPathname` 不会传到客户端
-// （它只在 client routing 时是 getter），客户端必须退回 `location.pathname`，
-// 否则 hydration 阶段 setup 抛 TypeError、整页空白。
+// （它只在 client routing 时是 getter），客户端必须退回 `location.pathname`。
 const pageContext = usePageContext()
 const urlPathname = pageContext.urlPathname
   ?? (typeof window === 'undefined' ? '/' : window.location.pathname)
 const locale = urlPathname.startsWith('/en-US') ? enUS : zhCN
-
-// LayoutNav 的 current-path 要的是「去掉站点 base 之后」的路径（它的 item.path 形如
-// /zh-CN/component），并且要自己算——框架内部读 pageContext.urlPathname 在 server
-// routing 的客户端拿不到值，会抛 TypeError 并留下 hydration mismatch。
-const basePrefix = base.endsWith('/') ? base.slice(0, -1) : base
-const contentPath = urlPathname === basePrefix || urlPathname === `${basePrefix}/`
-  ? '/'
-  : urlPathname.startsWith(`${basePrefix}/`)
-    ? urlPathname.slice(basePrefix.length)
-    : urlPathname
 
 useTheme()
 </script>

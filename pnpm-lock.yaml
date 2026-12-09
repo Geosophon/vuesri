@@ -226,8 +226,8 @@ importers:
         specifier: ^0.9.17
         version: 0.9.17(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(vike@0.4.271(@types/node@18.19.130)(h3@2.0.8(crossws@0.4.17(srvx@1.0.8)))(jiti@2.6.1)(lightningcss@1.33.0)(sass@1.94.2)(srvx@1.0.8)(supports-color@7.2.0)(tsx@4.20.6)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))
       vike-vue-content:
-        specifier: ^0.6.8
-        version: 0.6.8(@comark/vue@0.4.0(shiki@4.6.0)(vue@3.5.47(typescript@5.9.3)))(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(comark@0.4.0(shiki@4.6.0))(vike@0.4.271(@types/node@18.19.130)(h3@2.0.8(crossws@0.4.17(srvx@1.0.8)))(jiti@2.6.1)(lightningcss@1.33.0)(sass@1.94.2)(srvx@1.0.8)(supports-color@7.2.0)(tsx@4.20.6)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))
+        specifier: ^0.6.9
+        version: 0.6.9(@comark/vue@0.4.0(shiki@4.6.0)(vue@3.5.47(typescript@5.9.3)))(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(comark@0.4.0(shiki@4.6.0))(vike@0.4.271(@types/node@18.19.130)(h3@2.0.8(crossws@0.4.17(srvx@1.0.8)))(jiti@2.6.1)(lightningcss@1.33.0)(sass@1.94.2)(srvx@1.0.8)(supports-color@7.2.0)(tsx@4.20.6)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))
       vue:
         specifier: ^3.5.47
         version: 3.5.47(typescript@5.9.3)
@@ -5870,8 +5870,8 @@ packages:
   vfile@6.0.3:
     resolution: {integrity: sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q==}
 
-  vike-vue-content@0.6.8:
-    resolution: {integrity: sha512-u3EO5HTMMoONhuq6+0aeH2+IuPebF8VOqxz5Qg23nAF0DlfAlw4MXZK1toFFpDxVz/r+YxJG8GeGcOleS74JFg==}
+  vike-vue-content@0.6.9:
+    resolution: {integrity: sha512-62utPN1C/AZuMedPCc/tNiwvoCIKVl5LN6x/b8MrGMvauzUDROmdczEPSeZcLHv7sr6oyrKpMB2T5btSUucySw==}
     peerDependencies:
       '@comark/vue': ^0.4.0
       comark: ^0.4.0
@@ -13046,7 +13046,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  vike-vue-content@0.6.8(@comark/vue@0.4.0(shiki@4.6.0)(vue@3.5.47(typescript@5.9.3)))(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(comark@0.4.0(shiki@4.6.0))(vike@0.4.271(@types/node@18.19.130)(h3@2.0.8(crossws@0.4.17(srvx@1.0.8)))(jiti@2.6.1)(lightningcss@1.33.0)(sass@1.94.2)(srvx@1.0.8)(supports-color@7.2.0)(tsx@4.20.6)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3)):
+  vike-vue-content@0.6.9(@comark/vue@0.4.0(shiki@4.6.0)(vue@3.5.47(typescript@5.9.3)))(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(comark@0.4.0(shiki@4.6.0))(vike@0.4.271(@types/node@18.19.130)(h3@2.0.8(crossws@0.4.17(srvx@1.0.8)))(jiti@2.6.1)(lightningcss@1.33.0)(sass@1.94.2)(srvx@1.0.8)(supports-color@7.2.0)(tsx@4.20.6)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3)):
     dependencies:
       '@comark/vue': 0.4.0(shiki@4.6.0)(vue@3.5.47(typescript@5.9.3))
       '@shikijs/themes': 4.6.0
